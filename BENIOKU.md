@@ -1,0 +1,86 @@
+# Dinç Adımlar Ajandası: telefon ve tablet uygulaması
+
+Bu klasör, ajandanın kurulabilir web uygulaması (PWA) sürümünü içerir. Uygulamayı yükledikten sonra:
+
+- Kendi simgesiyle ana ekranda durur ve tam ekran açılır.
+- İnternet olmadan çalışır.
+- Android, iPhone, iPad ve bilgisayarda kullanılabilir.
+
+## 1. Uygulamayı bir web adresine koyun (bir kez)
+
+PWA'nın kurulabilmesi için dosyaların **https** ile yayınlanması gerekir. Aşağıdaki iki yolun ikisi de ücretsizdir.
+
+**Netlify Drop (en kolayı, hesap açmak birkaç dakika)**
+1. https://app.netlify.com/drop adresini açın.
+2. `ozel-ders-pwa` klasörünü sayfaya sürükleyin. Zip dosyasını açıp içindeki klasörü sürükleyin.
+3. Size `https://….netlify.app` biçiminde bir adres verilir. Bu adresi telefonda açın.
+
+**GitHub Pages**
+1. GitHub'da yeni bir depo oluşturun ve bu klasördeki tüm dosyaları yükleyin.
+2. Depoda Settings → Pages → Branch: `main`, klasör: `/ (root)` seçip kaydedin.
+3. Birkaç dakika sonra `https://kullaniciadi.github.io/depo-adi/` adresinde yayına girer.
+
+## 2. Telefona veya tablete yükleyin
+
+- **Android (Chrome):** Adresi açın. Ya **Uygulamayı yükle** düğmesine dokunun ya da menüden (⋮) **Uygulamayı yükle / Ana ekrana ekle**'yi seçin.
+- **iPhone / iPad (Safari):** Adresi açın. **Paylaş** düğmesine, ardından **Ana Ekrana Ekle**'ye dokunun.
+- **Bilgisayar (Chrome / Edge):** Adres çubuğundaki yükleme simgesine tıklayın.
+
+Android'de simgeye uzun basınca **Ders ekle**, **Öğrenci ekle** ve **Ödev ver** kısayolları çıkar.
+
+## 3. Verileriniz
+
+- Bütün kayıtlar yalnızca o cihazda saklanır. Hiçbir sunucuya gönderilmez.
+- Uygulamayı silmek ya da tarayıcı verilerini temizlemek kayıtları da siler. Bu yüzden ara sıra **Yedek → Yedeği indir** ile yedek alın. Çıkan JSON dosyasını Drive, iCloud veya e-postanızda saklayın.
+- Başka bir cihaza geçmek için yedek dosyasını yeni cihazda **Yedek → Yedekten geri yükle** ile açın.
+- iPhone'da Safari'de açılan sayfa ile ana ekrandaki uygulamanın verileri ayrıdır. Ana ekrandaki uygulamayı kullanın.
+
+## 4. claude.ai sürümünden farkları
+
+Aşağıdaki özellikler Claude hesabınıza bağlı çalıştığı için bu sürümde **yoktur**:
+
+- Google Takvim eşitlemesi
+- Gmail taslağı (yerine **E-posta** düğmesi var; telefonun e-posta uygulamasını mesaj dolu olarak açar)
+- Sesli komut
+- Cihazlar arası otomatik eşitleme
+
+Diğer her şey aynıdır:
+
+- Haftalık plan, öğrenciler, ödemeler ve ödevler
+- Sınavlar ve sonuç grafiği
+- TYMM lise müfredatı
+- Gelişim raporu ve PDF'i (telefonda doğrudan WhatsApp'a paylaşılabilir)
+- Veli mesajları ve WhatsApp
+- Aylık gelir raporu
+
+## 5. Logo ve reklam
+
+> **Hazır ayar:** Logo (`marka/logo.png`) ve reklam kartı "Serkan Dinç Matematik" sitesindeki logo ve tanıtım metniyle doldurulmuştur. Uygulama simgeleri (`icons/`) de bu logodan üretildi. Değiştirmek için `marka.js` dosyasını düzenleyin.
+
+
+Logonuzu ve reklamınızı `marka.js` dosyasından yönetirsiniz:
+
+1. Logo ve reklam görsellerini `marka` klasörüne koyun. Örnek adlar: `logo.png`, `reklam.jpg`.
+2. `marka.js` dosyasını bir metin düzenleyicide açın ve alanları doldurun. Örnekler:
+   - `logo: "marka/logo.png"`
+   - `ad: "Kurum adınız"`
+   - Reklam için önce `goster: true` yapın, sonra `baslik`, `metin`, `link` ve `gorsel` alanlarını doldurun.
+3. Klasörü yeniden yükleyin.
+
+Logonuz uygulamanın başlığında ve PDF gelişim raporunun üstünde görünür. Reklamınız sekmelerin altında (`yer: "ust"`) ya da sayfanın en altında (`yer: "alt"`) bir kart olarak çıkar. Boş bıraktığınız alanlar hiç görünmez.
+
+## 6. Güncelleme
+
+Dosyaları aynı adrese yeniden yüklediğinizde, açık olan uygulamada **"Yeni sürüm hazır – Yenile"** bildirimi çıkar. Elle değişiklik yaptıysanız `sw.js` içindeki `SURUM` değerini değiştirin. Aksi hâlde eski sürüm önbellekte kalır.
+
+## Dosyalar
+
+| Dosya | Görevi |
+|---|---|
+| `index.html` | Uygulamanın kendisi |
+| `manifest.webmanifest` | Uygulama adı, simgeleri ve kısayolları |
+| `sw.js` | İnternetsiz çalışma için önbellek |
+| `marka.js`, `marka/` | Logo ve reklam ayarları |
+| `icons/` | Uygulama simgeleri |
+| `fonts/` | Schibsted Grotesk yazı tipi (SIL OFL 1.1) |
+| `lib/` | PDF oluşturma kütüphaneleri: html2canvas 1.4.1 ve jsPDF 2.5.1, MIT lisanslı |

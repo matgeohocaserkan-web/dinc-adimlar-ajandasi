@@ -1,0 +1,26 @@
+{
+  "name": "Dinç Adımlar Ajandası",
+  "short_name": "Dinç Adımlar",
+  "description": "Özel ders veren öğretmenler için ders, öğrenci, ödeme, ödev, sınav ve müfredat takibi.",
+  "lang": "tr",
+  "dir": "ltr",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#e7e4df",
+  "theme_color": "#e7e4df",
+  "categories": ["education", "productivity"],
+  "icons": [
+    {"src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+    {"src": "icons/maskable-192.png", "sizes": "192x192", "type": "image/png", "purpose": "maskable"},
+    {"src": "icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ],
+  "shortcuts": [
+    {"name": "Ders ekle", "url": "./?yeni=ders", "icons": [{"src": "icons/icon-192.png", "sizes": "192x192"}]},
+    {"name": "Öğrenci ekle", "url": "./?yeni=ogrenci", "icons": [{"src": "icons/icon-192.png", "sizes": "192x192"}]},
+    {"name": "Ödev ver", "url": "./?yeni=odev", "icons": [{"src": "icons/icon-192.png", "sizes": "192x192"}]}
+  ]
+}
