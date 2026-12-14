@@ -1,5 +1,8 @@
 # Dinç Adımlar Ajandası: telefon ve tablet uygulaması
 
+**Yayındaki adres:** https://matgeohocaserkan-web.github.io/dinc-adimlar-ajandasi/  
+Güncelleme: dosyaları GitHub'daki `dinc-adimlar-ajandasi` deposuna yüklemek yeterli; birkaç dakika içinde yayına girer.
+
 Bu klasör, ajandanın kurulabilir web uygulaması (PWA) sürümünü içerir. Uygulamayı yükledikten sonra:
 
 - Kendi simgesiyle ana ekranda durur ve tam ekran açılır.
