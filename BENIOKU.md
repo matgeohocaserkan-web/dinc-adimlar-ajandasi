@@ -36,6 +36,7 @@ Android'de simgeye uzun basınca **Ders ekle**, **Öğrenci ekle** ve **Ödev ve
 - Bütün kayıtlar yalnızca o cihazda saklanır. Hiçbir sunucuya gönderilmez.
 - Uygulamayı silmek ya da tarayıcı verilerini temizlemek kayıtları da siler. Bu yüzden ara sıra **Yedek → Yedeği indir** ile yedek alın. Çıkan JSON dosyasını Drive, iCloud veya e-postanızda saklayın.
 - Başka bir cihaza geçmek için yedek dosyasını yeni cihazda **Yedek → Yedekten geri yükle** ile açın.
+- Yedek dosyasını seçince iki seçenek çıkar: **Yerine geçecek şekilde geri yükle** bu cihazdaki verileri yedekle değiştirir; **Mevcut verilerle birleştir** bu cihazdaki verileri korur, yalnızca yeni kayıtları ekler. Birleştirmede öğrenciler adlarına göre eşleştirilir, boş alanları doldurulur, aynı sınav ikinci kez eklenmez. Başka bir cihazdan (ör. claude.ai'deki ajandadan) gelen aktarım dosyaları için birleştirmeyi kullanın.
 - iPhone'da Safari'de açılan sayfa ile ana ekrandaki uygulamanın verileri ayrıdır. Ana ekrandaki uygulamayı kullanın.
 
 ## 4. claude.ai sürümünden farkları

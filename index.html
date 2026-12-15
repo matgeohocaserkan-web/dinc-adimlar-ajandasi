@@ -727,9 +727,9 @@ a.btn:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
   <label style="display:flex;gap:8px;align-items:center;font-size:14px;font-weight:400"><input type="checkbox" id="bkPdf" checked style="width:20px;height:20px"> Sonuç PDF'lerini de yedeğe ekle <span id="bkPdfB" style="color:var(--mut)"></span></label>
   <div class="row"><button type="button" class="p" id="bkOut">Yedeği indir</button></div>
   <h3 style="margin:8px 0 0;font-size:17px">Yedekten geri yükle</h3>
-  <p style="font-size:14px;color:var(--mut)">Seçtiğiniz yedek, bu cihazdaki verilerin yerine geçer. Geri yükledikten sonra kısa bir süre geri alabilirsiniz.</p>
+  <p style="font-size:14px;color:var(--mut)"><b>Geri yükle</b>: yedek, bu cihazdaki verilerin yerine geçer. <b>Birleştir</b>: bu cihazdaki veriler korunur, yedekteki yeni kayıtlar eklenir; öğrenciler adlarına göre eşleştirilir. İkisinde de kısa bir süre geri alabilirsiniz.</p>
   <input class="f" type="file" id="bkFile" accept="application/json,.json">
-  <div id="bkPrev" hidden><p id="bkSum" style="margin:0 0 8px"></p><button type="button" class="p" id="bkIn">Bu yedeği geri yükle</button></div>
+  <div id="bkPrev" hidden><p id="bkSum" style="margin:0 0 8px"></p><div class="row" style="flex-wrap:wrap;gap:8px"><button type="button" class="p" id="bkMg">Mevcut verilerle birleştir</button><button type="button" id="bkIn">Yerine geçecek şekilde geri yükle</button></div></div>
   <p id="bkErr" style="color:var(--acc);font-size:14px" role="status"></p>
   <div class="acts"><span></span><button type="button" id="bkX">Kapat</button></div>
 </form></dialog>
@@ -2002,7 +2002,7 @@ let bkData=null;
 $('bkFile').onchange=async()=>{$('bkErr').textContent='';$('bkPrev').hidden=true;bkData=null;const f=$('bkFile').files[0];if(!f)return;
   try{const o=JSON.parse(await f.text()),d=o.data||o;if(!Array.isArray(d.students)||!Array.isArray(d.lessons))throw 0;
     bkData={d,prof:o.prof||null,pdf:o.pdf||null};
-    $('bkSum').textContent=`${d.students.length} öğrenci, ${d.lessons.length} ders, ${(d.exams||[]).length} sınav, ${(d.homework||[]).length} ödev`+((d.sonuc||[]).length?`, ${(d.sonuc||[]).length} sonuç belgesi${o.pdf?'':' (PDF dosyaları yedekte yok)'}`:'')+(o.exported?' · yedek tarihi '+lD(ymd(new Date(o.exported))):'')+'. Bu cihazdaki mevcut verilerin yerine geçecek.';
+    $('bkSum').textContent=`${d.students.length} öğrenci, ${d.lessons.length} ders, ${(d.exams||[]).length} sınav, ${(d.homework||[]).length} ödev`+((d.sonuc||[]).length?`, ${(d.sonuc||[]).length} sonuç belgesi${o.pdf?'':' (PDF dosyaları yedekte yok)'}`:'')+(o.exported?' · yedek tarihi '+lD(ymd(new Date(o.exported))):'')+'.'+(o.aktarim?' Bu bir aktarım dosyası: “Mevcut verilerle birleştir” önerilir.':'');
     $('bkPrev').hidden=false}
   catch(e){$('bkErr').textContent='Bu dosya bir ajanda yedeği değil ya da bozuk.'}};
 function applySnap(o){KINDS.forEach(k=>{S[k].clear();(o.data[k]||[]).forEach(x=>{if(x&&x.id!=null)S[k].set(String(x.id),{...x,id:String(x.id)})})});
@@ -2011,6 +2011,31 @@ $('bkIn').onclick=async()=>{if(!bkData)return;const prev=snap();
   if(bkData.pdf)for(const[k,v]of Object.entries(bkData.pdf)){try{const bin=atob(v),u=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);await SCDB.put(String(k),new Blob([u],{type:'application/pdf'}))}catch(e){}}
   applySnap({data:bkData.d,prof:bkData.prof});if(bkData.pdf)scVarlik();$('dB').close();
   toast('Yedek geri yüklendi: '+S.students.size+' öğrenci, '+S.lessons.size+' ders.',()=>applySnap(prev))};
+const bkAd=n=>String(n||'').toLocaleLowerCase('tr').replace(/\s+/g,' ').trim();
+async function bkBirlestir(d,pdf){const say={ogr:0,ogrG:0,ek:0,atla:0},harita={},adlar=new Map();
+  for(const x of S.students.values())adlar.set(bkAd(x.name),x.id);
+  for(const x of d.students||[]){if(!x||x.id==null)continue;const id=String(x.id),var_=S.students.get(id)||S.students.get(adlar.get(bkAd(x.name)));
+    if(var_){harita[id]=var_.id;const y={...var_};let deg=false;
+      for(const[k,v]of Object.entries(x)){if(k==='id'||v===''||v==null)continue;
+        if(k==='note'){const n=String(v);if(!String(y.note||'').includes(n)){y.note=y.note?y.note+'\n'+n:n;deg=true}}
+        else if(y[k]===''||y[k]==null||y[k]===0){y[k]=v;deg=true}}
+      if(deg){S.students.set(y.id,y);say.ogrG++}}
+    else{harita[id]=id;S.students.set(id,{...x,id});adlar.set(bkAd(x.name),id);say.ogr++}}
+  const es=sid=>sid==null?sid:(harita[String(sid)]||String(sid));
+  for(const k of KINDS){if(k==='students')continue;for(const x of d[k]||[]){if(!x||x.id==null)continue;
+    const y={...x,id:String(x.id)};if('sid' in y)y.sid=es(y.sid);if(k==='danis'&&y.tip==='profil'&&y.sid!=null)y.id='dp-'+y.sid;
+    const v=S[k].get(y.id);
+    if(v){if(k==='danis'&&y.tip==='profil'){const z={...v};let deg=false;for(const[a,b]of Object.entries(y)){if(b===''||b==null||a==='id')continue;
+        if(a==='gelisim'){if(!String(z.gelisim||'').includes(String(b))){z.gelisim=z.gelisim?z.gelisim+'\n'+b:b;deg=true}}else if(z[a]===''||z[a]==null){z[a]=b;deg=true}}
+        if(deg){S.danis.set(z.id,z);say.ek++}else say.atla++}else say.atla++;continue}
+    if(k==='exams'&&[...S.exams.values()].some(e=>e.sid===y.sid&&e.date===y.date&&(e.topics||'')===(y.topics||'')&&(e.kind||'')===(y.kind||''))){say.atla++;continue}
+    if(k==='sonuc'&&y.dosya){const b=pdf?.[x.id];if(b){try{const bin=atob(b),u=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);await SCDB.put(y.id,new Blob([u],{type:'application/pdf'}));y.dosya={ad:y.dosya.ad,boyut:y.dosya.boyut||u.length,yer:'idb'}}catch(e){}}}
+    S[k].set(y.id,y);say.ek++}}
+  return say}
+$('bkMg').onclick=async()=>{if(!bkData)return;const prev=snap();$('bkMg').disabled=true;
+  try{const s=await bkBirlestir(bkData.d,bkData.pdf);saveLocal();loadG();render();scVarlik();$('dB').close();
+    toast(`Birleştirildi: ${s.ogr} yeni öğrenci, ${s.ogrG} öğrenci güncellendi, ${s.ek} kayıt eklendi`+(s.atla?`, ${s.atla} zaten vardı`:'')+'.',()=>applySnap(prev))}
+  catch(e){$('bkErr').textContent='Birleştirme yapılamadı.'}finally{$('bkMg').disabled=false}};
 navigator.storage?.persist?.().catch(()=>{});
 let instEv=null;
 addEventListener('beforeinstallprompt',e=>{e.preventDefault();instEv=e;$('instB').hidden=false});
