@@ -58,6 +58,12 @@ Diğer her şey aynıdır:
 
 ## 5. Logo ve reklam
 
+**Okul takvimi:** Özel TED Şanlıurfa Anadolu Lisesi 2026-2027 Matematik Sosyal Etkinlik İş Takvimi ve sorumlu öğretmen dağılımı ajandaya işlendi.
+
+- **Haftalık planın üstündeki şerit** gösterilen haftanın ayına ait okul görevlerini (pano, sorumlu öğretmen) ve o haftanın soru görevlerini (panoya soru: Serdar Altun, ağaca soru: Serkan Dinç; Ekim'den Mayıs sonuna her hafta) gösterir; kutucukla "yapıldı" işaretlenir.
+- **Okul takvimi sekmesi:** ay ay tüm etkinlikler, sorumluya göre süzme, yapılanları gizleme, hafta hafta soru takibi. Ay içine yayılan bir etkinliğe kesin gün verirseniz (ör. Tales Müzesi gezisi) o gün takvimde görünür. 14 Mart Dünya Matematik Günü takvimde hazır.
+- İşaretler yedek dosyasına dahildir.
+
 **Giriş ekranı ve şifre:** Uygulama açılırken canlı logonuz, sloganınız ve küçük bir duyuru kartı gösterilir; ajandaya "Giriş" düğmesiyle geçilir.
 
 - **İlk açılışta** bir şifre belirlersiniz (en az 4 karakter). Sonraki her açılışta şifre sorulur; aynı oturumda sayfa yenilenince tekrar sorulmaz.
