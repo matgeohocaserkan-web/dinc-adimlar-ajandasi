@@ -58,6 +58,14 @@ Diğer her şey aynıdır:
 
 ## 5. Logo ve reklam
 
+**Danışmanlık:** Ajandaya eklediğiniz her öğrenci Danışmanlık sekmesinde otomatik listelenir (yeni öğrenci eklemek yeterli).
+
+- Her öğrenci için hedef sınav, hedef bölüm/okul, hedef puan/net, güçlü yönler, gelişim alanları ve çalışma planı (değiştikçe otomatik kaydedilir).
+- Görüşme kayıtları: tarih, görüşülen (öğrenci/veli), konuşulanlar, alınan kararlar. Görüşme sıklığı seçilirse sıradaki görüşme tarihi önerilir.
+- Ajandadan otomatik özet: son 30 gün ders sayısı, ödev yapma oranı, açık ödevler, son ve yaklaşan sınav.
+- Sıradaki görüşme haftalık planda mor etiketle görünür; geciken görüşmeler sekmede kırmızı rozetle sayılır.
+- Kayıtlar yedeğe dahildir; öğrenci silinirse danışmanlık kayıtları da silinir (geri alınabilir).
+
 **Okul takvimi:** Özel TED Şanlıurfa Anadolu Lisesi 2026-2027 Matematik Sosyal Etkinlik İş Takvimi ve sorumlu öğretmen dağılımı ajandaya işlendi.
 
 - **Haftalık planın üstündeki şerit** gösterilen haftanın ayına ait okul görevlerini (pano, sorumlu öğretmen) ve o haftanın soru görevlerini (panoya soru: Serdar Altun, ağaca soru: Serkan Dinç; Ekim'den Mayıs sonuna her hafta) gösterir; kutucukla "yapıldı" işaretlenir.

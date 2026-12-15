@@ -223,7 +223,20 @@ a.btn:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 @media(max-width:600px){.qi{grid-template-columns:minmax(0,1fr)}.qi .row{justify-content:flex-start}}
 .exm{display:block;width:100%;margin-top:4px;min-height:22px;padding:1px 5px;font-size:12px;font-weight:700;text-align:left;border:0;border-radius:4px;background:#1a1817;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .hd.td .exm{background:#fff;color:var(--acc)}
-.exm.okc{background:#1f5fae;color:#fff}.hd.td .exm.okc{background:#fff;color:#1f5fae}
+.exm.okc{background:#1f5fae;color:#fff}.exm.dnc{background:#6b3fa0;color:#fff}.hd.td .exm.dnc{background:#fff;color:#6b3fa0}
+.dnl{display:grid;grid-template-columns:minmax(240px,320px) minmax(0,1fr);gap:16px;align-items:start}
+@media(max-width:820px){.dnl{grid-template-columns:1fr}}
+.dnli{display:grid;gap:8px;max-height:calc(100vh - 160px);overflow:auto;padding:2px}
+@media(max-width:820px){.dnli{max-height:none;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr))}}
+.dnk{display:grid;grid-template-columns:10px minmax(0,1fr);gap:4px 10px;text-align:left;width:100%;padding:10px 12px;border:1.5px solid var(--line);border-radius:8px;background:var(--pan);color:var(--ink);font:inherit;cursor:pointer}
+.dnk[aria-selected=true]{border-color:#6b3fa0;box-shadow:0 0 0 2px #6b3fa0 inset}
+.dnk .dot{width:10px;height:10px;border-radius:50%;margin-top:6px}.dnk b{font-size:16px}.dnk small{display:block;color:var(--mut);font-size:13px}
+.dnk .dnu{grid-column:2;font-size:13px;font-weight:600}.dnk .dnu.r{color:var(--acc)}.dnk .dnu.y{color:#6b3fa0}
+.dnd .pnl{margin-bottom:14px}.dnd h2{margin:0}.dnh{display:flex;justify-content:space-between;gap:10px;align-items:start;flex-wrap:wrap}
+.dnoz{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-top:12px}.dnoz div{border:1px solid var(--line);border-radius:8px;padding:8px 10px}.dnoz b{display:block;font-size:18px}.dnoz span{font-size:13px;color:var(--mut)}
+.dnf{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr));gap:10px 14px}.dnf label{display:grid;gap:4px;font-size:14px;font-weight:600}.dnf .gen{grid-column:1/-1}
+.dngl{display:grid;gap:10px;margin-top:6px}.dng{border-left:4px solid #6b3fa0;padding:6px 0 6px 12px}.dng header{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;align-items:center}.dng header b{font-size:15px}
+.dng p{margin:4px 0 0;font-size:15px;white-space:pre-wrap}.dng .k{color:var(--mut);font-size:13px;font-weight:600;margin-top:6px}.hd.td .exm.okc{background:#fff;color:#1f5fae}
 .okh{display:flex;justify-content:space-between;gap:16px;align-items:center;flex-wrap:wrap;margin-bottom:12px}
 .okh h2{margin:2px 0 4px;font-size:20px}.okk{margin:0;font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--mut)}.okm2{margin:0;font-size:14px;color:var(--mut)}
 .okst{min-width:180px}.okst b{font-size:22px}.okst span{display:block;font-size:13px;color:var(--mut)}.okst i{display:block;height:8px;border-radius:4px;background:var(--line);margin-top:6px;overflow:hidden}.okst i u{display:block;height:100%;background:#1f5fae}
@@ -350,6 +363,7 @@ a.btn:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
   <nav class="tabs" role="tablist">
     <button role="tab" id="t-plan" aria-selected="true">Haftalık plan</button>
     <button role="tab" id="t-ogr" aria-selected="false">Öğrenciler</button>
+    <button role="tab" id="t-dns" aria-selected="false">Danışmanlık <span id="dnN" class="bdg"></span></button>
     <button role="tab" id="t-odm" aria-selected="false">Ödemeler</button>
     <button role="tab" id="t-odv" aria-selected="false">Ödevler <span id="hwN" class="bdg"></span></button>
     <button role="tab" id="t-snv" aria-selected="false">Sınavlar</button>
@@ -384,6 +398,15 @@ a.btn:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
         <div class="pnl"><h2>Yaklaşan sınavlar</h2><div id="exSide"></div></div>
         <div class="pnl"><h2>Ödeme bekleyenler</h2><div id="dueL"></div></div>
       </aside>
+    </div>
+  </section>
+
+  <section id="v-dns" hidden>
+    <div class="tools"><input type="search" id="dnQ" placeholder="Öğrenci ara" aria-label="Danışmanlıkta öğrenci ara"><select class="f" id="dnSir" aria-label="Sıralama" style="width:auto"><option value="sonraki">Sıradaki görüşmeye göre</option><option value="ad">Ada göre</option><option value="son">Son görüşmeye göre</option></select></div>
+    <div class="stats" id="dnStats"></div>
+    <div class="dnl">
+      <div class="dnli" id="dnList" role="listbox" aria-label="Danışmanlık öğrencileri"></div>
+      <div class="dnd" id="dnDet"></div>
     </div>
   </section>
 
@@ -676,13 +699,13 @@ const hm=m=>pad(Math.floor(m/60))+':'+pad(m%60);
 const longD=d=>d.toLocaleDateString('tr-TR',{weekday:'long',day:'numeric',month:'long'});
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
 
-const S={okul:new Map(),students:new Map(),lessons:new Map(),sent:new Map(),exams:new Map(),homework:new Map(),reports:new Map(),progress:new Map()};
+const S={danis:new Map(),okul:new Map(),students:new Map(),lessons:new Map(),sent:new Map(),exams:new Map(),homework:new Map(),reports:new Map(),progress:new Map()};
 let wk=monday(new Date()),selDay=ymd(new Date()),db=null,base=null,mode='local',editL=null,editS=null,undo=null,tmr;
 
 /* ---------- storage ---------- */
 const LK='ozelders-v1';
-function loadLocal(){try{const o=JSON.parse(localStorage.getItem(LK)||'{}');(o.students||[]).forEach(s=>S.students.set(s.id,s));(o.lessons||[]).forEach(l=>S.lessons.set(l.id,l));(o.sent||[]).forEach(x=>S.sent.set(x.id,x));(o.exams||[]).forEach(x=>S.exams.set(x.id,x));(o.homework||[]).forEach(x=>S.homework.set(x.id,x));(o.reports||[]).forEach(x=>S.reports.set(x.id,x));(o.progress||[]).forEach(x=>S.progress.set(x.id,x));(o.okul||[]).forEach(x=>S.okul.set(x.id,x))}catch(e){}}
-function saveLocal(){if(mode!=='local')return;try{localStorage.setItem(LK,JSON.stringify({students:[...S.students.values()],lessons:[...S.lessons.values()],sent:[...S.sent.values()],exams:[...S.exams.values()],homework:[...S.homework.values()],reports:[...S.reports.values()],progress:[...S.progress.values()],okul:[...S.okul.values()]}))}catch(e){}}
+function loadLocal(){try{const o=JSON.parse(localStorage.getItem(LK)||'{}');(o.students||[]).forEach(s=>S.students.set(s.id,s));(o.lessons||[]).forEach(l=>S.lessons.set(l.id,l));(o.sent||[]).forEach(x=>S.sent.set(x.id,x));(o.exams||[]).forEach(x=>S.exams.set(x.id,x));(o.homework||[]).forEach(x=>S.homework.set(x.id,x));(o.reports||[]).forEach(x=>S.reports.set(x.id,x));(o.progress||[]).forEach(x=>S.progress.set(x.id,x));(o.okul||[]).forEach(x=>S.okul.set(x.id,x));(o.danis||[]).forEach(x=>S.danis.set(x.id,x))}catch(e){}}
+function saveLocal(){if(mode!=='local')return;try{localStorage.setItem(LK,JSON.stringify({students:[...S.students.values()],lessons:[...S.lessons.values()],sent:[...S.sent.values()],exams:[...S.exams.values()],homework:[...S.homework.values()],reports:[...S.reports.values()],progress:[...S.progress.values()],okul:[...S.okul.values()],danis:[...S.danis.values()]}))}catch(e){}}
 async function put(kind,obj){S[kind].set(obj.id,obj);render();if(mode==='db'){try{await db.doc(base+kind+'/'+obj.id).set(obj)}catch(e){note('Kaydedilemedi, tekrar deneyin.',1)}}else saveLocal()}
 async function del(kind,id){S[kind].delete(id);render();if(mode==='db'){try{await db.doc(base+kind+'/'+id).delete()}catch(e){note('Silinemedi.',1)}}else saveLocal()}
 function note(t,err){const n=$('note');n.textContent=t;n.style.color=err?'var(--acc)':''}
@@ -696,9 +719,9 @@ async function boot(){
     const id=await u.id();if(!id)throw 0;
     base='data/users/'+id+'/lists/';
     let got=0;
-    for(const k of['students','lessons','sent','exams','homework','reports','progress','okul']){
+    for(const k of['students','lessons','sent','exams','homework','reports','progress','okul','danis']){
       db.collection(base+k).onSnapshot(snap=>{
-        if(mode!=='db'){mode='db';S.students.clear();S.lessons.clear();S.sent.clear();S.exams.clear();S.homework.clear();S.reports.clear();S.progress.clear();S.okul.clear()}
+        if(mode!=='db'){mode='db';S.students.clear();S.lessons.clear();S.sent.clear();S.exams.clear();S.homework.clear();S.reports.clear();S.progress.clear();S.okul.clear();S.danis.clear()}
         const m=S[k];m.clear();snap.docs.forEach(d=>m.set(d.id,{...d.data(),id:d.id}));
         if(k==='lessons'&&!G.loaded)loadG();
         if(++got>=2||snap.metadata?.fromCache===false){clearTimeout(fallback);note('Verileriniz hesabınızda saklanıyor; her cihazdan erişebilirsiniz.')}
@@ -717,14 +740,14 @@ const dueOf=sid=>[...S.lessons.values()].filter(l=>l.status==='done'&&!l.paid&&(
 var render=function(){
   const empty=!S.students.size&&!S.lessons.size;
   $('emptyHero').hidden=!empty;
-  renderWeek();renderDay();renderDue();renderStudents();renderPay();renderRep();renderQ();renderEx();renderHw();renderGR();if(typeof renderOkul==='function')renderOkul();
+  renderWeek();renderDay();renderDue();renderStudents();renderPay();renderRep();renderQ();renderEx();renderHw();renderGR();if(typeof renderOkul==='function')renderOkul();if(typeof renderDanis==='function')renderDanis();
 }
 function renderWeek(){
   const days=[...Array(7)].map((_,i)=>addD(wk,i)),t=ymd(new Date());
   const e=days[6];
   $('wkLbl').textContent=wk.getDate()+' '+wk.toLocaleDateString('tr-TR',{month:'long'})+' – '+e.toLocaleDateString('tr-TR',{day:'numeric',month:'long',year:'numeric'});
   const hh=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--hh'))||52;
-  let h='<div class="hd" style="border-left:0"></div>'+days.map((d,i)=>{const k=ymd(d);const ex=examsOn(k);return `<div class="hd${k===t?' td':''}">${DAYS[i]}<b>${d.getDate()}</b>${ex.map(x=>`<button class="exm" data-x="${esc(x.id)}" title="${esc(exTitle(x))}">${esc(exShort(x))}</button>`).join('')}${(typeof okGun==='function'?okGun(k):[]).map(o=>`<button class="exm okc" data-okg="${esc(o.id)}" title="Okul: ${esc(o.t)}">Okul: ${esc(o.t)}</button>`).join('')}</div>`}).join('');
+  let h='<div class="hd" style="border-left:0"></div>'+days.map((d,i)=>{const k=ymd(d);const ex=examsOn(k);return `<div class="hd${k===t?' td':''}">${DAYS[i]}<b>${d.getDate()}</b>${ex.map(x=>`<button class="exm" data-x="${esc(x.id)}" title="${esc(exTitle(x))}">${esc(exShort(x))}</button>`).join('')}${(typeof dnGun==='function'?dnGun(k):[]).map(s=>`<button class="exm dnc" data-dng="${esc(s.id)}" title="Danışmanlık görüşmesi: ${esc(s.name)}">Görüşme: ${esc(s.name.split(' ')[0])}</button>`).join('')}${(typeof okGun==='function'?okGun(k):[]).map(o=>`<button class="exm okc" data-okg="${esc(o.id)}" title="Okul: ${esc(o.t)}">Okul: ${esc(o.t)}</button>`).join('')}</div>`}).join('');
   h+='<div class="tm">'+[...Array(H1-H0)].map((_,i)=>`<div>${i?pad(H0+i)+':00':''}</div>`).join('')+'</div>';
   const now=new Date(),nm=now.getHours()*60+now.getMinutes();
   h+=days.map(d=>{const k=ymd(d);
@@ -812,9 +835,9 @@ $('fSf').onsubmit=e=>{e.preventDefault();const name=$('sN').value.trim();if(!nam
   if(editS&&G.auto)[...S.lessons.values()].filter(l=>l.sid===editS.id&&l.gid).forEach(l=>gq(l.id));if(editS&&G.auto)[...S.exams.values()].filter(x=>x.sid===editS.id&&x.gid).forEach(x=>gq(x.id,null,'exams'));
   $('dS').close();if(!editS)toast(name+' eklendi. Şimdi ders planlayabilirsiniz.');};
 $('sDel').onclick=()=>{const s=editS,ls=[...S.lessons.values()].filter(l=>l.sid===s.id);$('dS').close();
-  const xs=[...S.exams.values()].filter(x=>x.sid===s.id);xs.forEach(delX);const hs=[...S.homework.values()].filter(h=>h.sid===s.id);hs.forEach(h=>del('homework',h.id));
+  const xs=[...S.exams.values()].filter(x=>x.sid===s.id);xs.forEach(delX);const hs=[...S.homework.values()].filter(h=>h.sid===s.id);hs.forEach(h=>del('homework',h.id));const ds=[...S.danis.values()].filter(d=>d.sid===s.id);ds.forEach(d=>del('danis',d.id));
   del('students',s.id);ls.forEach(delL);
-  toast(s.name+' ve '+ls.length+' dersi silindi.',()=>{put('students',s);ls.forEach(l=>saveL({...l,gid:null,gh:null}));xs.forEach(x=>saveX({...x,gid:null,gh:null}));hs.forEach(h=>put('homework',h))})};
+  toast(s.name+' ve '+ls.length+' dersi silindi.',()=>{put('students',s);ls.forEach(l=>saveL({...l,gid:null,gh:null}));xs.forEach(x=>saveX({...x,gid:null,gh:null}));hs.forEach(h=>put('homework',h));ds.forEach(d=>put('danis',d))})};
 
 function toast(msg,fn,lab){$('tMsg').textContent=msg;undo=fn||null;$('tUndo').textContent=lab||'Geri al';$('tUndo').hidden=!fn;$('toast').style.display='flex';clearTimeout(tmr);tmr=setTimeout(()=>$('toast').style.display='none',fn?7000:3500)}
 $('tUndo').onclick=()=>{undo?.();undo=null;$('toast').style.display='none'};
@@ -836,7 +859,7 @@ $('prev').onclick=()=>{wk=addD(wk,-7);render()};$('next').onclick=()=>{wk=addD(w
 $('thisW').onclick=()=>{wk=monday(new Date());selDay=ymd(new Date());render()};
 $('addL').onclick=()=>openL();
 [$('addS'),$('addS2'),$('addS3')].forEach(b=>b.onclick=()=>openS());
-const tabs={plan:'t-plan',ogr:'t-ogr',odm:'t-odm',odv:'t-odv',snv:'t-snv',okt:'t-okt',muf:'t-muf',gel:'t-gel',msj:'t-msj',rap:'t-rap'};
+const tabs={plan:'t-plan',ogr:'t-ogr',dns:'t-dns',odm:'t-odm',odv:'t-odv',snv:'t-snv',okt:'t-okt',muf:'t-muf',gel:'t-gel',msj:'t-msj',rap:'t-rap'};
 function show(v){for(const[k,t]of Object.entries(tabs)){$(t).setAttribute('aria-selected',k===v);$('v-'+k).hidden=k!==v}try{localStorage.setItem(LK+'-tab',v)}catch(e){}}
 Object.entries(tabs).forEach(([k,t])=>$(t).onclick=()=>show(k));
 try{const v=localStorage.getItem(LK+'-tab');if(tabs[v])show(v)}catch(e){}
@@ -1094,6 +1117,83 @@ const exTitle=x=>{const k=x.kind==='Okul yazılısı'&&x.subject?'yazılısı':x
 const exShort=x=>st(x.sid).name.split(' ')[0]+': '+(x.subject||x.kind);
 const exDate=x=>parse(x.date).toLocaleDateString('tr-TR',{day:'numeric',month:'long',weekday:'long'})+(x.time?' (saat '+x.time+')':'');
 const daysTo=d=>Math.round((parse(d)-parse(ymd(new Date())))/864e5);
+/* ---------- danışmanlık: ajandadaki öğrenciler için hedef, görüşme ve izleme ---------- */
+let dnSec=null,dnSonId=null,dnTemizle=false;
+const dnProf=sid=>S.danis.get('dp-'+sid)||{id:'dp-'+sid,tip:'profil',sid};
+const dnGor=sid=>[...S.danis.values()].filter(d=>d.tip==='gorusme'&&d.sid===sid).sort((a,b)=>b.date.localeCompare(a.date)||String(b.id).localeCompare(String(a.id)));
+const dnSonraki=sid=>dnProf(sid).sonraki||'';
+const dnGun=d=>[...S.students.values()].filter(s=>dnSonraki(s.id)===d);
+function dnOzet(sid){const t=ymd(new Date()),f30=ymd(addD(new Date(),-30)),f60=ymd(addD(new Date(),-60));
+  const ls=[...S.lessons.values()].filter(l=>l.sid===sid&&l.status==='done');
+  const hw=[...S.homework.values()].filter(h=>h.sid===sid),chk=hw.filter(h=>h.status!=='open'&&(h.due||'')>=f60);
+  const oran=chk.length?Math.round(chk.reduce((a,h)=>a+(h.status==='done'?1:h.status==='partial'?.5:0),0)/chk.length*100):null;
+  const xs=[...S.exams.values()].filter(x=>x.sid===sid).sort((a,b)=>a.date.localeCompare(b.date));
+  const son=[...xs].reverse().find(x=>x.date<=t&&num(x.score)!=null),yak=xs.find(x=>x.date>=t);
+  return{d30:ls.filter(l=>l.date>=f30).length,dT:ls.length,acik:hw.filter(h=>h.status==='open').length,oran,son,yak}}
+function renderDanis(){
+  if(!$('dnList'))return;
+  const t=ymd(new Date()),q=($('dnQ').value||'').toLocaleLowerCase('tr'),sir=$('dnSir').value;
+  const all=[...S.students.values()];
+  const gec=all.filter(s=>{const n=dnSonraki(s.id);return n&&n<t}).length,bh=all.filter(s=>{const n=dnSonraki(s.id),e=ymd(addD(monday(new Date()),6));return n&&n>=t&&n<=e}).length,hic=all.filter(s=>!dnGor(s.id).length).length;
+  $('dnN').textContent=gec?String(gec):'';
+  $('dnStats').innerHTML=[[all.length,'öğrenci'],[bh,'görüşme bu hafta'],[gec,'gecikmiş görüşme',gec>0],[hic,'henüz görüşülmemiş']].map(([b,x,w])=>`<div${w?' class="warn"':''}><b>${b}</b><span>${x}</span></div>`).join('');
+  if(!all.length){$('dnList').innerHTML='';$('dnDet').innerHTML='<div class="pnl"><h2>Henüz öğrenci yok</h2><p>Ajandaya eklediğiniz her öğrenci burada otomatik olarak görünür. Danışmanlık hedeflerini ve görüşme notlarını buradan tutarsınız.</p><button class="p" data-dnyeni>Öğrenci ekle</button></div>';return}
+  let ls=all.filter(s=>!q||(s.name+' '+(s.subject||'')+' '+(s.level||'')).toLocaleLowerCase('tr').includes(q));
+  const sonG=s=>dnGor(s.id)[0]?.date||'';
+  ls.sort((a,b)=>sir==='ad'?a.name.localeCompare(b.name,'tr'):sir==='son'?(sonG(b)).localeCompare(sonG(a))||a.name.localeCompare(b.name,'tr'):((dnSonraki(a.id)||'9999')).localeCompare(dnSonraki(b.id)||'9999')||a.name.localeCompare(b.name,'tr'));
+  if(!dnSec||!S.students.has(dnSec))dnSec=ls[0]?.id||all[0].id;
+  $('dnList').innerHTML=ls.length?ls.map(s=>{const n=dnSonraki(s.id),g=dnGor(s.id)[0],P=dnProf(s.id);
+    const u=n?(n<t?`<span class="dnu r">Görüşme gecikti · ${esc(sD(n))}</span>`:`<span class="dnu y">Sıradaki görüşme · ${n===t?'bugün':esc(sD(n))}</span>`):'';
+    return `<button class="dnk" role="option" aria-selected="${s.id===dnSec}" data-dn="${esc(s.id)}"><span class="dot" style="background:${esc(s.color)}"></span><span><b>${esc(s.name)}</b><small>${esc([s.subject,s.level,P.hedef].filter(Boolean).join(' · ')||'Bilgi girilmedi')}</small><small>${g?'Son görüşme: '+esc(sD(g.date)):'Henüz görüşme yok'}</small></span>${u}</button>`}).join(''):'<p class="empty">Aramaya uyan öğrenci yok.</p>';
+  dnDetay();
+}
+function dnDetay(){
+  const s=S.students.get(dnSec);if(!s){$('dnDet').innerHTML='';dnSonId=null;return}
+  const eski={},odak=document.activeElement?.closest?.('#dnDet')?document.activeElement.id:'';if(dnSonId===s.id)$('dnDet').querySelectorAll('input[id],select[id],textarea[id]').forEach(e=>eski[e.id]=e.value);
+  if(!eski.dnGS)delete eski.dnGS;
+  if(dnTemizle){['dnGN','dnGA','dnGS','dnGT','dnGK'].forEach(k=>delete eski[k]);dnTemizle=false}
+  const P=dnProf(s.id),O=dnOzet(s.id),G=dnGor(s.id),t=ymd(new Date());
+  const ex=x=>x?`${esc(exTitle(x))}${x.score?' · '+esc(x.score)+(x.max?' / '+esc(x.max):''):''}`:'—';
+  const sel=(id,v,ops)=>`<select class="f" id="${id}">${ops.map(o=>`<option${o===v?' selected':''}>${esc(o)}</option>`).join('')}</select>`;
+  $('dnDet').innerHTML=`<div class="pnl"><div class="dnh"><div><h2>${esc(s.name)}</h2><p style="margin:2px 0 0;color:var(--mut)">${esc([s.subject,s.level,s.phone].filter(Boolean).join(' · ')||'Ders ve seviye bilgisi yok')}</p></div><div class="row"><button data-dnders>Ders ekle</button><button data-dnogr>Öğrenci bilgileri</button></div></div>
+    <div class="dnoz"><div><b>${O.d30}</b><span>ders · son 30 gün (toplam ${O.dT})</span></div><div><b>${O.oran==null?'—':'%'+O.oran}</b><span>ödev yapma · son 60 gün</span></div><div><b>${O.acik}</b><span>açık ödev</span></div><div><b>${ex(O.son)}</b><span>son sınav sonucu${O.son?' · '+esc(sD(O.son.date)):''}</span></div><div><b>${ex(O.yak)}</b><span>yaklaşan sınav${O.yak?' · '+esc(sD(O.yak.date)):''}</span></div></div></div>
+  <div class="pnl"><h2 style="margin-bottom:10px">Danışmanlık hedefleri</h2><form class="dnf" id="dnPF">
+    <label>Hedef sınav ${sel('dnHS',P.hedefSinav||'',['','YKS (TYT-AYT)','LGS','Okul başarısı','Mezun hazırlık','Diğer'])}</label>
+    <label>Hedef bölüm / okul<input class="f" id="dnH" value="${esc(P.hedef||'')}" placeholder="ör. İTÜ Bilgisayar Müh."></label>
+    <label>Hedef puan / net<input class="f" id="dnHP" value="${esc(P.hedefPuan||'')}" placeholder="ör. TYT Mat 30 net"></label>
+    <label>Görüşme sıklığı ${sel('dnSk',P.siklik||'',['','Haftalık','2 haftada bir','Aylık'])}</label>
+    <label>Sıradaki görüşme<input class="f" type="date" id="dnSn" value="${esc(P.sonraki||'')}"></label>
+    <label class="gen">Güçlü yönleri<textarea class="f" id="dnGu">${esc(P.guclu||'')}</textarea></label>
+    <label class="gen">Gelişim alanları<textarea class="f" id="dnGe">${esc(P.gelisim||'')}</textarea></label>
+    <label class="gen">Çalışma planı / notlar<textarea class="f" id="dnPl">${esc(P.plan||'')}</textarea></label>
+    <div class="gen row" style="align-items:center"><button class="p" type="submit">Hedefleri kaydet</button><span style="font-size:13px;color:var(--mut)">Alanlar değiştikçe otomatik kaydedilir.</span></div></form></div>
+  <div class="pnl"><h2 style="margin-bottom:10px">Görüşme ekle</h2><form class="dnf" id="dnGF">
+    <label>Tarih<input class="f" type="date" id="dnGT" value="${t}" required></label>
+    <label>Görüşülen ${sel('dnGK','Öğrenci',['Öğrenci','Veli','Öğrenci ve veli'])}</label>
+    <label>Sıradaki görüşme<input class="f" type="date" id="dnGS" value="${esc(dnOneri(P,t))}"></label>
+    <label class="gen">Konuşulanlar<textarea class="f" id="dnGN" required placeholder="ör. Deneme sonuçları, motivasyon, çalışma saatleri"></textarea></label>
+    <label class="gen">Alınan kararlar / ödevler<textarea class="f" id="dnGA" placeholder="ör. Her gün 40 soru, hafta sonu 1 deneme"></textarea></label>
+    <div class="gen row"><button class="p" type="submit">Görüşmeyi kaydet</button></div></form></div>
+  <div class="pnl"><h2>Görüşme geçmişi <span style="font-weight:400;color:var(--mut);font-size:15px">(${G.length})</span></h2><div class="dngl">${G.length?G.map(g=>`<div class="dng"><header><b>${esc(lD(g.date))} · ${esc(g.kim||'Öğrenci')}</b><button class="g" data-dnsil="${esc(g.id)}" aria-label="Görüşmeyi sil">Sil</button></header><p>${esc(g.not)}</p>${g.karar?`<div class="k">Kararlar</div><p>${esc(g.karar)}</p>`:''}</div>`).join(''):'<p class="empty">Henüz görüşme kaydı yok.</p>'}</div></div>`;
+  Object.entries(eski).forEach(([k,v])=>{const e=document.getElementById(k);if(e&&e.value!==v)e.value=v});dnSonId=s.id;if(odak)document.getElementById(odak)?.focus({preventScroll:true});
+}
+function dnOneri(P,t){const k={'Haftalık':7,'2 haftada bir':14,'Aylık':30}[P.siklik];return k?ymd(addD(parse(t),k)):''}
+function dnAc(sid){dnSec=sid;show('dns');renderDanis();requestAnimationFrame(()=>$('dnDet').scrollIntoView({block:'start',behavior:'smooth'}))}
+$('dnQ').oninput=renderDanis;$('dnSir').onchange=renderDanis;
+$('dnList').addEventListener('click',e=>{const b=e.target.closest('[data-dn]');if(b){dnSec=b.dataset.dn;renderDanis();if(matchMedia('(max-width:820px)').matches)$('dnDet').scrollIntoView({block:'start',behavior:'smooth'})}});
+$('dnDet').addEventListener('click',e=>{
+  if(e.target.closest('[data-dnyeni]'))return openS();
+  if(e.target.closest('[data-dnders]'))return openL(null,null,null,{sid:dnSec});
+  if(e.target.closest('[data-dnogr]'))return openS(dnSec);
+  const d=e.target.closest('[data-dnsil]');if(d){const g=S.danis.get(d.dataset.dnsil);if(!g)return;del('danis',g.id);toast('Görüşme silindi.',()=>put('danis',g))}});
+const dnProfKaydet=s=>put('danis',{...dnProf(s),hedefSinav:$('dnHS').value,hedef:$('dnH').value.trim(),hedefPuan:$('dnHP').value.trim(),siklik:$('dnSk').value,sonraki:$('dnSn').value,guclu:$('dnGu').value.trim(),gelisim:$('dnGe').value.trim(),plan:$('dnPl').value.trim()});
+$('dnDet').addEventListener('change',e=>{if(e.target.closest('#dnPF')&&dnSec)dnProfKaydet(dnSec)});
+$('dnDet').addEventListener('submit',e=>{e.preventDefault();const s=dnSec;if(!s)return;
+  if(e.target.id==='dnPF'){dnProfKaydet(s);if(0)put('danis',{...dnProf(s),hedefSinav:$('dnHS').value,hedef:$('dnH').value.trim(),hedefPuan:$('dnHP').value.trim(),siklik:$('dnSk').value,sonraki:$('dnSn').value,guclu:$('dnGu').value.trim(),gelisim:$('dnGe').value.trim(),plan:$('dnPl').value.trim()});toast('Danışmanlık hedefleri kaydedildi.')}
+  if(e.target.id==='dnGF'){const not=$('dnGN').value.trim();if(!not){$('dnGN').focus();return}
+    const g={id:uid(),tip:'gorusme',sid:s,date:$('dnGT').value||ymd(new Date()),kim:$('dnGK').value,not,karar:$('dnGA').value.trim()};
+    const sn=$('dnGS').value;dnProfKaydet(s);dnTemizle=true;put('danis',g);put('danis',{...dnProf(s),sonraki:sn});toast('Görüşme kaydedildi.'+(sn?' Sıradaki: '+sD(sn)+'.':''),()=>del('danis',g.id))}});
+$('cal').addEventListener('click',e=>{const b=e.target.closest('[data-dng]');if(b){e.stopPropagation();dnAc(b.dataset.dng)}},true);
 /* ---------- okul iş takvimi (okulun onaylı PDF'i + sorumlu öğretmen notu) ---------- */
 const OKUL={kurum:'Özel TED Şanlıurfa Anadolu Lisesi',baslik:'2026-2027 Matematik Sosyal Etkinlik İş Takvimi',onay:'07.09.2026 · Uygundur · Arif TAŞ, Okul Müdürü',
   amac:['Matematiğe yön vermiş Türk ve yabancı bilim insanlarını tanımak','Bu bilgiler ışığında öğrencilerimizin hayata bakış açılarını şekillendirmek'],
@@ -1595,7 +1695,7 @@ const pwaDl={async save({filename,data}){
     try{if(navigator.canShare?.({files:[file]})){await navigator.share({files:[file],title:filename});return}}
     catch(e){if(e?.name==='AbortError')throw{code:'declined'}}}
   const u=URL.createObjectURL(file),a=document.createElement('a');a.href=u;a.download=filename;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),30000)}};
-const KINDS=['students','lessons','sent','exams','homework','reports','progress','okul'];
+const KINDS=['students','lessons','sent','exams','homework','reports','progress','okul','danis'];
 function snap(){const o={};KINDS.forEach(k=>o[k]=[...S[k].values()]);let prof={};try{prof=JSON.parse(localStorage.getItem(LK+'-prof')||'{}')}catch(e){}return{app:'ozel-ders-ajandasi',v:1,exported:new Date().toISOString(),data:o,prof}}
 function bkInfo(){let t='';try{t=localStorage.getItem(LK+'-bk')||''}catch(e){}
   $('bkInfo').textContent=`Bu cihazda: ${S.students.size} öğrenci, ${S.lessons.size} ders, ${S.exams.size} sınav, ${S.homework.size} ödev. `+(t?'Son yedek: '+lD(t)+'.':'Henüz yedek alınmadı.')}
