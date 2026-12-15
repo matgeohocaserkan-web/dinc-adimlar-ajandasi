@@ -82,6 +82,15 @@ td.n,th.n{text-align:right}
 input[type=search]{min-height:44px;padding:0 12px;border:1.5px solid var(--line);border-radius:6px;background:var(--pan);width:min(320px,100%)}
 dialog{border:1.5px solid var(--ink);border-radius:10px;background:var(--pan);color:var(--ink);padding:0;width:min(520px,calc(100vw - 24px))}
 dialog::backdrop{background:rgba(20,18,16,.45)}
+dialog.pdfv{width:min(1040px,100vw);max-width:100vw;height:min(100dvh,1200px);max-height:100dvh;border-radius:10px;overflow:hidden}
+dialog.pdfv[open]{display:flex;flex-direction:column}
+.pvh{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:10px 12px;border-bottom:1.5px solid var(--ink);background:var(--pan)}
+.pvh b{flex:1 1 200px;font-size:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pvh span{font-size:13px;color:var(--mut);min-width:5em}
+.pvh button{min-height:44px;min-width:44px}
+.pvb{flex:1;overflow:auto;background:#5b5853;padding:12px;display:grid;justify-items:center;align-content:start;gap:12px;overscroll-behavior:contain}
+.pvb canvas{background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.35);max-width:none}
+.pvb p{color:#fff;margin:24px 0;font-size:15px}
 dialog form{padding:20px;display:grid;gap:12px}
 .fg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 label{display:grid;gap:4px;font-size:14px;color:var(--mut)}
@@ -640,6 +649,7 @@ a.btn:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
   </div>
 </form></dialog>
 
+<dialog id="dPdf" class="pdfv" aria-labelledby="pvT"><div class="pvh"><b id="pvT">Belge</b><span id="pvN" role="status"></span><button type="button" id="pvZo" aria-label="Küçült">−</button><button type="button" id="pvZi" aria-label="Büyüt">+</button><button type="button" id="pvDl">İndir</button><button type="button" class="p" id="pvX">Kapat</button></div><div id="pvB" class="pvb"></div></dialog>
 <dialog id="dRg"><form method="dialog">
   <h2 id="rgT">Öğrenci rehberi</h2>
   <label>Mesaj (göndermeden önce düzenleyebilirsiniz)<textarea class="f" id="rgX" rows="14"></textarea></label>
@@ -1380,12 +1390,32 @@ $('scList').addEventListener('click',async e=>{
     if(sinav)setTimeout(()=>{if(!S.sonuc.has(x.id))toast('Sınavlar sekmesindeki sonuç kaydı korunuyor; isterseniz oradan silebilirsiniz.')},7600);return}
   const id=(a||i)?.dataset.scac||(a||i)?.dataset.scin;if(id)scIslem(id,!!a)});
 
+const PDFJS='lib/pdf.min.js',PDFJSW='lib/pdf.worker.min.js';
+const PV={doc:null,id:null,z:1,tok:0};
+async function pvKutuphane(){await lib(PDFJSW);await lib(PDFJS);const L=window.pdfjsLib;if(!L)throw 0;L.GlobalWorkerOptions.workerSrc=PDFJSW;return L}
+async function pvCiz(){const tok=++PV.tok,B=$('pvB'),d=PV.doc;if(!d)return;B.innerHTML='';
+  const W=Math.max(240,(B.clientWidth-24)*PV.z),dpr=Math.min(window.devicePixelRatio||1,2.5);
+  for(let i=1;i<=d.numPages;i++){if(tok!==PV.tok)return;$('pvN').textContent=`Sayfa ${i}/${d.numPages}`;
+    const pg=await d.getPage(i);if(tok!==PV.tok)return;const v1=pg.getViewport({scale:1}),sc=W/v1.width,v=pg.getViewport({scale:sc*dpr});
+    const c=document.createElement('canvas');c.width=Math.floor(v.width);c.height=Math.floor(v.height);c.style.width=Math.floor(v.width/dpr)+'px';c.style.height=Math.floor(v.height/dpr)+'px';
+    c.setAttribute('role','img');c.setAttribute('aria-label','Sayfa '+i);B.append(c);
+    await pg.render({canvasContext:c.getContext('2d'),viewport:v}).promise;pg.cleanup()}
+  if(tok===PV.tok)$('pvN').textContent=d.numPages+' sayfa'+(PV.z!==1?' · %'+Math.round(PV.z*100):'')}
+async function pvAc(x,b){const D=$('dPdf');$('pvT').textContent=x.baslik||x.dosya?.ad||'Belge';$('pvB').innerHTML='<p>PDF açılıyor…</p>';$('pvN').textContent='';PV.id=x.id;PV.z=1;
+  if(!D.open)D.showModal();
+  try{const L=await pvKutuphane();const buf=await b.arrayBuffer();PV.doc?.destroy?.();PV.doc=await L.getDocument({data:new Uint8Array(buf),isEvalSupported:false}).promise;if(PV.id!==x.id)return;await pvCiz()}
+  catch(e){$('pvB').innerHTML='<p>PDF burada gösterilemedi. İndir düğmesiyle cihazınıza kaydedip açabilirsiniz.</p>'}}
+function pvKapat(){PV.tok++;PV.doc?.destroy?.();PV.doc=null;PV.id=null;$('pvB').innerHTML='';$('pvN').textContent='';const D=$('dPdf');if(D.open)D.close()}
+$('pvX').onclick=pvKapat;$('dPdf').addEventListener('cancel',e=>{e.preventDefault();pvKapat()});
+$('pvZi').onclick=()=>{if(!PV.doc)return;PV.z=Math.min(3,+(PV.z+.25).toFixed(2));pvCiz()};
+$('pvZo').onclick=()=>{if(!PV.doc)return;PV.z=Math.max(.5,+(PV.z-.25).toFixed(2));pvCiz()};
+$('pvDl').onclick=()=>{if(PV.id)scIslem(PV.id,false)};
+{let pvW=0;const pvRO=new ResizeObserver(en=>{const w=Math.round(en[0].contentRect.width);if(PV.doc&&pvW&&Math.abs(w-pvW)>40)pvCiz();pvW=w});pvRO.observe($('pvB'))}
 async function scIslem(id,ac){const a=ac,x=S.sonuc.get(id);if(!x)return;
-  if(a&&x.dosya?.yer==='asset'){window.open(x.dosya.url||'/_blob/'+x.dosya.aid,'_blank','noopener');return}
   let b;try{b=await scBlob(x)}catch(err){}
   if(!b){toast('PDF bulunamadı.');return}
   const pb=b.type==='application/pdf'?b:new Blob([b],{type:'application/pdf'});
-  if(a){const u=URL.createObjectURL(pb),w=window.open(u,'_blank');if(!w){const l=document.createElement('a');l.href=u;l.target='_blank';l.rel='noopener';document.body.append(l);l.click();l.remove()}setTimeout(()=>URL.revokeObjectURL(u),60000);return}
+  if(a){pvAc(x,pb);return}
   try{const dl=typeof pwaDl!=='undefined'?pwaDl:(window.claude?.use?await claude.use('downloads'):null);
     if(dl)await dl.save({filename:scDosyaAdi(x),data:pb});
     else{const u=URL.createObjectURL(pb),l=document.createElement('a');l.href=u;l.download=scDosyaAdi(x);document.body.append(l);l.click();l.remove();setTimeout(()=>URL.revokeObjectURL(u),30000)}}

@@ -1,8 +1,8 @@
 /* Dinç Adımlar Ajandası – çevrimdışı önbellek. Yeni sürüm yayınlarken SURUM değerini artırın. */
-const SURUM = 'ajanda-6d229677c9';
+const SURUM = 'ajanda-dbd47935fc';
 const DOSYALAR = [
   './', 'index.html', 'manifest.webmanifest', 'marka.js',
-  'lib/html2canvas.min.js', 'lib/jspdf.umd.min.js',
+  'lib/html2canvas.min.js', 'lib/jspdf.umd.min.js', 'lib/pdf.min.js', 'lib/pdf.worker.min.js',
   'fonts/schibsted-latin.woff2', 'fonts/schibsted-latin-ext.woff2',
   'icons/icon-192.png', 'icons/icon-512.png', 'icons/maskable-192.png', 'icons/maskable-512.png',
   'icons/apple-touch-icon.png', 'icons/favicon-64.png',
