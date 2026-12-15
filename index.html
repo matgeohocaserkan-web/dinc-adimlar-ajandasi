@@ -419,6 +419,8 @@ a.btn:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
       <h2>Ajandanız boş</h2>
       <p>Önce bir öğrenci ekleyin, sonra takvimde boş bir saate tıklayarak ders planlayın. Haftalık tekrar eden dersleri tek seferde oluşturabilirsiniz.</p>
       <div class="row"><button class="p" id="addS2">İlk öğrenciyi ekle</button><button id="demo">Örnek verilerle dene</button></div>
+      <p style="margin:10px 0 0;font-size:14px">Öğrencileriniz claude.ai'deki ajandada ya da başka bir cihazda mı? Aktarım veya yedek dosyasını seçip <b>Mevcut verilerle birleştir</b> deyin.</p>
+      <div class="row"><button class="p" id="aktB">Aktarım / yedek dosyası yükle</button></div>
     </div>
     <div class="okb" id="okBand" hidden></div>
     <div class="lay">
@@ -2067,6 +2069,7 @@ $('bkMg').onclick=async()=>{if(!bkData)return;const prev=snap();$('bkMg').disabl
     toast(`Birleştirildi: ${s.ogr} yeni öğrenci, ${s.ogrG} öğrenci güncellendi, ${s.ek} kayıt eklendi`+(s.atla?`, ${s.atla} zaten vardı`:'')+'.',()=>applySnap(prev))}
   catch(e){$('bkErr').textContent='Birleştirme yapılamadı.'}finally{$('bkMg').disabled=false}};
 navigator.storage?.persist?.().catch(()=>{});
+$('aktB').onclick=()=>$('bkB').click();
 let instEv=null;
 addEventListener('beforeinstallprompt',e=>{e.preventDefault();instEv=e;$('instB').hidden=false});
 $('instB').onclick=async()=>{if(!instEv)return;instEv.prompt();try{await instEv.userChoice}catch(e){}instEv=null;$('instB').hidden=true};
