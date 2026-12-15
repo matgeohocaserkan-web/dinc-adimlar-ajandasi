@@ -66,6 +66,8 @@ Diğer her şey aynıdır:
 - Sıradaki görüşme haftalık planda mor etiketle görünür; geciken görüşmeler sekmede kırmızı rozetle sayılır.
 - Kayıtlar yedeğe dahildir; öğrenci silinirse danışmanlık kayıtları da silinir (geri alınabilir).
 
+**Danışmanlık rehberi:** Danışmanlık sekmesinin üstünde iyi danışmanlığın 9 ilkesi, 10–15 dakikalık görüşme akışı ve 11. sınıf notu bulunur. Görüşme kaydına yanlış türleri (bilgi eksiği, dikkat hatası, süre sorunu), küçük ve ölçülebilir bir hedef ve hedef tarihi girilir; sonraki görüşmede hedefin sonucu işaretlenir. "Öğrenciye rehber gönder" öğrenciye yönelik kısa rehberi kopyalar, paylaşır ya da WhatsApp'ta açar.
+
 **Okul takvimi:** Özel TED Şanlıurfa Anadolu Lisesi 2026-2027 Matematik Sosyal Etkinlik İş Takvimi ve sorumlu öğretmen dağılımı ajandaya işlendi.
 
 - **Haftalık planın üstündeki şerit** gösterilen haftanın ayına ait okul görevlerini (pano, sorumlu öğretmen) ve o haftanın soru görevlerini (panoya soru: Serdar Altun, ağaca soru: Serkan Dinç; Ekim'den Mayıs sonuna her hafta) gösterir; kutucukla "yapıldı" işaretlenir.
