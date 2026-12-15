@@ -58,6 +58,9 @@ Diğer her şey aynıdır:
 
 ## 5. Logo ve reklam
 
+**Giriş ekranı:** Uygulama açılırken logonuz, sloganınız ve reklamınız mavi bir giriş ekranında gösterilir; "Ajandaya gir" ile ajandaya geçilir. Ayarları `marka.js` içindeki `giris` bölümündedir: kapatmak için `goster: false`, renkler için `renk`/`vurgu`, kendiliğinden geçmesi için `otomatikGecSaniye`. Kısayollardan (Ders ekle vb.) açılınca giriş ekranı atlanır.
+
+
 > **Hazır ayar:** Logo (`marka/logo.png`) ve reklam kartı "Serkan Dinç Matematik" sitesindeki logo ve tanıtım metniyle doldurulmuştur. Uygulama simgeleri (`icons/`) de bu logodan üretildi. Değiştirmek için `marka.js` dosyasını düzenleyin.
 
 

@@ -120,6 +120,26 @@ dialog{max-height:calc(100dvh - 24px - env(safe-area-inset-top) - env(safe-area-
 #promo:not(:has(img)){grid-template-columns:minmax(0,1fr) auto}
 @media (max-width:600px){#promo{grid-template-columns:auto minmax(0,1fr)}#promo:not(:has(img)),#promo.wide{grid-template-columns:minmax(0,1fr)}#promo:not(.wide) img{max-height:52px;max-width:96px}#promo b{font-size:16px}#promo p{font-size:14px}#promo .pr{grid-column:1/-1;justify-content:space-between}}
 .promoAlt{margin:0 0 40px!important}
+#giris{position:fixed;inset:0;z-index:100;overflow-y:auto;color:#fff;
+  background:radial-gradient(120% 80% at 50% 0%,color-mix(in srgb,var(--gr) 70%,#fff) 0%,var(--gr) 45%,color-mix(in srgb,var(--gr) 55%,#000) 100%);
+  padding:max(24px,env(safe-area-inset-top)) max(20px,env(safe-area-inset-right)) max(24px,env(safe-area-inset-bottom)) max(20px,env(safe-area-inset-left))}
+#giris[hidden]{display:none}
+#giris .gw{min-height:100%;max-width:560px;margin:0 auto;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(10px,2.2vh,18px);text-align:center}
+#girLogo{width:min(200px,46vw,24vh);height:auto;aspect-ratio:1;object-fit:contain;border-radius:50%;background:#fff;padding:6px;box-shadow:0 0 0 6px rgba(255,255,255,.25),0 24px 50px -18px rgba(0,0,0,.6)}
+#giris h1{font-size:clamp(30px,7vw,46px);line-height:1.05;letter-spacing:-.02em;margin:4px 0 0;color:#fff}
+#giris .gs{margin:0;font-size:clamp(16px,3.6vw,19px);opacity:.92}
+#giris .gd{margin:-6px 0 0;font-size:14px;opacity:.75}
+#girAd{width:100%;background:#fff;color:#141210;border-radius:14px;padding:18px;display:grid;gap:10px;text-align:left;box-shadow:0 20px 44px -22px rgba(0,0,0,.65);border-top:6px solid var(--gv)}
+#girAd .gt{font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--gr)}
+#girAd b{font-size:19px;line-height:1.25}
+#girAd p{margin:0;color:#4e4a44;font-size:15px}
+#girAd a{justify-self:start;display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;background:var(--gv);color:#1b1500;font-weight:700;text-decoration:none}
+#girAd a:focus-visible,#girGo:focus-visible{outline:3px solid #fff;outline-offset:3px}
+#girGo{min-height:52px;padding:0 34px;border:0;border-radius:999px;background:#fff;color:var(--gr);font-size:18px;font-weight:700;box-shadow:0 14px 30px -14px rgba(0,0,0,.6)}
+#giris .gn{margin:0;font-size:13px;opacity:.7}
+@media(prefers-reduced-motion:no-preference){#giris.cik{animation:gOut .35s ease forwards}#giris .gw>*{animation:gIn .5s ease both}#giris .gw>*:nth-child(2){animation-delay:.06s}#giris .gw>*:nth-child(3){animation-delay:.12s}#giris .gw>*:nth-child(5){animation-delay:.2s}#giris .gw>*:nth-child(6){animation-delay:.26s}}
+@keyframes gIn{from{opacity:0;transform:translateY(12px)}}
+@keyframes gOut{to{opacity:0;transform:scale(1.03)}}
 #toast button{background:transparent;color:var(--bg);border-color:var(--bg);min-height:36px}
 #note{font-size:14px;color:var(--mut);padding:8px 0 0}
 .hero-empty{background:var(--pan);border:1.5px dashed var(--ink);border-radius:8px;padding:24px;margin-bottom:16px}
@@ -214,6 +234,15 @@ a.btn:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body>
+<div id="giris" role="dialog" aria-modal="true" aria-labelledby="girH" hidden><div class="gw">
+  <img id="girLogo" alt="" hidden>
+  <h1 id="girH"></h1>
+  <p class="gs" id="girS" hidden></p>
+  <p class="gd" id="girD"></p>
+  <section id="girAd" aria-label="Duyuru" hidden><span class="gt">Duyuru</span><b id="girAdT" hidden></b><p id="girAdM" hidden></p><a id="girAdL" target="_blank" rel="noopener" hidden></a></section>
+  <button type="button" id="girGo">Ajandaya gir</button>
+  <p class="gn" id="girN" hidden></p>
+</div></div>
 <header class="band">
   <div>
     <div class="brand"><img id="bLogo" alt="" hidden><div><h1>Dinç Adımlar Ajandası</h1></div></div>
@@ -1458,6 +1487,35 @@ setTimeout(()=>{const a=new URLSearchParams(location.search).get('yeni');if(!a)r
     if(pr.children.length)box.append(pr);
     if(R.yer==='alt'){box.classList.add('promoAlt');$('promoBot').append(box)}else $('promoTop').append(box)}
   window.__marka={M,R};}
+
+/* ---------- giriş ekranı (ayarlar marka.js → giris) ---------- */
+{const M=window.MARKA||{},R=M.reklam||{},G=M.giris||{};const g=$('giris');
+  const kisayol=new URLSearchParams(location.search).has('yeni');
+  let once=false;try{once=sessionStorage.getItem(LK+'-giris')==='1'}catch(e){}
+  if(G.goster!==false&&!kisayol&&!(G.oturumdaBirKez!==false&&once)){
+    const css=(k,v,d)=>g.style.setProperty(k,/^#[0-9a-f]{3,8}$/i.test(v||'')?v:d);css('--gr',G.renk,'#1673d6');css('--gv',G.vurgu,'#f2b705');
+    const lg=$('girLogo');if(M.logo){lg.src=M.logo;lg.alt=M.ad||'';lg.hidden=false;lg.onerror=()=>{lg.hidden=true}}
+    $('girH').textContent=G.baslik||document.title;
+    if(G.slogan){$('girS').textContent=G.slogan;$('girS').hidden=false}
+    $('girD').textContent=longD(new Date())+(M.ad?' · '+M.ad:'');
+    const safe=u=>/^(https?:|mailto:|tel:)/i.test(u||'')?u:'';
+    if(R.goster&&(R.baslik||R.metin)){$('girAd').hidden=false;
+      if(R.baslik){$('girAdT').textContent=R.baslik;$('girAdT').hidden=false}
+      if(R.metin){$('girAdM').textContent=R.metin;$('girAdM').hidden=false}
+      const L=safe(R.link);if(L){$('girAdL').href=L;$('girAdL').textContent=(R.dugme||'İncele')+' ↗';$('girAdL').hidden=false}}
+    if(G.dugme)$('girGo').textContent=G.dugme;
+    if(G.not){$('girN').textContent=G.not;$('girN').hidden=false}
+    const kapat=()=>{if(g.hidden)return;try{sessionStorage.setItem(LK+'-giris','1')}catch(e){}
+      document.documentElement.style.overflow='';document.removeEventListener('keydown',tus);
+      const bit=()=>{g.hidden=true;g.classList.remove('cik')};
+      if(matchMedia('(prefers-reduced-motion: no-preference)').matches){g.classList.add('cik');setTimeout(bit,340)}else bit()};
+    const tus=e=>{if(e.key==='Escape'||e.key==='Enter'&&e.target===document.body)kapat();
+      if(e.key==='Tab'){const f=[...g.querySelectorAll('a:not([hidden]),button')];const i=f.indexOf(document.activeElement);
+        if(e.shiftKey&&i<=0){e.preventDefault();f[f.length-1].focus()}else if(!e.shiftKey&&i===f.length-1){e.preventDefault();f[0].focus()}}};
+    $('girGo').onclick=kapat;document.addEventListener('keydown',tus);
+    document.documentElement.style.overflow='hidden';g.hidden=false;$('girGo').focus({preventScroll:true});
+    const sn=+G.otomatikGecSaniye||0;if(sn>0)setTimeout(kapat,sn*1000);
+    window.__giris={kapat};}}
 
 $('today').textContent=longD(new Date())+($('today').dataset.ad?' · '+$('today').dataset.ad:'');
 setInterval(renderWeek,60000);
