@@ -248,6 +248,7 @@ a.btn:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 .scc{background:var(--pan);border:1.5px solid var(--line);border-left:6px solid var(--c,var(--ink));border-radius:8px;padding:12px 14px;display:grid;gap:6px;align-content:start;min-width:0}
 .scc h3{margin:0;font-size:16px;overflow-wrap:anywhere}.scc .m{font-size:13px;color:var(--mut)}.scc .pu{font-size:20px;font-weight:700}.scc .row{gap:6px}.scc .row>*{min-height:36px;padding:4px 12px;font-size:14px}
 .scc .yok{font-size:13px;color:var(--acc)}.scc button.sure{color:var(--acc);border-color:var(--acc)}
+.scan{margin:0 0 8px;font-size:14px;line-height:1.6}.scpdf{min-height:30px!important;padding:2px 8px!important;font-size:13px!important;border:1px solid var(--line)!important;margin-top:2px}
 .dngl{display:grid;gap:10px;margin-top:6px}.dng{border-left:4px solid #6b3fa0;padding:6px 0 6px 12px}.dng header{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;align-items:center}.dng header b{font-size:15px}
 .dng p{margin:4px 0 0;font-size:15px;white-space:pre-wrap}.dng .k{color:var(--mut);font-size:13px;font-weight:600;margin-top:6px}.hd.td .exm.okc{background:#fff;color:#1f5fae}
 .okh{display:flex;justify-content:space-between;gap:16px;align-items:center;flex-wrap:wrap;margin-bottom:12px}
@@ -1200,14 +1201,15 @@ function dnDetay(){
   const eski={},odak=document.activeElement?.closest?.('#dnDet')?document.activeElement.id:'';if(dnSonId===s.id)$('dnDet').querySelectorAll('input[id],select[id],textarea[id]').forEach(e=>eski[e.id]=e.value);
   if(!eski.dnGS)delete eski.dnGS;
   if(dnTemizle){['dnGN','dnGA','dnGS','dnGT','dnGK','dnYB','dnYD','dnYS','dnYH','dnYT','dnGHS'].forEach(k=>delete eski[k]);dnTemizle=false}
-  const P=dnProf(s.id),O=dnOzet(s.id),G=dnGor(s.id),t=ymd(new Date()),E=dnEgilim(s.id),H=dnSonHedef(s.id),sn=String(s.grade??guessG(s.level)??'');
+  const P=dnProf(s.id),O=dnOzet(s.id),G=dnGor(s.id),t=ymd(new Date()),E=dnEgilim(s.id),SC=scOf(s.id),H=dnSonHedef(s.id),sn=String(s.grade??guessG(s.level)??'');
   const hAcik=H&&!H.hedefSonuc?H:null;
   const bil=[hAcik?`<div class="dnbil${hAcik.hedefTarih&&hAcik.hedefTarih<t?' uy':''}"><b>Açık hedef${hAcik.hedefTarih?' · '+esc(sD(hAcik.hedefTarih))+(hAcik.hedefTarih<t?' (tarihi geçti)':''):''}</b>${esc(hAcik.hedef)}<br><span style="color:var(--mut)">Sonucunu bir sonraki görüşme kaydında işaretleyin.</span></div>`:'',
     sn==='11'?`<div class="dnbil"><b>11. sınıf</b>${P.hedef?'Hedef bölüm: '+esc(P.hedef)+'. ':'Hedef bölüm henüz yazılmadı; bu yıl netleşmeli. '}9 ve 10. sınıftan kalan eksikler bu yıl kapatılmalı.</div>`:''].join('');
   const ex=x=>x?`${esc(exTitle(x))}${x.score?' · '+esc(x.score)+(x.max?' / '+esc(x.max):''):''}`:'—';
   const sel=(id,v,ops)=>`<select class="f" id="${id}">${ops.map(o=>`<option${o===v?' selected':''}>${esc(o)}</option>`).join('')}</select>`;
-  $('dnDet').innerHTML=`<div class="pnl"><div class="dnh"><div><h2>${esc(s.name)}</h2><p style="margin:2px 0 0;color:var(--mut)">${esc([s.subject,s.level,s.phone].filter(Boolean).join(' · ')||'Ders ve seviye bilgisi yok')}</p></div><div class="row"><button data-dnders>Ders ekle</button><button data-dnogr>Öğrenci bilgileri</button><button data-dnsc>Sonuç belgeleri (${[...S.sonuc.values()].filter(x=>x.sid===s.id).length})</button><button data-dnrg>Öğrenciye rehber gönder</button></div></div>
+  $('dnDet').innerHTML=`<div class="pnl"><div class="dnh"><div><h2>${esc(s.name)}</h2><p style="margin:2px 0 0;color:var(--mut)">${esc([s.subject,s.level,s.phone].filter(Boolean).join(' · ')||'Ders ve seviye bilgisi yok')}</p></div><div class="row"><button data-dnders>Ders ekle</button><button data-dnogr>Öğrenci bilgileri</button><button data-dnrg>Öğrenciye rehber gönder</button></div></div>
     <div class="dnoz"><div><b>${O.d30}</b><span>ders · son 30 gün (toplam ${O.dT})</span></div><div><b>${O.oran==null?'—':'%'+O.oran}</b><span>ödev yapma · son 60 gün</span></div><div><b>${O.acik}</b><span>açık ödev</span></div><div><b>${ex(O.son)}</b><span>son sınav sonucu${O.son?' · '+esc(sD(O.son.date)):''}</span></div><div><b>${ex(O.yak)}</b><span>yaklaşan sınav${O.yak?' · '+esc(sD(O.yak.date)):''}</span></div><div><b>${E?esc(E.k):'—'}</b><span>${E?'en sık yanlış türü · son '+E.n+' görüşme':'yanlış türü girilmedi'}</span></div></div>${bil}</div>
+  <div class="pnl"><div class="dnh"><h2 style="margin-bottom:8px">Sonuç belgeleri analizi</h2><button data-dnsc>${SC.length?'Tümü ('+SC.length+')':'PDF yükle'}</button></div>${SC.length?scAnalizHtml(SC,1):'<p class="empty">Bu öğrenci için yüklenmiş sonuç belgesi yok.</p>'}</div>
   <div class="pnl"><h2 style="margin-bottom:10px">Danışmanlık hedefleri</h2><form class="dnf" id="dnPF">
     <label>Hedef sınav ${sel('dnHS',P.hedefSinav||'',['','YKS (TYT-AYT)','LGS','Okul başarısı','Mezun hazırlık','Diğer'])}</label>
     <label>Hedef bölüm / okul<input class="f" id="dnH" value="${esc(P.hedef||'')}" placeholder="ör. İTÜ Bilgisayar Müh."></label>
@@ -1370,7 +1372,9 @@ $('scList').addEventListener('click',async e=>{
     toast('Belge silindi.',()=>put('sonuc',x));
     setTimeout(async()=>{if(S.sonuc.has(x.id))return;try{if(x.dosya?.yer==='asset'){const A=await scAssetHazir();await A?.delete(x.dosya.aid)}else{await SCDB.del(String(x.id));scVar.delete(String(x.id))}}catch(err){}},7500);
     if(sinav)setTimeout(()=>{if(!S.sonuc.has(x.id))toast('Sınavlar sekmesindeki sonuç kaydı korunuyor; isterseniz oradan silebilirsiniz.')},7600);return}
-  const x=S.sonuc.get((a||i)?.dataset.scac||(a||i)?.dataset.scin);if(!x)return;
+  const id=(a||i)?.dataset.scac||(a||i)?.dataset.scin;if(id)scIslem(id,!!a)});
+
+async function scIslem(id,ac){const a=ac,x=S.sonuc.get(id);if(!x)return;
   if(a&&x.dosya?.yer==='asset'){window.open(x.dosya.url||'/_blob/'+x.dosya.aid,'_blank','noopener');return}
   let b;try{b=await scBlob(x)}catch(err){}
   if(!b){toast('PDF bulunamadı.');return}
@@ -1379,7 +1383,22 @@ $('scList').addEventListener('click',async e=>{
   try{const dl=typeof pwaDl!=='undefined'?pwaDl:(window.claude?.use?await claude.use('downloads'):null);
     if(dl)await dl.save({filename:scDosyaAdi(x),data:pb});
     else{const u=URL.createObjectURL(pb),l=document.createElement('a');l.href=u;l.download=scDosyaAdi(x);document.body.append(l);l.click();l.remove();setTimeout(()=>URL.revokeObjectURL(u),30000)}}
-  catch(err){if(err?.code!=='declined')toast('İndirilemedi.')}});
+  catch(err){if(err?.code!=='declined')toast('İndirilemedi.')}}
+const scYuzde=x=>{const sc=num(x.score),m=num(x.max);return sc!=null&&m>0?sc/m*100:null};
+const scOf=(sid,f,t)=>[...S.sonuc.values()].filter(x=>x.sid===sid&&(!f||x.date>=f)&&(!t||x.date<=t)).sort((a,b)=>(a.date||'').localeCompare(b.date||'')||String(a.olusma||'').localeCompare(String(b.olusma||'')));
+function scAnaliz(ls){const P=ls.map(x=>({x,p:scYuzde(x)})).filter(o=>o.p!=null);
+  const tur={};P.forEach(o=>{(tur[o.x.tur]=tur[o.x.tur]||[]).push(o)});
+  const tr=Object.entries(tur).filter(([,v])=>v.length>1).map(([k,v])=>({k,n:v.length,ilk:v[0].p,son:v[v.length-1].p,d:v[v.length-1].p-v[0].p}));
+  return{n:ls.length,P,ort:P.length?P.reduce((a,o)=>a+o.p,0)/P.length:null,iyi:P.length?P.reduce((a,o)=>o.p>a.p?o:a):null,dus:P.length?P.reduce((a,o)=>o.p<a.p?o:a):null,tr}}
+const scYuz=v=>'%'+fmt(v);
+const scOk=d=>(d>=0?'↑ ':'↓ ')+fmt(Math.abs(d))+' puan';
+function scAnalizHtml(ls,kucuk){const A=scAnaliz(ls);if(!ls.length)return'';
+  const sat=[];if(A.P.length)sat.push(`Puanlı ${A.P.length} belgenin ortalaması <strong>${scYuz(A.ort)}</strong>`);
+  A.tr.forEach(t=>sat.push(`${esc(t.k)}: ${scYuz(t.ilk)} → ${scYuz(t.son)} <strong style="color:${t.d<0?'var(--acc)':'var(--ok)'}">(${scOk(t.d)})</strong>`));
+  if(A.P.length>1)sat.push(`En iyi: ${esc(A.iyi.x.baslik||A.iyi.x.tur)} (${scYuz(A.iyi.p)}) · en düşük: ${esc(A.dus.x.baslik||A.dus.x.tur)} (${scYuz(A.dus.p)})`);
+  return (sat.length?`<p class="scan">${sat.join('<br>')}</p>`:'')+(kucuk?[...ls].reverse().slice(0,5):ls).map(x=>{const p=scYuzde(x);
+    return `<div class="xb"><span>${esc(sD(x.date))}</span><div><div style="font-size:14px">${esc(x.baslik||'Belge')} <span style="color:var(--mut)">· ${esc(x.tur||'')}${x.ders?' · '+esc(x.ders):''}</span></div>${p!=null?`<div class="shr"><b style="width:${Math.min(100,p)}%;background:${p<50?'var(--acc)':'var(--ink)'}"></b></div>`:''}${x.not?`<div style="font-size:13px;color:var(--mut)">${esc(x.not)}</div>`:''}</div><strong style="text-align:right">${x.score?esc(x.score)+(x.max?' / '+esc(x.max):''):'–'}<br><button class="g rpno scpdf" data-scac="${esc(x.id)}">PDF</button></strong></div>`}).join('')}
+document.addEventListener('click',e=>{const b=e.target.closest('#rpBody [data-scac],#dnDet [data-scac],#xPast [data-scac]');if(!b)return;e.stopPropagation();e.preventDefault();scIslem(b.dataset.scac,true)},true);
 $('scQ').oninput=renderSonuc;$('scFS').onchange=renderSonuc;$('scFT').onchange=renderSonuc;
 scVarlik();
 /* ---------- okul iş takvimi (okulun onaylı PDF'i + sorumlu öğretmen notu) ---------- */
@@ -1460,7 +1479,7 @@ function renderEx(){
   const up=all.filter(x=>x.date>=t),past=all.filter(x=>x.date<t).reverse();
   $('xUp').innerHTML=up.length?up.map(x=>{const s=st(x.sid),dl=daysTo(x.date),prep=lsOf(x.sid).filter(l=>l.status==='plan'&&l.date>=t&&l.date<=x.date).length;
     return `<div class="xc${dl<=7?' soon':''}" data-x="${esc(x.id)}"><div class="cd"><b>${dl||'Bugün'}</b><span>${dl?'gün kaldı':''}</span></div><div><h3><span class="dot" style="background:${esc(s.color)}"></span>${esc(s.name)} · ${esc(exTitle(x))}</h3><p>${esc(exDate(x))}${x.topics?' · '+esc(x.topics):''}</p><p>${prep?prep+' hazırlık dersi planlı':'Sınava kadar planlı ders yok'}</p></div><div class="row"><button data-xp="${esc(x.id)}">Hazırlık dersi ekle</button></div></div>`}).join(''):'<p class="empty">Yaklaşan sınav yok. Sınav ekle düğmesiyle öğrencilerinizin yazılı, deneme ve merkezi sınav tarihlerini girin.</p>';
-  $('xPast').innerHTML=past.length?past.map(x=>{const s=st(x.sid),has=x.score!==''&&x.score!=null;return `<tr data-x="${esc(x.id)}" style="cursor:pointer"><td>${parse(x.date).toLocaleDateString('tr-TR',{day:'numeric',month:'short',year:'numeric'})}</td><td><span class="dot" style="background:${esc(s.color)}"></span>${esc(s.name)}</td><td>${esc(exTitle(x))}</td><td>${esc(x.topics||'')}</td><td class="n">${has?'<strong>'+esc(x.score)+'</strong>'+(x.max?' / '+esc(x.max):''):'<span class="chip r">Sonuç girilmedi</span>'}</td></tr>`}).join(''):'<tr><td colspan="5" class="empty">Geçmiş sınav yok.</td></tr>';
+  $('xPast').innerHTML=past.length?past.map(x=>{const s=st(x.sid),has=x.score!==''&&x.score!=null;return `<tr data-x="${esc(x.id)}" style="cursor:pointer"><td>${parse(x.date).toLocaleDateString('tr-TR',{day:'numeric',month:'short',year:'numeric'})}</td><td><span class="dot" style="background:${esc(s.color)}"></span>${esc(s.name)}</td><td>${esc(exTitle(x))}</td><td>${esc(x.topics||'')}</td><td class="n">${has?'<strong>'+esc(x.score)+'</strong>'+(x.max?' / '+esc(x.max):''):'<span class="chip r">Sonuç girilmedi</span>'}${(b=>b?` <button class="g scpdf" data-scac="${esc(b.id)}" aria-label="Sonuç PDF'ini aç">PDF</button>`:'')([...S.sonuc.values()].find(y=>y.examId===x.id))}</td></tr>`}).join(''):'<tr><td colspan="5" class="empty">Geçmiş sınav yok.</td></tr>';
   const side=[...S.exams.values()].filter(x=>S.students.has(x.sid)&&x.date>=t&&daysTo(x.date)<=30).sort((a,b)=>a.date.localeCompare(b.date)).slice(0,5);
   $('exSide').innerHTML=side.length?side.map(x=>{const s=st(x.sid),dl=daysTo(x.date);return `<div class="it"><time style="${dl<=7?'color:var(--acc)':''}">${dl?dl+' gün':'Bugün'}</time><div><span class="dot" style="background:${esc(s.color)}"></span>${esc(s.name)}<small>${esc(exTitle(x))} · ${parse(x.date).toLocaleDateString('tr-TR',{day:'numeric',month:'short'})}</small></div><button class="g" data-x="${esc(x.id)}">Aç</button></div>`}).join(''):'<p class="empty">Önümüzdeki 30 günde sınav yok.</p>';
   gControls();gDraw()}
@@ -1603,7 +1622,7 @@ function rpData(){const sid=$('rpS').value,s=S.students.get(sid);if(!s)return nu
   const topics=[];done.forEach(l=>{if(l.topic&&!topics.some(t=>t.topic===l.topic))topics.push({topic:l.topic,date:l.date})});
   const up=[...S.exams.values()].filter(x=>x.sid===sid&&x.date>ymd(new Date())).sort((a,b)=>a.date.localeCompare(b.date))[0];
   return{s,f,t,done,cancel,hrs:done.reduce((a,l)=>a+l.dur,0)/60,att:done.length+cancel.length?Math.round(done.length/(done.length+cancel.length)*100):null,hw,hwRate,ex,exP,topics,up,
-    a:S.reports.get('r_'+sid)||{}}}
+    a:S.reports.get('r_'+sid)||{},sc:scOf(sid,f,t)}}
 const lD=d=>parse(d).toLocaleDateString('tr-TR',{day:'numeric',month:'long',year:'numeric'});
 function renderGR(){
   const sel=$('rpS'),cur=sel.value,all=[...S.students.values()].sort((a,b)=>a.name.localeCompare(b.name,'tr'));
@@ -1620,6 +1639,7 @@ function renderGR(){
   <h3>İşlenen konular</h3>${D.topics.length?'<ul>'+D.topics.map(t=>`<li>${esc(t.topic)} <span style="color:var(--mut);font-size:14px">· ${esc(sD(t.date))}</span></li>`).join('')+'</ul>':'<p class="empty">Bu dönemde konu girilmiş ders yok.</p>'}
   <h3>Ödevler</h3>${D.hw.length?`<p style="margin:0">${D.hw.length} ödev kontrol edildi: ${hs('done')} yapıldı, ${hs('partial')} kısmen, ${hs('missed')} yapılmadı.</p>${D.hw.filter(h=>h.status!=='done').length?'<ul style="margin-top:6px">'+D.hw.filter(h=>h.status!=='done').map(h=>`<li>${esc(h.title)} – ${HS[h.status][0].toLocaleLowerCase('tr')} <span style="color:var(--mut);font-size:14px">· ${esc(sD(h.due))}</span></li>`).join('')+'</ul>':''}`:'<p class="empty">Bu dönemde kontrol edilmiş ödev yok.</p>'}
   <h3>Sınav sonuçları</h3>${D.ex.length?D.ex.map(x=>{const p=num(x.max)>0?num(x.score)/num(x.max)*100:null;return `<div class="xb"><span>${esc(sD(x.date))}</span><div><div style="font-size:14px">${esc(exTitle(x))}</div>${p!=null?`<div class="shr"><b style="width:${Math.min(100,p)}%;background:${p<50?'var(--acc)':'var(--ink)'}"></b></div>`:''}</div><strong style="text-align:right">${esc(x.score)}${x.max?' / '+esc(x.max):''}</strong></div>`}).join(''):'<p class="empty">Bu dönemde sonucu girilmiş sınav yok.</p>'}
+  <h3>Sonuç belgeleri</h3>${D.sc.length?scAnalizHtml(D.sc):'<p class="empty">Bu dönemde yüklenmiş sonuç belgesi yok.</p>'}
   ${mufRp(D.s)}
   ${D.up?`<p style="margin:10px 0 0">Sıradaki sınav: <strong>${esc(exTitle(D.up))}</strong>, ${esc(lD(D.up.date))} (${daysTo(D.up.date)} gün kaldı).</p>`:''}`;
   rpLinks()}
@@ -1631,6 +1651,7 @@ function rpText(){const D=rpData();if(!D)return'';const hs=k=>D.hw.filter(h=>h.s
     exAvg!=null?'Sınav ortalaması: %'+fmt(exAvg):'',''];
   if(D.topics.length)L.push('İşlenen konular:',...D.topics.map(t=>'• '+t.topic),'');
   {const g=gradeOf(D.s);if(g){const c=mufCount(D.s.id,g);L.push('Müfredat ilerlemesi ('+gl(g)+', TYMM): '+c.cov+' / '+c.n+' öğrenme çıktısı işlendi (%'+Math.round(c.cov/c.n*100)+')'+(c.rev?', '+c.rev+' tanesinde tekrar gerekli':'')+'.','')}}
+  if(D.sc.length){const A=scAnaliz(D.sc);L.push('Sonuç belgeleri ('+D.sc.length+'):',...D.sc.map(x=>'• '+sD(x.date)+' – '+(x.baslik||x.tur)+(x.tur&&x.baslik?' ('+x.tur+')':'')+(x.score?': '+x.score+(x.max?' / '+x.max:''):'')),...A.tr.map(t=>'  '+t.k+' eğilimi: %'+fmt(t.ilk)+' → %'+fmt(t.son)+' ('+scOk(t.d)+')'),'')}
   if(D.ex.length)L.push('Sınav sonuçları:',...D.ex.map(x=>'• '+sD(x.date)+' – '+exTitle(x)+': '+x.score+(x.max?' / '+x.max:'')),'');
   const a1=$('rpA1').value.trim(),a2=$('rpA2').value.trim(),a3=$('rpA3').value.trim();
   if(a1)L.push('Güçlü yönleri: '+a1);if(a2)L.push('Geliştirmesi gerekenler: '+a2);if(a3)L.push('Önümüzdeki dönem hedeflerimiz: '+a3);
@@ -1675,6 +1696,7 @@ async function rpPdf(){
       (a.length?'<h3>Öğretmen değerlendirmesi</h3>'+a.map(([k,v])=>`<p style="margin:0 0 10px"><strong>${esc(k)}</strong><br>${esc(v.trim()).replace(/\n/g,'<br>')}</p>`).join(''):'')+
       `<p style="margin:28px 0 0;padding-top:10px;border-top:1px solid #d6d1c9;color:#6b655d;font-size:13px">${sig?esc(sig)+' · ':''}${MK.ad&&MK.raporaEkle!==false?esc(MK.ad)+' · ':''}Hazırlanma tarihi: ${esc(lD(ymd(new Date())))}${MK.raporaEkle!==false&&RK.goster&&RK.raporMetni?'<br>'+esc(RK.raporMetni):''}</p></div>`;
     await Promise.all([...box.querySelectorAll('img')].map(i=>i.complete?0:new Promise(r=>{i.onload=i.onerror=r})));
+    box.querySelectorAll('.rpno').forEach(e=>e.remove());
     document.body.append(box);
     await document.fonts?.ready;
     const sc=2,cv=await html2canvas(box,{scale:sc,backgroundColor:'#ffffff',logging:false});
