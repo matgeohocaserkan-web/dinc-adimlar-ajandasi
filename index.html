@@ -1650,7 +1650,7 @@ function grDers(D,W){const K=grKova(D.f,D.t),v=K.ks.map(()=>0);D.done.forEach(l=
   let h=grEksenY(W,L,R,Y,r,t=>fmt(t));
   h+=v.map((x,i)=>x>0?`<path d="${grUst(X(i)-w/2,Y(x),w,Y(0)-Y(x),4)}" fill="var(--s1)"/>`:'').join('');
   h+=`<line class="base" x1="${L}" x2="${W-R}" y1="${Y(0)}" y2="${Y(0)}"/>`+grXEt(K.ks,X,H,iw);
-  h+=[...new Set([mi,li])].filter(i=>v[i]>0).map(i=>`<text class="v" x="${X(i)}" y="${Y(v[i])-6}" text-anchor="middle">${fmt(v[i])}</text>`).join('');
+  h+=(Math.abs(X(mi)-X(li))<34&&mi!==li?[li]:[...new Set([mi,li])]).filter(i=>v[i]>0).map(i=>`<text class="v" x="${X(i)}" y="${Y(v[i])-6}" text-anchor="middle">${fmt(v[i])}</text>`).join('');
   h+=v.map((x,i)=>`<rect data-t="${esc(K.ks[i].u+'\n'+(x?hrsT(x)+' saat ders':'Ders yok'))}" x="${X(i)-bw/2}" y="${T}" width="${bw}" height="${ih}" fill="transparent"/>`).join('');
   return `<div class="rpgh">${K.ay?'Aylık':'Haftalık'} ders saati</div><p class="rpgn">Yapılan derslerin toplam süresi (saat).</p><div class="rpg"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${K.ay?'Aylık':'Haftalık'} ders saati sütun grafiği">${h}</svg></div>`}
 function grOdev(D,W){const K=grKova(D.f,D.t),k=['done','partial','missed'],ad={done:'Yapıldı',partial:'Kısmen',missed:'Yapılmadı'},rk={done:'var(--st-good)',partial:'var(--st-warn)',missed:'var(--st-crit)'};
@@ -1671,7 +1671,7 @@ function grSonucNok(sid,f,t){const N=[];
 function grSonuc(sid,f,t,W,baslik){const N=grSonucNok(sid,f,t);if(!N.length)return'';
   const say={};N.forEach(n=>say[n.seri]=(say[n.seri]||0)+1);let ss=Object.keys(say).sort((a,b)=>say[b]-say[a]||a.localeCompare(b,'tr'));
   if(ss.length>4){const kal=new Set(ss.slice(0,3));N.forEach(n=>{if(!kal.has(n.seri))n.seri='Diğer'});ss=[...ss.slice(0,3),'Diğer']}
-  const H=220,L=40,R=44,T=14,B=26,iw=W-L-R,ih=H-T-B,t0=+parse(f),t1=Math.max(+parse(t),t0+864e5);
+  const H=220,L=40,R=62,T=14,B=26,iw=W-L-R,ih=H-T-B,t0=+parse(f),t1=Math.max(+parse(t),t0+864e5);
   const X=d=>L+(+parse(d)-t0)/(t1-t0)*iw,Y=p=>T+ih-Math.max(0,Math.min(100,p))/100*ih;
   let h=grEksenY(W,L,R,Y,[0,25,50,75,100],x=>'%'+x);
   const K=grKova(f,t),kx=K.ks.map(k=>X(k.b)>=L+16?X(k.b):null);let son=1e9;const sec=[];
@@ -1682,8 +1682,11 @@ function grSonuc(sid,f,t,W,baslik){const N=grSonucNok(sid,f,t);if(!N.length)retu
   ss.forEach((se,si)=>{const P=N.filter(n=>n.seri===se),c=GR_SERI[si];
     if(P.length>1)h+=`<polyline points="${P.map(n=>X(n.d)+','+Y(n.p)).join(' ')}" fill="none" stroke="${c}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>`;
     h+=P.map(n=>`<circle cx="${X(n.d)}" cy="${Y(n.p)}" r="4.5" fill="${c}" stroke="var(--pan)" stroke-width="2"/>`).join('');
-    const z=P[P.length-1];uc.push({x:X(z.d),y:Y(z.p),p:z.p})});
-  uc.sort((a,b)=>a.y-b.y);let sonY=-99;uc.forEach(u=>{const y=Math.max(u.y+4,sonY+14);sonY=y;h+=`<text class="v" x="${Math.min(u.x+8,W-2)}" y="${y}" text-anchor="${u.x+8>W-R+30?'end':'start'}">%${fmt(u.p)}</text>`});
+    const z=P[P.length-1];uc.push({x:X(z.d),y:Y(z.p),p:z.p,c})});
+  {const ara=16,ust=T+5,alt=T+ih+4;uc.sort((a,b)=>a.y-b.y);uc.forEach((u,i)=>{u.ly=Math.max(u.y+4,i?uc[i-1].ly+ara:ust)});
+    for(let i=uc.length-1;i>=0;i--){if(uc[i].ly>alt)uc[i].ly=alt;if(i<uc.length-1&&uc[i].ly>uc[i+1].ly-ara)uc[i].ly=uc[i+1].ly-ara}
+    const gx=W-R+10;uc.forEach(u=>{if(u.x<gx-14)h+=`<line x1="${u.x+6}" y1="${u.y}" x2="${gx-6}" y2="${u.ly-4}" stroke="${u.c}" stroke-width="1" stroke-dasharray="2 3" opacity=".8"/>`;
+      h+=`<circle cx="${gx}" cy="${u.ly-4}" r="3.5" fill="${u.c}"/><text class="v" x="${gx+7}" y="${u.ly}" stroke="var(--pan)" stroke-width="3" paint-order="stroke" stroke-linejoin="round">%${fmt(u.p)}</text>`})}
   h+=N.map(n=>`<circle data-t="${esc(lD(n.d)+'\n'+n.ad+'\n'+n.sk+' (%'+fmt(n.p)+')')}" cx="${X(n.d)}" cy="${Y(n.p)}" r="12" fill="transparent"/>`).join('');
   const leg=ss.length>1||baslik?`<div class="rpleg">${ss.map((se,i)=>`<span><i class="ln" style="background:${GR_SERI[i]}"></i>${esc(se)} (${N.filter(n=>n.seri===se).length})</span>`).join('')}</div>`:'';
   return `<div class="rpgh">${baslik||'Sınav ve sonuç belgesi başarısı'}</div><p class="rpgn">Her sonuç, kaç üzerinden olduğuna göre yüzdeye çevrildi.</p>${leg}<div class="rpg"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Sınav başarı yüzdesi çizgi grafiği">${h}</svg></div>`}
