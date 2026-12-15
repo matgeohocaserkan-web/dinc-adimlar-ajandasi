@@ -1462,7 +1462,7 @@ if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)){
     if(r.waiting&&navigator.serviceWorker.controller)ask(r.waiting);
     r.addEventListener('updatefound',()=>{const w=r.installing;w?.addEventListener('statechange',()=>{if(w.state==='installed'&&navigator.serviceWorker.controller)ask(w)})});
     setInterval(()=>r.update().catch(()=>{}),3600000)}).catch(()=>{});
-  let rl=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!rl){rl=true;location.reload()}})}
+  let rl=false;const vardi=!!navigator.serviceWorker.controller;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(vardi&&!rl){rl=true;location.reload()}})}
 setTimeout(()=>{const a=new URLSearchParams(location.search).get('yeni');if(!a)return;history.replaceState(null,'',location.pathname);
   if(a==='ders')openL();else if(a==='ogrenci')openS();else if(a==='odev'&&S.students.size)openH()},400);
 
