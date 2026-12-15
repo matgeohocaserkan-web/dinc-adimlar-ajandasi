@@ -19,6 +19,7 @@
 @font-face{font-family:'Schibsted Grotesk';font-style:normal;font-weight:400 700;font-display:swap;src:url(fonts/schibsted-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
 @font-face{font-family:'Schibsted Grotesk';font-style:normal;font-weight:400 700;font-display:swap;src:url(fonts/schibsted-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 :root{color-scheme:light dark;--bg:light-dark(#e7e4df,#171513);--ink:light-dark(#141210,#eeebe6);--pan:light-dark(#fff,#221f1c);--mut:light-dark(#6b655d,#a39c92);--line:light-dark(#d6d1c9,#3a3530);--acc:#c8371e;--acc2:light-dark(#fbe7e2,#3d1d16);--ok:light-dark(#2f6b3a,#8fd19c);--hh:52px}
+:root{--s1:light-dark(#257de0,#338ced);--s2:light-dark(#f47230,#e76624);--s3:light-dark(#00b894,#00a888);--s4:light-dark(#f2a600,#d28e05);--s5:light-dark(#ee7fac,#e24d8b);--st-good:#0aac23;--st-warn:#fbb315;--st-crit:#dc3c3d}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
@@ -248,6 +249,11 @@ a.btn:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 .scc{background:var(--pan);border:1.5px solid var(--line);border-left:6px solid var(--c,var(--ink));border-radius:8px;padding:12px 14px;display:grid;gap:6px;align-content:start;min-width:0}
 .scc h3{margin:0;font-size:16px;overflow-wrap:anywhere}.scc .m{font-size:13px;color:var(--mut)}.scc .pu{font-size:20px;font-weight:700}.scc .row{gap:6px}.scc .row>*{min-height:36px;padding:4px 12px;font-size:14px}
 .scc .yok{font-size:13px;color:var(--acc)}.scc button.sure{color:var(--acc);border-color:var(--acc)}
+.rpg{position:relative;margin:6px 0 18px}.rpg svg{display:block;width:100%;height:auto;overflow:visible}.rpg text{font-size:12px;fill:var(--mut);font-family:inherit}.rpg text.v{fill:var(--ink);font-weight:600}
+.rpg .ax{stroke:var(--line);stroke-width:1}.rpg .base{stroke:var(--mut);stroke-width:1}.rpg [data-t]{cursor:default}
+.rpleg{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13px;margin:0 0 4px}.rpleg span{display:inline-flex;align-items:center;gap:6px}.rpleg i{width:12px;height:12px;border-radius:3px;display:inline-block}.rpleg i.ln{height:3px;border-radius:2px;width:16px}
+.rptip{position:absolute;z-index:3;pointer-events:none;background:var(--ink);color:var(--pan);font-size:13px;line-height:1.4;padding:6px 9px;border-radius:6px;max-width:230px;white-space:pre-line;box-shadow:0 4px 14px rgba(0,0,0,.2)}
+.rpgh{font-size:15px;font-weight:700;margin:14px 0 2px}.rpgn{font-size:13px;color:var(--mut);margin:0 0 4px}
 .scan{margin:0 0 8px;font-size:14px;line-height:1.6}.scpdf{min-height:30px!important;padding:2px 8px!important;font-size:13px!important;border:1px solid var(--line)!important;margin-top:2px}
 .dngl{display:grid;gap:10px;margin-top:6px}.dng{border-left:4px solid #6b3fa0;padding:6px 0 6px 12px}.dng header{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;align-items:center}.dng header b{font-size:15px}
 .dng p{margin:4px 0 0;font-size:15px;white-space:pre-wrap}.dng .k{color:var(--mut);font-size:13px;font-weight:600;margin-top:6px}.hd.td .exm.okc{background:#fff;color:#1f5fae}
@@ -1209,7 +1215,7 @@ function dnDetay(){
   const sel=(id,v,ops)=>`<select class="f" id="${id}">${ops.map(o=>`<option${o===v?' selected':''}>${esc(o)}</option>`).join('')}</select>`;
   $('dnDet').innerHTML=`<div class="pnl"><div class="dnh"><div><h2>${esc(s.name)}</h2><p style="margin:2px 0 0;color:var(--mut)">${esc([s.subject,s.level,s.phone].filter(Boolean).join(' · ')||'Ders ve seviye bilgisi yok')}</p></div><div class="row"><button data-dnders>Ders ekle</button><button data-dnogr>Öğrenci bilgileri</button><button data-dnrg>Öğrenciye rehber gönder</button></div></div>
     <div class="dnoz"><div><b>${O.d30}</b><span>ders · son 30 gün (toplam ${O.dT})</span></div><div><b>${O.oran==null?'—':'%'+O.oran}</b><span>ödev yapma · son 60 gün</span></div><div><b>${O.acik}</b><span>açık ödev</span></div><div><b>${ex(O.son)}</b><span>son sınav sonucu${O.son?' · '+esc(sD(O.son.date)):''}</span></div><div><b>${ex(O.yak)}</b><span>yaklaşan sınav${O.yak?' · '+esc(sD(O.yak.date)):''}</span></div><div><b>${E?esc(E.k):'—'}</b><span>${E?'en sık yanlış türü · son '+E.n+' görüşme':'yanlış türü girilmedi'}</span></div></div>${bil}</div>
-  <div class="pnl"><div class="dnh"><h2 style="margin-bottom:8px">Sonuç belgeleri analizi</h2><button data-dnsc>${SC.length?'Tümü ('+SC.length+')':'PDF yükle'}</button></div>${SC.length?scAnalizHtml(SC,1):'<p class="empty">Bu öğrenci için yüklenmiş sonuç belgesi yok.</p>'}</div>
+  <div class="pnl"><div class="dnh"><h2 style="margin-bottom:8px">Sonuç belgeleri analizi</h2><button data-dnsc>${SC.length?'Tümü ('+SC.length+')':'PDF yükle'}</button></div>${grSonuc(s.id,ymd(addD(new Date(),-180)),t,grGenislik(document.querySelector('#dnDet .pnl'))-36,'Son 6 ayın başarı grafiği')}${SC.length?scAnalizHtml(SC,1):'<p class="empty">Bu öğrenci için yüklenmiş sonuç belgesi yok.</p>'}</div>
   <div class="pnl"><h2 style="margin-bottom:10px">Danışmanlık hedefleri</h2><form class="dnf" id="dnPF">
     <label>Hedef sınav ${sel('dnHS',P.hedefSinav||'',['','YKS (TYT-AYT)','LGS','Okul başarısı','Mezun hazırlık','Diğer'])}</label>
     <label>Hedef bölüm / okul<input class="f" id="dnH" value="${esc(P.hedef||'')}" placeholder="ör. İTÜ Bilgisayar Müh."></label>
@@ -1624,6 +1630,72 @@ function rpData(){const sid=$('rpS').value,s=S.students.get(sid);if(!s)return nu
   return{s,f,t,done,cancel,hrs:done.reduce((a,l)=>a+l.dur,0)/60,att:done.length+cancel.length?Math.round(done.length/(done.length+cancel.length)*100):null,hw,hwRate,ex,exP,topics,up,
     a:S.reports.get('r_'+sid)||{},sc:scOf(sid,f,t)}}
 const lD=d=>parse(d).toLocaleDateString('tr-TR',{day:'numeric',month:'long',year:'numeric'});
+
+/* ---------- gelişim raporu grafikleri (sütun + çizgi; tek eksen, ince işaretler, ipucu) ---------- */
+const GR_SERI=['var(--s1)','var(--s2)','var(--s3)','var(--s4)'];
+function grKova(f,t){const gun=(parse(t)-parse(f))/864e5,ay=gun>100,ks=[];
+  if(ay){let d=new Date(parse(f).getFullYear(),parse(f).getMonth(),1);while(ymd(d)<=t){const n=new Date(d.getFullYear(),d.getMonth()+1,1);ks.push({b:ymd(d),e:ymd(addD(n,-1)),l:d.toLocaleDateString('tr-TR',{month:'short'}),u:d.toLocaleDateString('tr-TR',{month:'long',year:'numeric'})});d=n}}
+  else{let d=monday(parse(f));while(ymd(d)<=t){const e=addD(d,6);ks.push({b:ymd(d),e:ymd(e),l:d.toLocaleDateString('tr-TR',{day:'numeric',month:'short'}),u:d.toLocaleDateString('tr-TR',{day:'numeric',month:'long'})+' haftası'});d=addD(d,7)}}
+  return{ay,ks,ki:d=>ks.findIndex(k=>d>=k.b&&d<=k.e)}}
+const grUst=(x,y,w,h,r)=>{r=Math.min(r,w/2,h);return h<=0?'':`M${x},${y+h}V${y+r}Q${x},${y} ${x+r},${y}H${x+w-r}Q${x+w},${y} ${x+w},${y+r}V${y+h}Z`};
+function grEksenY(W,L,R,Y,ticks,fmtT){return ticks.map(t=>`<line class="ax" x1="${L}" x2="${W-R}" y1="${Y(t)}" y2="${Y(t)}"/><text x="${L-6}" y="${Y(t)+4}" text-anchor="end">${fmtT(t)}</text>`).join('')}
+function grTik(maks){const st=[1,2,5,10,20,50,100];const ad=st.find(a=>maks/a<=4)||Math.ceil(maks/4);const tp=Math.max(ad,Math.ceil(maks/ad)*ad);const r=[];for(let v=0;v<=tp+1e-9;v+=ad)r.push(+v.toFixed(2));return{tp,r}}
+function grEtYer(xs,ara){const s=[];let son=-1e9;xs.forEach((x,i)=>{if(x!=null&&x-son>=ara){s.push(i);son=x}});const li=xs.length-1;if(xs[li]!=null&&!s.includes(li)&&s.length&&xs[li]-xs[s[s.length-1]]>=ara*.8){}return s}
+function grXEt(ks,X,H,iw){const xs=ks.map((k,i)=>X(i)),bw=ks.length>1?xs[1]-xs[0]:iw,ara=Math.max(52,bw);
+  let ad=Math.max(1,Math.ceil(ara/bw));const sec=[];for(let i=ks.length-1;i>=0;i-=ad)sec.push(i);
+  return sec.map(i=>`<text x="${X(i)}" y="${H-8}" text-anchor="middle">${esc(ks[i].l)}</text>`).join('')}
+function grDers(D,W){const K=grKova(D.f,D.t),v=K.ks.map(()=>0);D.done.forEach(l=>{const i=K.ki(l.date);if(i>=0)v[i]+=l.dur/60});
+  if(!v.some(x=>x>0))return'';const H=190,L=34,R=8,T=18,B=26,iw=W-L-R,ih=H-T-B,{tp,r}=grTik(Math.max(...v)),bw=iw/K.ks.length,w=Math.min(28,bw*.62);
+  const X=i=>L+bw*i+bw/2,Y=x=>T+ih-x/tp*ih,mi=v.lastIndexOf(Math.max(...v)),li=v.length-1;
+  let h=grEksenY(W,L,R,Y,r,t=>fmt(t));
+  h+=v.map((x,i)=>x>0?`<path d="${grUst(X(i)-w/2,Y(x),w,Y(0)-Y(x),4)}" fill="var(--s1)"/>`:'').join('');
+  h+=`<line class="base" x1="${L}" x2="${W-R}" y1="${Y(0)}" y2="${Y(0)}"/>`+grXEt(K.ks,X,H,iw);
+  h+=[...new Set([mi,li])].filter(i=>v[i]>0).map(i=>`<text class="v" x="${X(i)}" y="${Y(v[i])-6}" text-anchor="middle">${fmt(v[i])}</text>`).join('');
+  h+=v.map((x,i)=>`<rect data-t="${esc(K.ks[i].u+'\n'+(x?hrsT(x)+' saat ders':'Ders yok'))}" x="${X(i)-bw/2}" y="${T}" width="${bw}" height="${ih}" fill="transparent"/>`).join('');
+  return `<div class="rpgh">${K.ay?'Aylık':'Haftalık'} ders saati</div><p class="rpgn">Yapılan derslerin toplam süresi (saat).</p><div class="rpg"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${K.ay?'Aylık':'Haftalık'} ders saati sütun grafiği">${h}</svg></div>`}
+function grOdev(D,W){const K=grKova(D.f,D.t),k=['done','partial','missed'],ad={done:'Yapıldı',partial:'Kısmen',missed:'Yapılmadı'},rk={done:'var(--st-good)',partial:'var(--st-warn)',missed:'var(--st-crit)'};
+  const v=K.ks.map(()=>({done:0,partial:0,missed:0}));D.hw.forEach(h=>{const i=K.ki(h.due);if(i>=0&&v[i][h.status]!=null)v[i][h.status]++});
+  const top=v.map(o=>o.done+o.partial+o.missed);if(!top.some(Boolean))return'';
+  const H=190,L=34,R=8,T=12,B=26,iw=W-L-R,ih=H-T-B,{tp,r}=grTik(Math.max(...top)),bw=iw/K.ks.length,w=Math.min(28,bw*.62),X=i=>L+bw*i+bw/2,Y=x=>T+ih-x/tp*ih;
+  let h=grEksenY(W,L,R,Y,r,t=>Number.isInteger(t)?t:'');
+  v.forEach((o,i)=>{let y0=0;const son=[...k].reverse().find(z=>o[z]>0);k.forEach(z=>{if(!o[z])return;const y1=y0+o[z],ya=Y(y1),yb=Y(y0)-(y0?2:0),hh=Math.max(0,yb-ya);
+    h+=z===son?`<path d="${grUst(X(i)-w/2,ya,w,hh,4)}" fill="${rk[z]}"/>`:`<rect x="${X(i)-w/2}" y="${ya}" width="${w}" height="${hh}" fill="${rk[z]}"/>`;y0=y1})});
+  h+=`<line class="base" x1="${L}" x2="${W-R}" y1="${Y(0)}" y2="${Y(0)}"/>`+grXEt(K.ks,X,H,iw);
+  h+=v.map((o,i)=>`<rect data-t="${esc(K.ks[i].u+'\n'+(top[i]?k.filter(z=>o[z]).map(z=>ad[z]+': '+o[z]).join('\n'):'Kontrol edilen ödev yok'))}" x="${X(i)-bw/2}" y="${T}" width="${bw}" height="${ih}" fill="transparent"/>`).join('');
+  const say=z=>D.hw.filter(x=>x.status===z).length;
+  return `<div class="rpgh">Ödev durumu</div><div class="rpleg">${k.map(z=>`<span><i style="background:${rk[z]}"></i>${ad[z]} (${say(z)})</span>`).join('')}</div><div class="rpg"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Ödev durumu yığılmış sütun grafiği">${h}</svg></div>`}
+function grSonucNok(sid,f,t){const N=[];
+  [...S.exams.values()].filter(x=>x.sid===sid&&x.date>=f&&x.date<=t&&num(x.score)!=null&&num(x.max)>0).forEach(x=>N.push({d:x.date,p:num(x.score)/num(x.max)*100,seri:x.kind||'Sınav',ad:exTitle(x),sk:x.score+' / '+x.max}));
+  [...S.sonuc.values()].filter(x=>x.sid===sid&&x.date>=f&&x.date<=t&&!(x.examId&&S.exams.has(x.examId))&&scYuzde(x)!=null).forEach(x=>N.push({d:x.date,p:scYuzde(x),seri:x.tur||'Belge',ad:(x.baslik||x.tur)+' (PDF)',sk:x.score+' / '+x.max}));
+  return N.sort((a,b)=>a.d.localeCompare(b.d))}
+function grSonuc(sid,f,t,W,baslik){const N=grSonucNok(sid,f,t);if(!N.length)return'';
+  const say={};N.forEach(n=>say[n.seri]=(say[n.seri]||0)+1);let ss=Object.keys(say).sort((a,b)=>say[b]-say[a]||a.localeCompare(b,'tr'));
+  if(ss.length>4){const kal=new Set(ss.slice(0,3));N.forEach(n=>{if(!kal.has(n.seri))n.seri='Diğer'});ss=[...ss.slice(0,3),'Diğer']}
+  const H=220,L=40,R=44,T=14,B=26,iw=W-L-R,ih=H-T-B,t0=+parse(f),t1=Math.max(+parse(t),t0+864e5);
+  const X=d=>L+(+parse(d)-t0)/(t1-t0)*iw,Y=p=>T+ih-Math.max(0,Math.min(100,p))/100*ih;
+  let h=grEksenY(W,L,R,Y,[0,25,50,75,100],x=>'%'+x);
+  const K=grKova(f,t),kx=K.ks.map(k=>X(k.b)>=L+16?X(k.b):null);let son=1e9;const sec=[];
+  for(let i=kx.length-1;i>=0;i--)if(kx[i]!=null&&son-kx[i]>=54&&kx[i]<=W-R){sec.push(i);son=kx[i]}
+  h+=sec.map(i=>`<text x="${kx[i]}" y="${H-8}" text-anchor="middle">${esc(K.ks[i].l)}</text>`).join('');
+  h+=`<line class="base" x1="${L}" x2="${W-R}" y1="${Y(0)}" y2="${Y(0)}"/>`;
+  const uc=[];
+  ss.forEach((se,si)=>{const P=N.filter(n=>n.seri===se),c=GR_SERI[si];
+    if(P.length>1)h+=`<polyline points="${P.map(n=>X(n.d)+','+Y(n.p)).join(' ')}" fill="none" stroke="${c}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>`;
+    h+=P.map(n=>`<circle cx="${X(n.d)}" cy="${Y(n.p)}" r="4.5" fill="${c}" stroke="var(--pan)" stroke-width="2"/>`).join('');
+    const z=P[P.length-1];uc.push({x:X(z.d),y:Y(z.p),p:z.p})});
+  uc.sort((a,b)=>a.y-b.y);let sonY=-99;uc.forEach(u=>{const y=Math.max(u.y+4,sonY+14);sonY=y;h+=`<text class="v" x="${Math.min(u.x+8,W-2)}" y="${y}" text-anchor="${u.x+8>W-R+30?'end':'start'}">%${fmt(u.p)}</text>`});
+  h+=N.map(n=>`<circle data-t="${esc(lD(n.d)+'\n'+n.ad+'\n'+n.sk+' (%'+fmt(n.p)+')')}" cx="${X(n.d)}" cy="${Y(n.p)}" r="12" fill="transparent"/>`).join('');
+  const leg=ss.length>1||baslik?`<div class="rpleg">${ss.map((se,i)=>`<span><i class="ln" style="background:${GR_SERI[i]}"></i>${esc(se)} (${N.filter(n=>n.seri===se).length})</span>`).join('')}</div>`:'';
+  return `<div class="rpgh">${baslik||'Sınav ve sonuç belgesi başarısı'}</div><p class="rpgn">Her sonuç, kaç üzerinden olduğuna göre yüzdeye çevrildi.</p>${leg}<div class="rpg"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Sınav başarı yüzdesi çizgi grafiği">${h}</svg></div>`}
+function grGenislik(el){return Math.max(280,Math.min(900,Math.round((el?.clientWidth||640))))}
+document.addEventListener('pointermove',e=>{const r=e.target.closest?.('.rpg [data-t]'),g=e.target.closest?.('.rpg');document.querySelectorAll('.rptip').forEach(x=>{if(!g||x.parentElement!==g)x.remove()});if(!r||!g)return;
+  let tip=g.querySelector('.rptip');if(!tip){tip=document.createElement('div');tip.className='rptip';tip.setAttribute('role','tooltip');g.append(tip)}
+  tip.textContent=r.dataset.t;const gb=g.getBoundingClientRect();let x=e.clientX-gb.left+12,y=e.clientY-gb.top+12;
+  if(x+tip.offsetWidth>gb.width)x=e.clientX-gb.left-tip.offsetWidth-12;tip.style.left=Math.max(0,x)+'px';tip.style.top=y+'px'});
+document.addEventListener('pointerleave',()=>document.querySelectorAll('.rptip').forEach(x=>x.remove()));
+function grHepsi(D){const W=grGenislik($('rpBody'));const g=[grDers(D,W),grOdev(D,W),grSonuc(D.s.id,D.f,D.t,W)].filter(Boolean);
+  return g.length?'<h3>Grafikler</h3>'+g.join(''):''}
+let grSonW=0;new ResizeObserver(()=>{const w=grGenislik($('rpBody'));if(Math.abs(w-grSonW)>24&&!$('v-gel').hidden){grSonW=w;const D=rpData();if(D&&$('rpGraf'))$('rpGraf').innerHTML=grHepsi(D)}}).observe($('rpBody'));
 function renderGR(){
   const sel=$('rpS'),cur=sel.value,all=[...S.students.values()].sort((a,b)=>a.name.localeCompare(b.name,'tr'));
   sel.innerHTML=all.length?all.map(s=>`<option value="${esc(s.id)}">${esc(s.name)}</option>`).join(''):'<option value="">Öğrenci yok</option>';
@@ -1636,6 +1708,7 @@ function renderGR(){
   const exAvg=D.exP.length?D.exP.reduce((a,x)=>a+x.p,0)/D.exP.length:null,exCh=D.exP.length>1?D.exP[D.exP.length-1].p-D.exP[0].p:null;
   $('rpBody').innerHTML=`<h2>${esc(D.s.name)} · gelişim raporu</h2><p class="sub">${esc([D.s.subject,D.s.level].filter(Boolean).join(' · '))}${D.s.subject||D.s.level?' · ':''}${esc(lD(D.f))} – ${esc(lD(D.t))}</p>
   <div class="stats">${[[D.done.length,'yapılan ders ('+hrsT(D.hrs)+' saat)'],[D.att==null?'–':'%'+D.att,'derse katılım'+(D.cancel.length?' ('+D.cancel.length+' iptal)':'')],[D.hwRate==null?'–':'%'+D.hwRate,'ödev yapma oranı'],[exAvg==null?'–':'%'+fmt(exAvg),'sınav ortalaması'+(exCh!=null?' ('+(exCh>=0?'↑ ':'↓ ')+fmt(Math.abs(exCh))+' puan)':'')]].map(([b,x])=>`<div><b>${b}</b><span>${esc(x)}</span></div>`).join('')}</div>
+  <div id="rpGraf">${grHepsi(D)}</div>
   <h3>İşlenen konular</h3>${D.topics.length?'<ul>'+D.topics.map(t=>`<li>${esc(t.topic)} <span style="color:var(--mut);font-size:14px">· ${esc(sD(t.date))}</span></li>`).join('')+'</ul>':'<p class="empty">Bu dönemde konu girilmiş ders yok.</p>'}
   <h3>Ödevler</h3>${D.hw.length?`<p style="margin:0">${D.hw.length} ödev kontrol edildi: ${hs('done')} yapıldı, ${hs('partial')} kısmen, ${hs('missed')} yapılmadı.</p>${D.hw.filter(h=>h.status!=='done').length?'<ul style="margin-top:6px">'+D.hw.filter(h=>h.status!=='done').map(h=>`<li>${esc(h.title)} – ${HS[h.status][0].toLocaleLowerCase('tr')} <span style="color:var(--mut);font-size:14px">· ${esc(sD(h.due))}</span></li>`).join('')+'</ul>':''}`:'<p class="empty">Bu dönemde kontrol edilmiş ödev yok.</p>'}
   <h3>Sınav sonuçları</h3>${D.ex.length?D.ex.map(x=>{const p=num(x.max)>0?num(x.score)/num(x.max)*100:null;return `<div class="xb"><span>${esc(sD(x.date))}</span><div><div style="font-size:14px">${esc(exTitle(x))}</div>${p!=null?`<div class="shr"><b style="width:${Math.min(100,p)}%;background:${p<50?'var(--acc)':'var(--ink)'}"></b></div>`:''}</div><strong style="text-align:right">${esc(x.score)}${x.max?' / '+esc(x.max):''}</strong></div>`}).join(''):'<p class="empty">Bu dönemde sonucu girilmiş sınav yok.</p>'}
@@ -1698,10 +1771,15 @@ async function rpPdf(){
     await Promise.all([...box.querySelectorAll('img')].map(i=>i.complete?0:new Promise(r=>{i.onload=i.onerror=r})));
     box.querySelectorAll('.rpno').forEach(e=>e.remove());
     document.body.append(box);
+    box.querySelectorAll('.rpg svg').forEach(sv=>{sv.setAttribute('width',sv.getBoundingClientRect().width);sv.setAttribute('height',sv.getBoundingClientRect().height);sv.querySelectorAll('*').forEach(el=>{const c=getComputedStyle(el);
+      ['fill','stroke'].forEach(k=>{const v=c[k];if(v&&v!=='none')el.setAttribute(k,v);else if(v==='none')el.setAttribute(k,'none')});if(c.strokeWidth)el.setAttribute('stroke-width',c.strokeWidth);
+      if(el.tagName==='text'){el.setAttribute('font-size',c.fontSize);el.setAttribute('font-family',c.fontFamily);el.setAttribute('font-weight',c.fontWeight)}
+      if(el.getAttribute('fill')==='transparent'||el.dataset?.t!=null){if(el.dataset.t!=null)el.remove()}})});
+    box.querySelectorAll('.rpleg i').forEach(i=>i.style.background=getComputedStyle(i).backgroundColor);
     await document.fonts?.ready;
     const sc=2,cv=await html2canvas(box,{scale:sc,backgroundColor:'#ffffff',logging:false});
     const W=box.offsetWidth,H=box.offsetHeight,pageH=Math.floor(W*297/210),topPx=Math.round(W*14/210),botPx=Math.round(W*12/210);
-    const r0=box.getBoundingClientRect(),cuts=[...box.querySelectorAll('p,li,.xb,.stats,ul')].map(e=>{const r=e.getBoundingClientRect();return[r.top-r0.top,r.bottom-r0.top]});
+    const r0=box.getBoundingClientRect(),cuts=[...box.querySelectorAll('p,li,.xb,.stats,ul,.rpg,.rpgh,.rpleg')].map(e=>{const r=e.getBoundingClientRect();return[r.top-r0.top,r.bottom-r0.top]});
     const pages=[];let y=0;
     while(y<H-1){const lim=y+(pages.length?pageH-topPx-botPx:pageH-botPx);
       if(lim>=H){pages.push([y,H]);break}

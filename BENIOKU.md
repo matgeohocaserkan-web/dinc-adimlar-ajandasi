@@ -68,6 +68,8 @@ Diğer her şey aynıdır:
 
 **Danışmanlık rehberi:** Danışmanlık sekmesinin üstünde iyi danışmanlığın 9 ilkesi, 10–15 dakikalık görüşme akışı ve 11. sınıf notu bulunur. Görüşme kaydına yanlış türleri (bilgi eksiği, dikkat hatası, süre sorunu), küçük ve ölçülebilir bir hedef ve hedef tarihi girilir; sonraki görüşmede hedefin sonucu işaretlenir. "Öğrenciye rehber gönder" öğrenciye yönelik kısa rehberi kopyalar, paylaşır ya da WhatsApp'ta açar.
 
+**Gelişim raporu grafikleri:** Gelişim raporunda seçilen döneme göre üç grafik çizilir: haftalık (6 ayda aylık) ders saati sütun grafiği, ödev durumu yığılmış sütun grafiği (yapıldı, kısmen, yapılmadı) ve sınav ile sonuç belgesi başarı yüzdeleri çizgi grafiği (sınav türüne göre seriler). Grafiklerin üzerine gelince ayrıntı görünür; rapor PDF'ine de eklenir. Danışmanlık sekmesinde öğrencinin son 6 aylık başarı grafiği bulunur.
+
 **Sonuç belgeleri:** Öğrencinin deneme sonuç belgesi, karne, yazılı kâğıdı ya da kurum raporu PDF olarak yüklenir (birden çok dosya, dosya başına en çok 32 MB). Öğrenci, tür, ders, tarih, net/puan ve not girilir; net/puan girilen sınav belgesi isteğe bağlı olarak Sınavlar sekmesine de işlenir ve grafikte görünür. PDF'ler cihazın kendi deposunda (IndexedDB) saklanır; Yedek dosyasına isteğe bağlı olarak eklenir. Belgeler öğrencinin analiz bölümlerine bağlıdır: Danışmanlık sekmesinde "Sonuç belgeleri analizi" (ortalama, türe göre ilk → son eğilimi, en iyi ve en düşük sonuç, son 5 belge), Gelişim raporunda seçilen döneme ait belgeler (rapor metnine de eklenir) ve Sınavlar sekmesindeki geçmiş sınavlarda PDF düğmesi.
 
 **Okul takvimi:** Özel TED Şanlıurfa Anadolu Lisesi 2026-2027 Matematik Sosyal Etkinlik İş Takvimi ve sorumlu öğretmen dağılımı ajandaya işlendi.
