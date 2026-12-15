@@ -58,7 +58,17 @@ Diğer her şey aynıdır:
 
 ## 5. Logo ve reklam
 
-**Giriş ekranı:** Uygulama açılırken logonuz, sloganınız ve reklamınız mavi bir giriş ekranında gösterilir; "Ajandaya gir" ile ajandaya geçilir. Ayarları `marka.js` içindeki `giris` bölümündedir: kapatmak için `goster: false`, renkler için `renk`/`vurgu`, kendiliğinden geçmesi için `otomatikGecSaniye`. Kısayollardan (Ders ekle vb.) açılınca giriş ekranı atlanır.
+**Giriş ekranı ve şifre:** Uygulama açılırken canlı logonuz, sloganınız ve küçük bir duyuru kartı gösterilir; ajandaya "Giriş" düğmesiyle geçilir.
+
+- **İlk açılışta** bir şifre belirlersiniz (en az 4 karakter). Sonraki her açılışta şifre sorulur; aynı oturumda sayfa yenilenince tekrar sorulmaz.
+- Üst menüdeki **Kilitle** düğmesi ajandayı hemen kilitler (öğrenciler yanındayken işe yarar).
+- **Şifreyi değiştir:** giriş ekranında mevcut şifre + yeni şifre ile.
+- 5 hatalı denemeden sonra giriş 30 saniye (sonra 1, 2, 4… dakika) bekletilir.
+- **Şifremi unuttum:** Şifre kurtarılamaz. Sıfırlamak için `SİL` yazmanız gerekir ve bu cihazdaki **tüm ajanda verileri silinir**. Bu yüzden düzenli olarak **Yedek** alın.
+- Şifre bu cihazda yalnızca güvenli bir özet (PBKDF2) olarak saklanır; düz hâli hiçbir yere kaydedilmez veya gönderilmez. Bu bir cihaz kilididir: veriler tarayıcı deposunda şifrelenmeden durur, telefonunuzun ekran kilidini de açık tutun.
+- **Canlı logo:** Logodaki × ve + gözler döner, ışık parlar, dalga salınır, gülümseme ve koşan/tırmanan figürler hareket eder. Hepsi logonun kendi parçalarıdır. Cihazda "hareketi azalt" açıksa logo durağan kalır.
+
+Ayarlar `marka.js` → `giris` bölümünde: şifresiz kullanım için `sifre: false`, hareketsiz logo için `canliLogo: false`, giriş ekranını tamamen kapatmak için (yalnız şifre kapalıyken) `goster: false`, renkler için `renk`/`vurgu`.
 
 
 > **Hazır ayar:** Logo (`marka/logo.png`) ve reklam kartı "Serkan Dinç Matematik" sitesindeki logo ve tanıtım metniyle doldurulmuştur. Uygulama simgeleri (`icons/`) de bu logodan üretildi. Değiştirmek için `marka.js` dosyasını düzenleyin.

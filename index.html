@@ -124,22 +124,74 @@ dialog{max-height:calc(100dvh - 24px - env(safe-area-inset-top) - env(safe-area-
   background:radial-gradient(120% 80% at 50% 0%,color-mix(in srgb,var(--gr) 70%,#fff) 0%,var(--gr) 45%,color-mix(in srgb,var(--gr) 55%,#000) 100%);
   padding:max(24px,env(safe-area-inset-top)) max(20px,env(safe-area-inset-right)) max(24px,env(safe-area-inset-bottom)) max(20px,env(safe-area-inset-left))}
 #giris[hidden]{display:none}
-#giris .gw{min-height:100%;max-width:560px;margin:0 auto;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(10px,2.2vh,18px);text-align:center}
-#girLogo{width:min(200px,46vw,24vh);height:auto;aspect-ratio:1;object-fit:contain;border-radius:50%;background:#fff;padding:6px;box-shadow:0 0 0 6px rgba(255,255,255,.25),0 24px 50px -18px rgba(0,0,0,.6)}
-#giris h1{font-size:clamp(30px,7vw,46px);line-height:1.05;letter-spacing:-.02em;margin:4px 0 0;color:#fff}
-#giris .gs{margin:0;font-size:clamp(16px,3.6vw,19px);opacity:.92}
-#giris .gd{margin:-6px 0 0;font-size:14px;opacity:.75}
-#girAd{width:100%;background:#fff;color:#141210;border-radius:14px;padding:18px;display:grid;gap:10px;text-align:left;box-shadow:0 20px 44px -22px rgba(0,0,0,.65);border-top:6px solid var(--gv)}
-#girAd .gt{font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--gr)}
-#girAd b{font-size:19px;line-height:1.25}
-#girAd p{margin:0;color:#4e4a44;font-size:15px}
-#girAd a{justify-self:start;display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;background:var(--gv);color:#1b1500;font-weight:700;text-decoration:none}
-#girAd a:focus-visible,#girGo:focus-visible{outline:3px solid #fff;outline-offset:3px}
-#girGo{min-height:52px;padding:0 34px;border:0;border-radius:999px;background:#fff;color:var(--gr);font-size:18px;font-weight:700;box-shadow:0 14px 30px -14px rgba(0,0,0,.6)}
+#giris .gw{min-height:100%;max-width:480px;margin:0 auto;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(10px,2vh,16px);text-align:center}
+#girLogoW{position:relative;flex:none;width:min(180px,42vw,22vh);aspect-ratio:1;border-radius:50%;background:#fff;padding:6px;box-shadow:0 0 0 6px rgba(255,255,255,.25),0 24px 50px -18px rgba(0,0,0,.6)}
+#girLogoW[hidden]{display:none}
+#girLogo{display:block;width:100%;height:100%;object-fit:contain;border-radius:50%}
+#girLogoW .k{position:absolute;inset:6px;background:var(--li) 0 0/100% 100% no-repeat;pointer-events:none;border-radius:0}
+#girLogoW .k-isik{background:radial-gradient(circle at 50% 18.5%,rgba(255,240,150,.95) 0,rgba(255,214,60,.55) 3.5%,rgba(255,214,60,0) 10%);mix-blend-mode:screen;opacity:0}
+.k-x{clip-path:circle(4.9% at 37.2% 48.83%);transform-origin:37.2% 48.83%}
+.k-a{clip-path:circle(4.9% at 62.3% 49%);transform-origin:62.3% 49%}
+.k-sua{clip-path:circle(9.6% at 50% 19.2%)}
+.k-dalga{clip-path:ellipse(7% 3.1% at 50.2% 28.8%);transform-origin:50.2% 29.5%}
+.k-gul{clip-path:inset(65.6% 31% 26.6% 29.8% round 6px);transform-origin:49.2% 69.4%}
+.k-kos{clip-path:inset(20.6% 80.6% 69.6% 9.6%);transform-origin:14.5% 29%}
+.k-tir{clip-path:inset(21.4% 8.4% 69.4% 82.2%);transform-origin:86.8% 30%}
+@media(prefers-reduced-motion:no-preference){
+ #girLogoW.canli{animation:lYuz 5s ease-in-out infinite}
+ .canli .k-x{animation:lDon 6s cubic-bezier(.6,0,.3,1) infinite}
+ .canli .k-a{animation:lTik 8s cubic-bezier(.5,0,.3,1.4) infinite 1.5s}
+ .canli .k-isik{animation:lIsik 2.4s ease-in-out infinite}
+ .canli .k-sua{animation:lSua 2.4s ease-in-out infinite}
+ .canli .k-dalga{animation:lDalga 3.2s ease-in-out infinite}
+ .canli .k-gul{animation:lGul 4s ease-in-out infinite}
+ .canli .k-kos{animation:lKos 1.4s ease-in-out infinite}
+ .canli .k-tir{animation:lTir 2.6s ease-in-out infinite}}
+@keyframes lYuz{50%{transform:translateY(-6px)}}
+@keyframes lDon{0%,55%{transform:rotate(0)}80%,100%{transform:rotate(360deg)}}
+@keyframes lTik{0%,18%{transform:rotate(0)}25%,43%{transform:rotate(90deg)}50%,68%{transform:rotate(180deg)}75%,93%{transform:rotate(270deg)}100%{transform:rotate(360deg)}}
+@keyframes lIsik{0%,100%{opacity:.15}50%{opacity:1}}
+@keyframes lSua{50%{filter:brightness(1.35) saturate(1.25)}}
+@keyframes lDalga{0%,100%{transform:translateX(-1%) rotate(-2.5deg)}50%{transform:translateX(1%) rotate(2.5deg)}}
+@keyframes lGul{50%{transform:scale(1.03,1.15)}}
+@keyframes lKos{0%,100%{transform:translate(0,0)}50%{transform:translate(1%,-1.4%)}}
+@keyframes lTir{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg)}}
+#giris h1{font-size:clamp(28px,6.5vw,42px);line-height:1.05;letter-spacing:-.02em;margin:4px 0 0;color:#fff}
+#giris .gs{margin:0;font-size:clamp(15px,3.4vw,18px);opacity:.92}
+#giris .gd{margin:-4px 0 0;font-size:14px;opacity:.75}
+#girF{width:100%;max-width:340px;display:grid;gap:10px;text-align:left}
+#girF [hidden]{display:none!important}
+#girF .gl{font-size:14px;font-weight:600;margin:0 0 -4px;color:#fff}
+#girF input[type=password],#girF input[type=text]{width:100%;min-height:48px;border:0;border-radius:10px;padding:0 14px;font:inherit;font-size:18px;color:#141210;background:#fff}
+#girF input:focus-visible{outline:3px solid var(--gv);outline-offset:1px}
+#girF .gc{display:flex;gap:8px;align-items:center;font-size:14px;color:#fff;margin:0;font-weight:400}
+@media(max-height:780px) and (max-width:600px){
+#giris .gw{gap:8px}
+#girLogoW{width:min(150px,36vw,17vh)}
+#giris .gd{display:none}
+#girF{gap:8px}
+#girAd p{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}}
+#girF .gc input{width:18px;height:18px;accent-color:var(--gv)}
+#girE{margin:0;min-height:1.4em;font-size:14px;font-weight:600;color:#ffe08a}
+#girE:empty{min-height:0}
+#girGo{min-height:50px;width:100%;border:0;border-radius:999px;background:#fff;color:var(--gr);font-size:18px;font-weight:700;box-shadow:0 14px 30px -14px rgba(0,0,0,.6)}
+#girGo:disabled{opacity:.6;cursor:progress}
+#girF .gk{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+#girF .gk button{min-height:40px;padding:0 4px;border:0;background:none;color:#fff;font-size:14px;text-decoration:underline;text-underline-offset:3px;opacity:.9}
+#girAd{width:100%;background:#fff;color:#141210;border-radius:12px;padding:12px 14px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;align-items:center;text-align:left;box-shadow:0 16px 36px -22px rgba(0,0,0,.65);border-left:5px solid var(--gv)}
+#girAd[hidden]{display:none}
+#girAd .gt{grid-column:1/-1;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--gr)}
+#girAd .gx{min-width:0}
+#girAd b{display:block;font-size:15px;line-height:1.3}
+#girAd p{margin:2px 0 0;color:#4e4a44;font-size:13px;line-height:1.4}
+#girAd a{display:inline-flex;align-items:center;min-height:38px;padding:0 14px;border-radius:999px;background:var(--gv);color:#1b1500;font-size:14px;font-weight:700;text-decoration:none;white-space:nowrap}
+@media(max-width:420px){#girAd{grid-template-columns:1fr}#girAd a{justify-self:start}}
+#girAd a:focus-visible,#girGo:focus-visible,#girF .gk button:focus-visible{outline:3px solid #fff;outline-offset:3px}
 #giris .gn{margin:0;font-size:13px;opacity:.7}
-@media(prefers-reduced-motion:no-preference){#giris.cik{animation:gOut .35s ease forwards}#giris .gw>*{animation:gIn .5s ease both}#giris .gw>*:nth-child(2){animation-delay:.06s}#giris .gw>*:nth-child(3){animation-delay:.12s}#giris .gw>*:nth-child(5){animation-delay:.2s}#giris .gw>*:nth-child(6){animation-delay:.26s}}
+@media(prefers-reduced-motion:no-preference){#giris.cik{animation:gOut .35s ease forwards}#giris .gw>*{animation:gIn .5s ease both}#giris .gw>*:nth-child(2){animation-delay:.06s}#giris .gw>*:nth-child(3){animation-delay:.12s}#giris .gw>*:nth-child(5){animation-delay:.2s}#giris .gw>*:nth-child(6){animation-delay:.26s}#girF.sal{animation:gSal .4s}}
 @keyframes gIn{from{opacity:0;transform:translateY(12px)}}
 @keyframes gOut{to{opacity:0;transform:scale(1.03)}}
+@keyframes gSal{20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
 #toast button{background:transparent;color:var(--bg);border-color:var(--bg);min-height:36px}
 #note{font-size:14px;color:var(--mut);padding:8px 0 0}
 .hero-empty{background:var(--pan);border:1.5px dashed var(--ink);border-radius:8px;padding:24px;margin-bottom:16px}
@@ -235,12 +287,22 @@ a.btn:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 </head>
 <body>
 <div id="giris" role="dialog" aria-modal="true" aria-labelledby="girH" hidden><div class="gw">
-  <img id="girLogo" alt="" hidden>
+  <div id="girLogoW" hidden><img id="girLogo" alt=""></div>
   <h1 id="girH"></h1>
   <p class="gs" id="girS" hidden></p>
   <p class="gd" id="girD"></p>
-  <section id="girAd" aria-label="Duyuru" hidden><span class="gt">Duyuru</span><b id="girAdT" hidden></b><p id="girAdM" hidden></p><a id="girAdL" target="_blank" rel="noopener" hidden></a></section>
-  <button type="button" id="girGo">Ajandaya gir</button>
+  <form id="girF" novalidate autocomplete="on">
+    <input type="text" name="username" autocomplete="username" value="Dinç Adımlar Ajandası" hidden aria-hidden="true" tabindex="-1">
+    <p class="gl" id="girBil" hidden></p>
+    <label class="gl" for="girP1" id="girL1">Şifre</label><input type="password" id="girP1" autocomplete="current-password" enterkeyhint="go">
+    <label class="gl" for="girP2" id="girL2" hidden></label><input type="password" id="girP2" autocomplete="new-password" hidden>
+    <label class="gl" for="girP3" id="girL3" hidden></label><input type="password" id="girP3" autocomplete="new-password" hidden>
+    <label class="gc" id="girGC"><input type="checkbox" id="girGoster"> Şifreyi göster</label>
+    <p id="girE" role="alert"></p>
+    <button type="submit" id="girGo">Giriş</button>
+    <div class="gk"><button type="button" id="girDeg">Şifreyi değiştir</button><button type="button" id="girUnut">Şifremi unuttum</button></div>
+  </form>
+  <section id="girAd" aria-label="Duyuru" hidden><span class="gt">Duyuru</span><div class="gx"><b id="girAdT" hidden></b><p id="girAdM" hidden></p></div><a id="girAdL" target="_blank" rel="noopener" hidden></a></section>
   <p class="gn" id="girN" hidden></p>
 </div></div>
 <header class="band">
@@ -253,6 +315,7 @@ a.btn:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
     <button id="gBtn"><span class="dot" id="gDot" style="background:var(--line)"></span>Google Takvim</button>
     <button id="msgB">Veliye mesaj</button>
     <button id="bkB">Yedek</button>
+    <button id="kilitB" hidden>Kilitle</button>
     <button id="instB" hidden>Uygulamayı yükle</button>
     <button id="addS">Öğrenci ekle</button>
     <button class="p" id="addL">Ders ekle</button>
@@ -1463,8 +1526,8 @@ if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)){
     r.addEventListener('updatefound',()=>{const w=r.installing;w?.addEventListener('statechange',()=>{if(w.state==='installed'&&navigator.serviceWorker.controller)ask(w)})});
     setInterval(()=>r.update().catch(()=>{}),3600000)}).catch(()=>{});
   let rl=false;const vardi=!!navigator.serviceWorker.controller;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(vardi&&!rl){rl=true;location.reload()}})}
-setTimeout(()=>{const a=new URLSearchParams(location.search).get('yeni');if(!a)return;history.replaceState(null,'',location.pathname);
-  if(a==='ders')openL();else if(a==='ogrenci')openS();else if(a==='odev'&&S.students.size)openH()},400);
+(f=>{(window.__girisKuyruk=window.__girisKuyruk||[]).push(f);setTimeout(()=>{if(!window.__giris)window.__girisKuyruk.splice(0).forEach(g=>g())},3000)})(()=>{const a=new URLSearchParams(location.search).get('yeni');if(!a)return;history.replaceState(null,'',location.pathname);
+  if(a==='ders')openL();else if(a==='ogrenci')openS();else if(a==='odev'&&S.students.size)openH()});
 
 /* ---------- marka: logo ve reklam (ayarlar marka.js içinde) ---------- */
 {const M=window.MARKA||{},R=M.reklam||{};
@@ -1488,34 +1551,87 @@ setTimeout(()=>{const a=new URLSearchParams(location.search).get('yeni');if(!a)r
     if(R.yer==='alt'){box.classList.add('promoAlt');$('promoBot').append(box)}else $('promoTop').append(box)}
   window.__marka={M,R};}
 
-/* ---------- giriş ekranı (ayarlar marka.js → giris) ---------- */
-{const M=window.MARKA||{},R=M.reklam||{},G=M.giris||{};const g=$('giris');
+/* ---------- giriş ekranı ve şifre (ayarlar marka.js → giris) ---------- */
+{const M=window.MARKA||{},R=M.reklam||{},G=M.giris||{};const g=$('giris'),F=$('girF'),SK=LK+'-sifre';
+  const sifreli=G.sifre!==false&&!!(window.crypto&&crypto.subtle);
   const kisayol=new URLSearchParams(location.search).has('yeni');
-  let once=false;try{once=sessionStorage.getItem(LK+'-giris')==='1'}catch(e){}
-  if(G.goster!==false&&!kisayol&&!(G.oturumdaBirKez!==false&&once)){
-    const css=(k,v,d)=>g.style.setProperty(k,/^#[0-9a-f]{3,8}$/i.test(v||'')?v:d);css('--gr',G.renk,'#1673d6');css('--gv',G.vurgu,'#f2b705');
-    const lg=$('girLogo');if(M.logo){lg.src=M.logo;lg.alt=M.ad||'';lg.hidden=false;lg.onerror=()=>{lg.hidden=true}}
-    $('girH').textContent=G.baslik||document.title;
-    if(G.slogan){$('girS').textContent=G.slogan;$('girS').hidden=false}
-    $('girD').textContent=longD(new Date())+(M.ad?' · '+M.ad:'');
-    const safe=u=>/^(https?:|mailto:|tel:)/i.test(u||'')?u:'';
-    if(R.goster&&(R.baslik||R.metin)){$('girAd').hidden=false;
-      if(R.baslik){$('girAdT').textContent=R.baslik;$('girAdT').hidden=false}
-      if(R.metin){$('girAdM').textContent=R.metin;$('girAdM').hidden=false}
-      const L=safe(R.link);if(L){$('girAdL').href=L;$('girAdL').textContent=(R.dugme||'İncele')+' ↗';$('girAdL').hidden=false}}
-    if(G.dugme)$('girGo').textContent=G.dugme;
-    if(G.not){$('girN').textContent=G.not;$('girN').hidden=false}
-    const kapat=()=>{if(g.hidden)return;try{sessionStorage.setItem(LK+'-giris','1')}catch(e){}
-      document.documentElement.style.overflow='';document.removeEventListener('keydown',tus);
-      const bit=()=>{g.hidden=true;g.classList.remove('cik')};
-      if(matchMedia('(prefers-reduced-motion: no-preference)').matches){g.classList.add('cik');setTimeout(bit,340)}else bit()};
-    const tus=e=>{if(e.key==='Escape'||e.key==='Enter'&&e.target===document.body)kapat();
-      if(e.key==='Tab'){const f=[...g.querySelectorAll('a:not([hidden]),button')];const i=f.indexOf(document.activeElement);
-        if(e.shiftKey&&i<=0){e.preventDefault();f[f.length-1].focus()}else if(!e.shiftKey&&i===f.length-1){e.preventDefault();f[0].focus()}}};
-    $('girGo').onclick=kapat;document.addEventListener('keydown',tus);
-    document.documentElement.style.overflow='hidden';g.hidden=false;$('girGo').focus({preventScroll:true});
-    const sn=+G.otomatikGecSaniye||0;if(sn>0)setTimeout(kapat,sn*1000);
-    window.__giris={kapat};}}
+  const ss=(k,v)=>{try{v===undefined?sessionStorage.removeItem(k):sessionStorage.setItem(k,v)}catch(e){}};
+  const sg=k=>{try{return sessionStorage.getItem(k)}catch(e){return null}};
+  const kayit=()=>{try{return JSON.parse(localStorage.getItem(SK)||'null')}catch(e){return null}};
+  const b64=a=>btoa(String.fromCharCode(...new Uint8Array(a))),ub64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+  const turet=async(sifre,tuz,tur)=>b64(await crypto.subtle.deriveBits({name:'PBKDF2',salt:tuz,iterations:tur,hash:'SHA-256'},
+      await crypto.subtle.importKey('raw',new TextEncoder().encode(sifre.normalize('NFC')),'PBKDF2',false,['deriveBits']),256));
+  const yaz=async sifre=>{const tuz=crypto.getRandomValues(new Uint8Array(16)),tur=210000;
+      localStorage.setItem(SK,JSON.stringify({v:1,t:b64(tuz),i:tur,h:await turet(sifre,tuz,tur)}))};
+  const dogru=async sifre=>{const k=kayit();if(!k)return false;const h=await turet(sifre,ub64(k.t),k.i);
+      if(h.length!==k.h.length)return false;let d=0;for(let i=0;i<h.length;i++)d|=h.charCodeAt(i)^k.h.charCodeAt(i);return d===0};
+  /* kilit açılınca çalışacaklar (ör. kısayollar) */
+  const bekleyen=window.__girisKuyruk||(window.__girisKuyruk=[]);let acik=false;
+  window.__girisSonra=f=>{if(acik)setTimeout(f,400);else bekleyen.push(f)};
+  const ac=()=>{acik=true;bekleyen.splice(0).forEach(f=>setTimeout(f,400))};
+  const css=(k,v,d)=>g.style.setProperty(k,/^#[0-9a-f]{3,8}$/i.test(v||'')?v:d);css('--gr',G.renk,'#1673d6');css('--gv',G.vurgu,'#f2b705');
+  const lg=$('girLogo'),lw=$('girLogoW');if(M.logo){lg.src=M.logo;lg.alt=M.ad||'';lw.hidden=false;lg.onerror=()=>{lw.hidden=true}
+    /* canlı logo: logonun kendi parçaları ayrı katman olarak oynatılır */
+    if(G.canliLogo!==false){lw.style.setProperty('--li','url("'+encodeURI(M.logo).replace(/"/g,'%22')+'")');
+      ['sua','dalga','x','a','gul','kos','tir','isik'].forEach(n=>{const k=document.createElement('span');k.className='k k-'+n;k.setAttribute('aria-hidden','true');lw.append(k)});
+      lw.classList.add('canli')}}
+  $('girH').textContent=G.baslik||document.title;
+  if(G.slogan){$('girS').textContent=G.slogan;$('girS').hidden=false}
+  $('girD').textContent=longD(new Date())+(M.ad?' · '+M.ad:'');
+  const safe=u=>/^(https?:|mailto:|tel:)/i.test(u||'')?u:'';
+  if(R.goster&&(R.baslik||R.metin)){$('girAd').hidden=false;
+    if(R.baslik){$('girAdT').textContent=R.baslik;$('girAdT').hidden=false}
+    if(R.metin){$('girAdM').textContent=R.metin;$('girAdM').hidden=false}
+    const L=safe(R.link);if(L){$('girAdL').href=L;$('girAdL').textContent=(R.dugme||'İncele')+' ↗';$('girAdL').hidden=false}}
+  if(G.not){$('girN').textContent=G.not;$('girN').hidden=false}
+  const P=[$('girP1'),$('girP2'),$('girP3')],L=[$('girL1'),$('girL2'),$('girL3')],E=$('girE');
+  let mod='gir';
+  const kur=m=>{mod=m;const n=!sifreli?0:m==='gir'?1:m==='olustur'?2:3;
+    const et=m==='gir'?['Şifre']:m==='olustur'?['Yeni şifre','Yeni şifre (tekrar)']:['Mevcut şifre','Yeni şifre','Yeni şifre (tekrar)'];
+    P.forEach((p,i)=>{p.hidden=L[i].hidden=i>=n;p.value='';L[i].textContent=et[i]||''});
+    P[0].autocomplete=m==='olustur'?'new-password':'current-password';
+    $('girBil').hidden=!(sifreli&&m==='olustur');$('girBil').textContent='Ajandanızı korumak için bir şifre belirleyin (en az 4 karakter). Şifre yalnızca bu cihazda saklanır.';
+    $('girGo').textContent=m==='olustur'?'Şifreyi kaydet ve giriş yap':m==='degis'?'Şifreyi değiştir':(G.dugme||'Giriş');
+    $('girGC').hidden=!sifreli;$('girDeg').hidden=!sifreli||m!=='gir';
+    $('girUnut').textContent=m==='degis'?'Vazgeç':'Şifremi unuttum';$('girUnut').hidden=!sifreli||m==='olustur';
+    E.textContent='';$('girGoster').checked=false;P.forEach(p=>p.type='password')};
+  $('girGoster').onchange=e=>P.forEach(p=>p.type=e.target.checked?'text':'password');
+  const hata=t=>{E.textContent=t;F.classList.remove('sal');void F.offsetWidth;F.classList.add('sal')};
+  const BK=LK+'-bekle';let yanlis=0,bekle=0;try{const o=JSON.parse(localStorage.getItem(BK)||'{}');yanlis=+o.y||0;bekle=+o.b||0}catch(e){}
+  const bkYaz=()=>{try{yanlis?localStorage.setItem(BK,JSON.stringify({y:yanlis,b:bekle})):localStorage.removeItem(BK)}catch(e){}};
+  const kapat=()=>{if(g.hidden)return;ss(LK+'-giris','1');
+    document.documentElement.style.overflow='';document.removeEventListener('keydown',tus);
+    const bit=()=>{g.hidden=true;g.classList.remove('cik');P.forEach(p=>p.value='');ac()};
+    if(matchMedia('(prefers-reduced-motion: no-preference)').matches){g.classList.add('cik');setTimeout(bit,340)}else bit()};
+  const tus=e=>{if(e.key==='Escape'&&!sifreli)kapat();
+    if(e.key==='Tab'){const f=[...g.querySelectorAll('a,button,input')].filter(x=>x.offsetParent&&x.tabIndex>=0);const i=f.indexOf(document.activeElement);
+      if(e.shiftKey&&i<=0){e.preventDefault();f[f.length-1].focus()}else if(!e.shiftKey&&i===f.length-1){e.preventDefault();f[0].focus()}}};
+  F.onsubmit=async e=>{e.preventDefault();if(!sifreli){kapat();return}
+    if(Date.now()<bekle){hata(`Çok fazla hatalı deneme. ${Math.ceil((bekle-Date.now())/1000)} saniye sonra tekrar deneyin.`);return}
+    const [a,b,c]=P.map(p=>p.value);$('girGo').disabled=true;
+    try{
+      if(mod==='olustur'){if(a.length<4)return hata('Şifre en az 4 karakter olmalı.');if(a!==b)return hata('Şifreler aynı değil.');await yaz(a);toast('Şifre kaydedildi.');kapat();return}
+      if(!a)return hata('Şifrenizi yazın.');
+      if(!(await dogru(a))){yanlis++;P[0].value='';P[0].focus();if(yanlis>=5){bekle=Date.now()+30000*Math.pow(2,Math.min(yanlis-5,4));bkYaz();return hata(`Çok fazla hatalı deneme. ${Math.round((bekle-Date.now())/1000)} saniye sonra tekrar deneyin.`)}bkYaz();return hata(`Şifre yanlış. (${yanlis}/5)`)}
+      yanlis=0;bekle=0;bkYaz();
+      if(mod==='degis'){if(b.length<4)return hata('Yeni şifre en az 4 karakter olmalı.');if(b!==c)return hata('Yeni şifreler aynı değil.');await yaz(b);toast('Şifre değiştirildi.');kur('gir');kapat();return}
+      kapat();
+    }catch(err){hata('Şifre denetlenemedi. Sayfayı yenileyip tekrar deneyin.')}
+    finally{$('girGo').disabled=false}};
+  $('girDeg').onclick=()=>{kur('degis');P[0].focus()};
+  $('girUnut').onclick=()=>{if(mod==='degis'){kur('gir');P[0].focus();return}
+    const y=prompt('Şifre kurtarılamaz. Şifreyi sıfırlamak için bu cihazdaki TÜM ajanda verileri (öğrenciler, dersler, ödemeler) silinecek. Yedeğiniz varsa sonra "Yedek" ile geri yükleyebilirsiniz.\n\nDevam etmek için SİL yazın:');
+    if(y==null)return;if(y.trim().toLocaleUpperCase('tr-TR')!=='SİL'){hata('Sıfırlama iptal edildi.');return}
+    try{Object.keys(localStorage).filter(k=>k===LK||k.startsWith(LK+'-')).forEach(k=>localStorage.removeItem(k))}catch(e){}
+    ss(LK+'-giris');location.replace(location.pathname)};
+  const goster=()=>{kur(sifreli&&!kayit()?'olustur':'gir');
+    document.addEventListener('keydown',tus);document.documentElement.style.overflow='hidden';g.hidden=false;
+    (sifreli?P[0]:$('girGo')).focus({preventScroll:true})};
+  const oturumAcik=sg(LK+'-giris')==='1';
+  const gosterilsin=sifreli?!oturumAcik:(G.goster!==false&&!kisayol&&!(G.oturumdaBirKez!==false&&oturumAcik));
+  if(gosterilsin){goster();const sn=+G.otomatikGecSaniye||0;if(!sifreli&&sn>0)setTimeout(kapat,sn*1000)}else ac();
+  if(sifreli){$('kilitB').hidden=false;$('kilitB').onclick=()=>{document.querySelectorAll('dialog[open]').forEach(d=>d.close());ss(LK+'-giris');acik=false;window.scrollTo(0,0);goster()}}
+  window.__giris={kapat,goster};}
 
 $('today').textContent=longD(new Date())+($('today').dataset.ad?' · '+$('today').dataset.ad:'');
 setInterval(renderWeek,60000);

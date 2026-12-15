@@ -13,12 +13,14 @@ window.MARKA = {
     goster: true,         // Uygulama açılırken giriş ekranını göster (false: kapalı)
     baslik: "Dinç Adımlar Ajandası",
     slogan: "Eğitimde Dinç Adımlar, Aydınlık Yarınlar",
-    dugme: "Ajandaya gir",
+    dugme: "Giriş",
+    sifre: true,      // true: ajanda şifreyle açılır (ilk açılışta şifre belirlenir); false: şifresiz
+    canliLogo: true,  // true: logodaki nesneler (×, +, ışık, dalga, gülümseme, koşan ve tırmanan figür) hareket eder
     renk: "#1673d6",      // Arka plan rengi (sitenizin mavisi)
     vurgu: "#f2b705",     // Reklam düğmesi ve çizgisi (sitenizin sarısı)
     not: "",              // İsteğe bağlı: en altta küçük bir satır, ör. "İletişim: 0 5xx xxx xx xx"
     oturumdaBirKez: true, // true: uygulama her açıldığında bir kez gösterilir; false: her sayfa yenilemede
-    otomatikGecSaniye: 0  // 0: "Ajandaya gir"e basılana kadar bekler; ör. 4: 4 saniye sonra kendiliğinden geçer
+    otomatikGecSaniye: 0  // (yalnız şifre kapalıyken) 0: "Giriş"e basılana kadar bekler; ör. 4: 4 saniye sonra kendiliğinden geçer
   },
 
   reklam: {
