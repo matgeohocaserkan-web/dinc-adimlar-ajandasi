@@ -534,6 +534,7 @@ a.btn:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
       </form>
     </div>
     <div class="tools"><input type="search" id="scQ" placeholder="Belge ara" aria-label="Belge ara"><div class="row"><select class="f" id="scFS" aria-label="Öğrenci filtresi" style="width:auto"></select><select class="f" id="scFT" aria-label="Tür filtresi" style="width:auto"></select></div></div>
+    <div id="scDuzK" class="pnl" hidden style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between"><span id="scDuzT" style="flex:1 1 260px"></span><button type="button" class="p" id="scDuz">İsimlere göre düzenle</button></div>
     <div class="stats" id="scStats"></div>
     <div class="scl" id="scList"></div>
   </section>
@@ -1332,7 +1333,18 @@ async function scAssetHazir(){if(mode!=='db'||!window.claude?.use)return null;if
 async function scVarlik(){try{scVar=new Set((await SCDB.keys()).map(String))}catch(e){scVar=new Set()}renderSonuc()}
 function scOgrSec(el,bos){const v=el.value,ls=[...S.students.values()].sort((a,b)=>a.name.localeCompare(b.name,'tr'));
   el.innerHTML=(bos?`<option value="">${bos}</option>`:'')+ls.map(s=>`<option value="${esc(s.id)}">${esc(s.name)}</option>`).join('');if([...el.options].some(o=>o.value===v))el.value=v}
+const scKat=t=>String(t||'').toLocaleLowerCase('tr').replace(/\.pdf$/,'').replace(/[çğıöşüâîû]/g,c=>({ç:'c',ğ:'g',ı:'i',ö:'o',ş:'s',ü:'u',â:'a',î:'i',û:'u'})[c]).normalize('NFD').replace(/[̀-ͯ]/g,'').split(/[^a-z0-9]+/).filter(w=>w.length>1);
+function scEsle(ad){const f=new Set(scKat(ad));if(!f.size)return null;let en=null,puan=0,esit=false;
+  for(const s of S.students.values()){const k=scKat(s.name);if(!k.length||!k.every(w=>f.has(w)))continue;const p=k.length;
+    if(p>puan){en=s;puan=p;esit=false}else if(p===puan&&en&&en.id!==s.id)esit=true}
+  return esit?null:en}
+function scYanlis(){return[...S.sonuc.values()].map(x=>({x,s:scEsle(x.dosya?.ad||x.baslik)})).filter(o=>o.s&&o.s.id!==o.x.sid)}
+function scDuzenle(){const ls=scYanlis();if(!ls.length)return;const eski=[];
+  for(const{x,s}of ls){eski.push({x:{...x},e:x.examId&&S.exams.get(x.examId)?{...S.exams.get(x.examId)}:null});put('sonuc',{...x,sid:s.id});
+    const e=x.examId&&S.exams.get(x.examId);if(e&&e.sid===x.sid)put('exams',{...e,sid:s.id})}
+  toast(ls.length+' belge dosya adındaki öğrenciye taşındı.',()=>eski.forEach(o=>{put('sonuc',o.x);if(o.e)put('exams',o.e)}))}
 function renderSonuc(){if(!$('scList'))return;
+  {const y=scYanlis();$('scDuzK').hidden=!y.length;if(y.length)$('scDuzT').textContent=`${y.length} belge, dosya adında yazan öğrenciden farklı bir öğrenciye kayıtlı: `+y.slice(0,4).map(o=>`${o.x.dosya?.ad||o.x.baslik} → ${o.s.name}`).join(', ')+(y.length>4?' …':'')}
   scOgrSec($('scS'));scOgrSec($('scFS'),'Tüm öğrenciler');
   if(!$('scDt').value)$('scDt').value=ymd(new Date());
   const ft=$('scFT'),fv=ft.value,turler=[...new Set([...S.sonuc.values()].map(x=>x.tur).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'tr'));
@@ -1358,8 +1370,13 @@ function scSecildi(files){const pdf=[...files].filter(f=>f.type==='application/p
   scDosyalar=pdf.filter(f=>f.size<=32*1048576);
   $('scSec').textContent=scDosyalar.length?scDosyalar.map(f=>f.name+' ('+scBoyut(f.size)+')').join(', '):'';
   $('scMsg').style.color='var(--acc)';$('scMsg').textContent=[bos?bos+' dosya PDF olmadığı için alınmadı.':'',buyuk.length?buyuk.length+' dosya 32 MB\'tan büyük.':''].filter(Boolean).join(' ');
-  $('scForm').hidden=!scDosyalar.length;if(!scDosyalar.length)return;const s=S.students.get($('scS').value);if(s&&!$('scDers').value)$('scDers').value=s.subject||''}
+  $('scForm').hidden=!scDosyalar.length;if(!scDosyalar.length)return;
+  {const es=scDosyalar.map(f=>scEsle(f.name)),bul=es.filter(Boolean),tek=new Set(bul.map(x=>x.id));
+    if(bul.length===scDosyalar.length&&tek.size===1)$('scS').value=bul[0].id;
+    if(bul.length&&tek.size>1||bul.length&&bul.length<scDosyalar.length){$('scMsg').style.color='var(--mut)';$('scMsg').textContent=(($('scMsg').textContent||'')+' '+bul.length+' dosya, adında yazan öğrenciye kaydedilecek; diğerleri seçtiğiniz öğrenciye.').trim()}}
+  const s=S.students.get($('scS').value);if(s&&!$('scDers').value)$('scDers').value=s.subject||''}
 $('scF').onchange=()=>scSecildi($('scF').files);
+$('scDuz').onclick=scDuzenle;
 {const d=$('scDrop');['dragenter','dragover'].forEach(k=>d.addEventListener(k,e=>{e.preventDefault();d.classList.add('over')}));['dragleave','drop'].forEach(k=>d.addEventListener(k,()=>d.classList.remove('over')));d.addEventListener('drop',e=>{e.preventDefault();if(e.dataTransfer?.files?.length)scSecildi(e.dataTransfer.files)})}
 $('scS').onchange=()=>{const s=S.students.get($('scS').value);if(s)$('scDers').value=s.subject||''};
 $('scForm').addEventListener('submit',async e=>{e.preventDefault();const msg=(t,h)=>{$('scMsg').style.color=h?'var(--acc)':'var(--mut)';$('scMsg').textContent=t};
@@ -1373,8 +1390,8 @@ $('scForm').addEventListener('submit',async e=>{e.preventDefault();const msg=(t,
     try{if(A){const r=await A.upload(f);dosya={...dosya,yer:'asset',aid:r.id,url:r.url}}
       else{await SCDB.put(id,f);scVar.add(id);dosya={...dosya,yer:'idb'}}}
     catch(err){hata=err?.code==='unsupported_type'?err.message:A?'Dosya deposuna yüklenemedi.':'Bu tarayıcı dosyayı saklayamadı (depolama dolu ya da kapalı olabilir).';continue}
-    const r={id,sid,tur,ders,date,score:scDosyalar.length===1?score:'',max:scDosyalar.length===1?max:'',not,baslik,dosya,olusma:new Date().toISOString()};
-    if(sinavaIsle){const x={id:uid(),sid,kind:tur,subject:ders,date,time:'',topics:'',score,max,note:not?not+' (PDF: '+baslik+')':'Sonuç belgesi: '+baslik};
+    const fs=scEsle(f.name)?.id||sid,r={id,sid:fs,tur,ders,date,score:scDosyalar.length===1?score:'',max:scDosyalar.length===1?max:'',not,baslik,dosya,olusma:new Date().toISOString()};
+    if(sinavaIsle){const x={id:uid(),sid:fs,kind:tur,subject:ders,date,time:'',topics:'',score,max,note:not?not+' (PDF: '+baslik+')':'Sonuç belgesi: '+baslik};
       if(typeof saveX==='function')saveX(x);else put('exams',x);r.examId=x.id}
     put('sonuc',r);ok++}
   $('scKay').disabled=false;
