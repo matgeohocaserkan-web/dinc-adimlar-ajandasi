@@ -64,7 +64,21 @@ nav.tabs button[aria-selected=true]{background:var(--ink);color:var(--bg)}
 .lay{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:20px;align-items:start;padding-bottom:40px}
 @media(max-width:980px){.lay{grid-template-columns:minmax(0,1fr)}}
 .scroll{overflow-x:auto}
-.cal{background:var(--pan);border:1.5px solid var(--ink);border-radius:8px;min-width:720px;display:grid;grid-template-columns:52px repeat(7,minmax(0,1fr))}
+.cal .hd{display:flex;flex-direction:column;min-width:0}
+.yp{display:flex;align-items:center;gap:4px;width:100%;margin-top:4px;min-height:22px;padding:1px 5px;font-size:12px;font-weight:600;text-align:left;border:1.5px solid var(--ink);border-radius:4px;background:light-dark(#fff8df,#2c2513);color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.yp>span{overflow:hidden;text-overflow:ellipsis}.yp i{font-style:normal;flex:none}
+.yp.ok{opacity:.6;text-decoration:line-through;background:transparent}
+.yp.odv{border-color:#b3631b;background:light-dark(#fdf0e3,#33230f)}
+.hd.td .yp{background:#fff;color:var(--acc);border-color:#fff}
+.ypEk{overflow:hidden;white-space:nowrap;margin-top:auto;padding-top:4px;min-height:24px;width:100%;border:1px dashed var(--line);border-radius:4px;background:transparent;color:var(--mut);font-size:12px}
+.hd.td .ypEk{color:#fff;border-color:rgba(255,255,255,.6)}
+.ypL{display:grid;gap:6px;margin-top:10px}.ypL h3{margin:6px 0 0;font-size:15px}
+.ypL label{display:flex;align-items:center;gap:10px;min-height:40px;padding:4px 2px;font-size:16px}.ypL label.ok span{text-decoration:line-through;color:var(--mut)}
+.ypL input[type=checkbox]{width:22px;height:22px;flex:none}.ypL button{margin-left:auto;min-height:36px}
+@media(max-width:700px){.scroll>.cal{grid-template-columns:34px repeat(7,minmax(0,1fr))}.scroll>.cal .hd{padding:5px 2px;font-size:11px;text-align:center}.scroll>.cal .hd b{font-size:16px}
+ .cal .tm div{font-size:10px;padding-right:3px}.cal .ev{left:1px;right:1px;padding:2px 3px;font-size:10px;line-height:1.15}.cal .ev b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ .cal .exm,.cal .yp{font-size:10px;min-height:18px;padding:1px 3px;margin-top:3px}.cal .yp i{display:none}.cal .ypEk{font-size:13px;min-height:22px;padding:0}.cal .ypEk span{display:none}}
+.cal{background:var(--pan);border:1.5px solid var(--ink);border-radius:8px;display:grid;grid-template-columns:52px repeat(7,minmax(0,1fr))}
 .cal .hd{position:sticky;top:0;padding:8px 6px;border-bottom:1.5px solid var(--ink);border-left:1px solid var(--line);font-size:14px;background:var(--pan);z-index:2}
 .cal .hd b{display:block;font-size:20px;line-height:1.1}
 .cal .hd.td{background:var(--acc);color:#fff}
@@ -449,7 +463,6 @@ a.btn:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
       <div class="row"><button id="prev" aria-label="Önceki hafta">‹</button><button id="thisW">Bu hafta</button><button id="next" aria-label="Sonraki hafta">›</button></div>
       <strong id="wkLbl"></strong>
     </div>
-    <div class="stats" id="stats"></div>
     <div id="emptyHero" class="hero-empty" hidden>
       <h2>Ajandanız boş</h2>
       <p>Önce bir öğrenci ekleyin, sonra takvimde boş bir saate tıklayarak ders planlayın. Haftalık tekrar eden dersleri tek seferde oluşturabilirsiniz.</p>
@@ -457,7 +470,6 @@ a.btn:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
       <p style="margin:10px 0 0;font-size:14px">Öğrencileriniz claude.ai'deki ajandada ya da başka bir cihazda mı? Aktarım veya yedek dosyasını seçip <b>Mevcut verilerle birleştir</b> deyin.</p>
       <div class="row"><button class="p" id="aktB">Aktarım / yedek dosyası yükle</button></div>
     </div>
-    <div class="okb" id="okBand" hidden></div>
     <div class="lay">
       <div class="scroll"><div class="cal" id="cal"></div></div>
       <aside>
@@ -466,6 +478,8 @@ a.btn:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
         <div class="pnl"><h2>Ödeme bekleyenler</h2><div id="dueL"></div></div>
       </aside>
     </div>
+    <div class="stats" id="stats" style="margin-top:-24px;padding-bottom:32px"></div>
+    <div class="okb" id="okBand" hidden></div>
   </section>
 
   <section id="v-dns" hidden>
@@ -698,6 +712,19 @@ a.btn:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
   </div>
 </form></dialog>
 
+<dialog id="dYp"><form id="fYp" method="dialog">
+  <h2 id="ypT">Yapılacak ekle</h2>
+  <label>Yapılacak iş<input class="f" id="ypM" required maxlength="120" placeholder="ör. Deneme sonuçlarını yükle" autocomplete="off"></label>
+  <div class="fg">
+    <label>Gün<input class="f" type="date" id="ypD" required></label>
+    <label>Öğrenci (isteğe bağlı)<select class="f" id="ypS"></select></label>
+  </div>
+  <label style="display:flex;align-items:center;gap:10px"><input type="checkbox" id="ypOk" style="width:22px;height:22px"> Yapıldı</label>
+  <div class="acts">
+    <div class="row"><button type="button" class="g" id="ypDel" hidden>Sil</button></div>
+    <div class="row" style="margin-left:auto"><button type="button" id="ypX">Vazgeç</button><button class="p" type="submit">Kaydet</button></div>
+  </div>
+</form></dialog>
 <dialog id="dX"><form id="fX" method="dialog">
   <h2 id="dXT">Sınav ekle</h2>
   <label>Öğrenci<select class="f" id="xS" required></select></label>
@@ -801,13 +828,13 @@ const hm=m=>pad(Math.floor(m/60))+':'+pad(m%60);
 const longD=d=>d.toLocaleDateString('tr-TR',{weekday:'long',day:'numeric',month:'long'});
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
 
-const S={sonuc:new Map(),danis:new Map(),okul:new Map(),students:new Map(),lessons:new Map(),sent:new Map(),exams:new Map(),homework:new Map(),reports:new Map(),progress:new Map()};
+const S={todo:new Map(),sonuc:new Map(),danis:new Map(),okul:new Map(),students:new Map(),lessons:new Map(),sent:new Map(),exams:new Map(),homework:new Map(),reports:new Map(),progress:new Map()};
 let wk=monday(new Date()),selDay=ymd(new Date()),db=null,base=null,mode='local',editL=null,editS=null,undo=null,tmr;
 
 /* ---------- storage ---------- */
 const LK='ozelders-v1';
-function loadLocal(){try{const o=JSON.parse(localStorage.getItem(LK)||'{}');(o.students||[]).forEach(s=>S.students.set(s.id,s));(o.lessons||[]).forEach(l=>S.lessons.set(l.id,l));(o.sent||[]).forEach(x=>S.sent.set(x.id,x));(o.exams||[]).forEach(x=>S.exams.set(x.id,x));(o.homework||[]).forEach(x=>S.homework.set(x.id,x));(o.reports||[]).forEach(x=>S.reports.set(x.id,x));(o.sonuc||[]).forEach(x=>S.sonuc.set(x.id,x));(o.progress||[]).forEach(x=>S.progress.set(x.id,x));(o.okul||[]).forEach(x=>S.okul.set(x.id,x));(o.danis||[]).forEach(x=>S.danis.set(x.id,x))}catch(e){}}
-function saveLocal(){if(mode!=='local')return;try{localStorage.setItem(LK,JSON.stringify({students:[...S.students.values()],lessons:[...S.lessons.values()],sent:[...S.sent.values()],exams:[...S.exams.values()],homework:[...S.homework.values()],reports:[...S.reports.values()],progress:[...S.progress.values()],okul:[...S.okul.values()],danis:[...S.danis.values()],sonuc:[...S.sonuc.values()]}))}catch(e){}}
+function loadLocal(){try{const o=JSON.parse(localStorage.getItem(LK)||'{}');(o.students||[]).forEach(s=>S.students.set(s.id,s));(o.todo||[]).forEach(x=>S.todo.set(x.id,x));(o.lessons||[]).forEach(l=>S.lessons.set(l.id,l));(o.sent||[]).forEach(x=>S.sent.set(x.id,x));(o.exams||[]).forEach(x=>S.exams.set(x.id,x));(o.homework||[]).forEach(x=>S.homework.set(x.id,x));(o.reports||[]).forEach(x=>S.reports.set(x.id,x));(o.sonuc||[]).forEach(x=>S.sonuc.set(x.id,x));(o.progress||[]).forEach(x=>S.progress.set(x.id,x));(o.okul||[]).forEach(x=>S.okul.set(x.id,x));(o.danis||[]).forEach(x=>S.danis.set(x.id,x))}catch(e){}}
+function saveLocal(){if(mode!=='local')return;try{localStorage.setItem(LK,JSON.stringify({todo:[...S.todo.values()],students:[...S.students.values()],lessons:[...S.lessons.values()],sent:[...S.sent.values()],exams:[...S.exams.values()],homework:[...S.homework.values()],reports:[...S.reports.values()],progress:[...S.progress.values()],okul:[...S.okul.values()],danis:[...S.danis.values()],sonuc:[...S.sonuc.values()]}))}catch(e){}}
 async function put(kind,obj){S[kind].set(obj.id,obj);render();if(mode==='db'){try{await db.doc(base+kind+'/'+obj.id).set(obj)}catch(e){note('Kaydedilemedi, tekrar deneyin.',1)}}else saveLocal()}
 async function del(kind,id){S[kind].delete(id);render();if(mode==='db'){try{await db.doc(base+kind+'/'+id).delete()}catch(e){note('Silinemedi.',1)}}else saveLocal()}
 function note(t,err){const n=$('note');n.textContent=t;n.style.color=err?'var(--acc)':''}
@@ -821,9 +848,9 @@ async function boot(){
     const id=await u.id();if(!id)throw 0;
     base='data/users/'+id+'/lists/';
     let got=0;
-    for(const k of['students','lessons','sent','exams','homework','reports','progress','okul','danis','sonuc']){
+    for(const k of['students','lessons','sent','exams','homework','reports','progress','okul','danis','sonuc','todo']){
       db.collection(base+k).onSnapshot(snap=>{
-        if(mode!=='db'){mode='db';S.students.clear();S.lessons.clear();S.sent.clear();S.exams.clear();S.homework.clear();S.reports.clear();S.progress.clear();S.okul.clear();S.danis.clear();S.sonuc.clear()}
+        if(mode!=='db'){mode='db';S.students.clear();S.lessons.clear();S.sent.clear();S.exams.clear();S.homework.clear();S.reports.clear();S.progress.clear();S.okul.clear();S.danis.clear();S.sonuc.clear();S.todo.clear()}
         const m=S[k];m.clear();snap.docs.forEach(d=>m.set(d.id,{...d.data(),id:d.id}));
         if(k==='lessons'&&!G.loaded)loadG();
         if(++got>=2||snap.metadata?.fromCache===false){clearTimeout(fallback);note('Verileriniz hesabınızda saklanıyor; her cihazdan erişebilirsiniz.')}
@@ -844,12 +871,12 @@ var render=function(){
   $('emptyHero').hidden=!empty;
   renderMenu();renderWeek();renderDay();renderDue();renderStudents();renderPay();renderRep();renderQ();renderEx();renderHw();renderGR();if(typeof renderOkul==='function')renderOkul();if(typeof renderDanis==='function')renderDanis();if(typeof renderSonuc==='function')renderSonuc();
 }
-function renderWeek(){
+function renderWeek(){planHH();
   const days=[...Array(7)].map((_,i)=>addD(wk,i)),t=ymd(new Date());
   const e=days[6];
   $('wkLbl').textContent=wk.getDate()+' '+wk.toLocaleDateString('tr-TR',{month:'long'})+' – '+e.toLocaleDateString('tr-TR',{day:'numeric',month:'long',year:'numeric'});
   const hh=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--hh'))||52;
-  let h='<div class="hd" style="border-left:0"></div>'+days.map((d,i)=>{const k=ymd(d);const ex=examsOn(k);return `<div class="hd${k===t?' td':''}">${DAYS[i]}<b>${d.getDate()}</b>${ex.map(x=>`<button class="exm" data-x="${esc(x.id)}" title="${esc(exTitle(x))}">${esc(exShort(x))}</button>`).join('')}${(typeof dnGun==='function'?dnGun(k):[]).map(s=>`<button class="exm dnc" data-dng="${esc(s.id)}" title="Danışmanlık görüşmesi: ${esc(s.name)}">Görüşme: ${esc(s.name.split(' ')[0])}</button>`).join('')}${(typeof okGun==='function'?okGun(k):[]).map(o=>`<button class="exm okc" data-okg="${esc(o.id)}" title="Okul: ${esc(o.t)}">Okul: ${esc(o.t)}</button>`).join('')}</div>`}).join('');
+  let h='<div class="hd" style="border-left:0"></div>'+days.map((d,i)=>{const k=ymd(d);const ex=examsOn(k);return `<div class="hd${k===t?' td':''}">${DAYS[i]}<b>${d.getDate()}</b>${ex.map(x=>`<button class="exm" data-x="${esc(x.id)}" title="${esc(exTitle(x))}">${esc(exShort(x))}</button>`).join('')}${(typeof dnGun==='function'?dnGun(k):[]).map(s=>`<button class="exm dnc" data-dng="${esc(s.id)}" title="Danışmanlık görüşmesi: ${esc(s.name)}">Görüşme: ${esc(s.name.split(' ')[0])}</button>`).join('')}${(typeof okGun==='function'?okGun(k):[]).map(o=>`<button class="exm okc" data-okg="${esc(o.id)}" title="Okul: ${esc(o.t)}">Okul: ${esc(o.t)}</button>`).join('')}${ypGun(k)}</div>`}).join('');
   h+='<div class="tm">'+[...Array(H1-H0)].map((_,i)=>`<div>${i?pad(H0+i)+':00':''}</div>`).join('')+'</div>';
   const now=new Date(),nm=now.getHours()*60+now.getMinutes();
   h+=days.map(d=>{const k=ymd(d);
@@ -859,6 +886,7 @@ function renderWeek(){
     const nw=k===t&&nm>=H0*60&&nm<=H1*60?`<div class="now" style="top:${(nm-H0*60)/60*hh}px"></div>`:'';
     return `<div class="col${k===t?' td':''}" data-d="${k}" style="height:${(H1-H0)*hh}px">${evs}${nw}</div>`}).join('');
   $('cal').innerHTML=h;
+  if(!renderWeek.ikinci&&planSigdir()){renderWeek.ikinci=1;renderWeek();renderWeek.ikinci=0;return}
   // stats
   const wl=[...S.lessons.values()].filter(l=>{const d=parse(l.date);return d>=wk&&d<=e&&l.status!=='cancel'});
   const hrs=wl.reduce((a,l)=>a+l.dur,0)/60,earn=wl.filter(l=>l.status==='done').reduce((a,l)=>a+(+l.fee||0),0),plan=wl.reduce((a,l)=>a+(+l.fee||0),0);
@@ -870,6 +898,7 @@ function renderDay(){
   $('dayT').textContent=selDay===t?'Bugün · '+d.toLocaleDateString('tr-TR',{day:'numeric',month:'long'}):longD(d);
   const ls=lessonsOn(selDay);
   $('dayL').innerHTML=ls.length?ls.map(l=>{const s=st(l.sid);return `<div class="it"><time>${esc(l.start)}</time><div><span class="dot" style="background:${esc(s.color)}"></span>${esc(s.name)}<small>${esc(l.topic||s.subject||'Konu girilmedi')} · ${l.dur} dk</small></div><button class="g" data-l="${esc(l.id)}" aria-label="Dersi aç">Aç</button></div>`}).join(''):'<p class="empty">Bu gün için ders yok. Takvimde bir saate tıklayarak ekleyebilirsiniz.</p>';
+  ypGunPanel();
 }
 function renderDue(){
   const by={};dueOf().forEach(l=>{(by[l.sid]??={n:0,t:0});by[l.sid].n++;by[l.sid].t+=+l.fee||0});
@@ -962,7 +991,7 @@ $('thisW').onclick=()=>{wk=monday(new Date());selDay=ymd(new Date());render()};
 $('addL').onclick=()=>openL();
 [$('addS'),$('addS2'),$('addS3')].forEach(b=>b.onclick=()=>openS());
 const tabs={menu:'t-menu',plan:'t-plan',ogr:'t-ogr',dns:'t-dns',odm:'t-odm',odv:'t-odv',snv:'t-snv',snc:'t-snc',okt:'t-okt',muf:'t-muf',gel:'t-gel',msj:'t-msj',rap:'t-rap'};
-function show(v){for(const[k,t]of Object.entries(tabs)){$(t).setAttribute('aria-selected',k===v);$('v-'+k).hidden=k!==v}{const t=$(tabs[v]);const ad=v==='menu'?'':(t?.childNodes[0]?.textContent||'').trim();if($('mnuAd'))$('mnuAd').textContent=ad;if($('mnuFAd'))$('mnuFAd').textContent=ad||'Ana menü'}try{localStorage.setItem(LK+'-tab',v)}catch(e){}}
+function show(v){for(const[k,t]of Object.entries(tabs)){$(t).setAttribute('aria-selected',k===v);$('v-'+k).hidden=k!==v}{const t=$(tabs[v]);const ad=v==='menu'?'':(t?.childNodes[0]?.textContent||'').trim();if($('mnuAd'))$('mnuAd').textContent=ad;if($('mnuFAd'))$('mnuFAd').textContent=ad||'Ana menü'}try{localStorage.setItem(LK+'-tab',v)}catch(e){}if(v==='plan')setTimeout(()=>window.planOdak?.(),30)}
 /* ---------- logoya basınca açılan bölüm menüsü ---------- */
 {const B=$('mnuB'),F=$('mnuF'),N=$('tabsNav');let A=B;
   const yerlestir=()=>{const r=A.getBoundingClientRect(),w=N.offsetWidth,t=Math.max(12,r.bottom+8);N.style.left=Math.max(12,Math.min(r.left,innerWidth-w-12))+'px';N.style.top=t+'px';N.style.maxHeight=`calc(100dvh - ${t+12}px)`};
@@ -991,13 +1020,51 @@ const MNK=[['plan','Haftalık plan'],['ogr','Öğrenciler'],['dns','Danışmanl�
 function renderMenu(){if(!$('mn'))return;const t=ymd(new Date()),L=[...S.lessons.values()].filter(l=>l.status!=='cancel');
   const bug=L.filter(l=>l.date===t).length,hf0=ymd(monday(new Date())),hf1=ymd(addD(monday(new Date()),6)),hf=L.filter(l=>l.date>=hf0&&l.date<=hf1).length;
   const borc=dueOf().length,odv=[...S.homework.values()].filter(h=>h.status==='open').length,snv=[...S.exams.values()].filter(x=>x.date>=t).length;
-  const bilgi={plan:bug?`Bugün ${bug} ders`:'Bugün ders yok',ogr:S.students.size+' öğrenci',dns:'Hedef ve görüşmeler',odm:borc?borc+' ödenmemiş ders':'Ödenmemiş ders yok',odv:odv?odv+' açık ödev':'Açık ödev yok',snv:snv?snv+' yaklaşan sınav':'Yaklaşan sınav yok',
+  const bilgi={plan:(bug?`Bugün ${bug} ders`:'Bugün ders yok')+((n=>n?` · ${n} yapılacak`:'')([...S.todo.values()].filter(x=>x.date===t&&!x.done).length)),ogr:S.students.size+' öğrenci',dns:'Hedef ve görüşmeler',odm:borc?borc+' ödenmemiş ders':'Ödenmemiş ders yok',odv:odv?odv+' açık ödev':'Açık ödev yok',snv:snv?snv+' yaklaşan sınav':'Yaklaşan sınav yok',
     snc:S.sonuc.size+' belge',okt:'Okul iş takvimi',muf:'TYMM lise',gel:'Grafikli rapor',msj:($('qN')?.textContent||'').trim()?'Bekleyen mesajlar':'Hatırlatma ve özetler',rap:'Gelir özeti',addL:'Takvime yeni ders',addS:'Yeni kayıt',msgB:'Taslak ve WhatsApp'};
   $('mn').innerHTML=MNK.map(([k,ad,ek])=>`<button type="button" class="mk" ${ek?'data-mact':'data-mgo'}="${k}"><svg viewBox="0 0 64 64" aria-hidden="true">${MNI[k]}</svg><span>${ad}</span><small>${esc(bilgi[k]||'')}</small></button>`).join('');
   const bos=!S.students.size;$('mnBos').hidden=!bos;if(bos)$('mnBos').innerHTML='<span>Ajandanız boş. Önce öğrencilerinizi ekleyin.</span><button type="button" class="p" data-mact="addS">İlk öğrenciyi ekle</button>'+($('aktB')?'<button type="button" data-mact="aktB">Aktarım / yedek dosyası yükle</button>':'')+'<button type="button" data-mgo="plan">Haftalık plana git</button>';
   $('mnOz').innerHTML=`<span>${esc(longD(new Date()))}</span><span>Bu hafta ${hf} ders · ${S.students.size} öğrenci</span>`}
 $('v-menu').addEventListener('click',e=>{const g=e.target.closest('[data-mgo]'),a=e.target.closest('[data-mact]');
   if(g){show(g.dataset.mgo);window.scrollTo({top:0});return}if(a)$(a.dataset.mact)?.click()});
+
+/* ---------- yapılacaklar (takvimde gün üzerinde) ---------- */
+const ypOn=k=>[...S.todo.values()].filter(x=>x.date===k).sort((a,b)=>(a.done?1:0)-(b.done?1:0)||(a.t||0)-(b.t||0));
+const odvOn=k=>[...S.homework.values()].filter(h=>h.due===k&&h.status==='open');
+function ypGun(k){return ypOn(k).map(x=>`<button class="yp${x.done?' ok':''}" data-yp="${esc(x.id)}" title="Yapılacak: ${esc(x.text)}${x.done?' (yapıldı)':''}"><i>${x.done?'☑':'☐'}</i><span>${esc(x.text)}</span></button>`).join('')+
+  odvOn(k).map(h=>`<button class="yp odv" data-ypodv="${esc(h.id)}" title="Ödev teslimi: ${esc(st(h.sid).name)} · ${esc(h.title)}"><i>📘</i><span>Ödev: ${esc(st(h.sid).name.split(' ')[0])}</span></button>`).join('')+
+  `<button class="ypEk" data-ypek="${k}" aria-label="${esc(longD(parse(k)))} için yapılacak ekle">+<span> Yapılacak</span></button>`}
+let editYp=null;
+function openYp(id,gun){editYp=id?S.todo.get(id):null;const x=editYp;
+  $('ypT').textContent=x?'Yapılacak':'Yapılacak ekle';$('ypM').value=x?.text||'';$('ypD').value=x?.date||gun||ymd(new Date());$('ypOk').checked=!!x?.done;
+  $('ypS').innerHTML='<option value="">Öğrenci yok</option>'+[...S.students.values()].sort((a,b)=>a.name.localeCompare(b.name,'tr')).map(s=>`<option value="${esc(s.id)}">${esc(s.name)}</option>`).join('');$('ypS').value=x?.sid||'';
+  $('ypDel').hidden=!x;$('dYp').showModal();$('ypM').focus()}
+$('ypX').onclick=()=>$('dYp').close();
+$('fYp').onsubmit=e=>{e.preventDefault();const text=$('ypM').value.trim();if(!text||!$('ypD').value)return;
+  const y={...(editYp||{id:uid(),t:Date.now()}),text,date:$('ypD').value,sid:$('ypS').value||'',done:$('ypOk').checked};
+  put('todo',y);$('dYp').close();if(!editYp)toast('Yapılacak eklendi: '+sD(y.date)+'.')};
+$('ypDel').onclick=()=>{const x=editYp;if(!x)return;del('todo',x.id);$('dYp').close();toast('Yapılacak silindi.',()=>put('todo',x))};
+$('cal').addEventListener('click',e=>{const a=e.target.closest('[data-yp]'),b=e.target.closest('[data-ypodv]'),c=e.target.closest('[data-ypek]');
+  if(a){e.stopPropagation();openYp(a.dataset.yp)}else if(b){e.stopPropagation();openH(b.dataset.ypodv)}else if(c){e.stopPropagation();openYp(null,c.dataset.ypek)}},true);
+function ypGunPanel(){const k=selDay,ys=ypOn(k),os=odvOn(k);let el=$('ypGL');
+  if(!el){el=document.createElement('div');el.id='ypGL';el.className='ypL';$('dayL').after(el)}
+  el.innerHTML='<h3>Yapılacaklar</h3>'+(ys.length||os.length?'':'<p class="empty" style="margin:0">Bu gün için yapılacak yok.</p>')+
+    ys.map(x=>`<label class="${x.done?'ok':''}"><input type="checkbox" data-ypc="${esc(x.id)}" ${x.done?'checked':''}><span>${esc(x.text)}${x.sid?` <small style="color:var(--mut)">· ${esc(st(x.sid).name)}</small>`:''}</span><button type="button" class="g" data-yp="${esc(x.id)}" aria-label="Düzenle">Düzenle</button></label>`).join('')+
+    os.map(h=>`<label><span>📘 Ödev teslimi: ${esc(st(h.sid).name)} · ${esc(h.title)}</span><button type="button" class="g" data-ypodv="${esc(h.id)}">Aç</button></label>`).join('')+
+    `<button type="button" data-ypek="${k}" style="justify-self:start">+ Yapılacak ekle</button>`}
+document.addEventListener('change',e=>{const c=e.target.closest?.('[data-ypc]');if(!c)return;const x=S.todo.get(c.dataset.ypc);if(x)put('todo',{...x,done:c.checked})});
+document.addEventListener('click',e=>{if(!e.target.closest?.('#ypGL'))return;const a=e.target.closest('[data-yp]'),b=e.target.closest('[data-ypodv]'),c=e.target.closest('[data-ypek]');
+  if(a){e.preventDefault();openYp(a.dataset.yp)}else if(b){e.preventDefault();openH(b.dataset.ypodv)}else if(c)openYp(null,c.dataset.ypek)});
+/* ---------- haftalık plan ekrana sığar ---------- */
+function planUst(){const f=$('mnuF');return f?Math.round(f.getBoundingClientRect().height||48)+20:12}
+function planHH(){const v=planHH.v||52;document.documentElement.style.setProperty('--hh',v+'px')}
+function planSigdir(){const c=$('cal');if(!c||!c.offsetParent)return false;const hd=c.querySelector('.hd');if(!hd)return false;
+  const wkH=(document.querySelector('#v-plan .wk')?.offsetHeight||56),ust=planUst();
+  const yer=innerHeight-ust-wkH-hd.offsetHeight-14;const v=Math.max(22,Math.min(52,Math.floor(yer/(H1-H0))));
+  if(Math.abs(v-(planHH.v||52))<1)return false;planHH.v=v;planHH();return true}
+window.planOdak=planOdak;function planOdak(){if($('v-plan').hidden)return;renderWeek();const w=document.querySelector('#v-plan .wk');if(!w)return;
+  const y=w.getBoundingClientRect().top+scrollY;window.scrollTo({top:Math.max(0,y-planUst()+6)});setTimeout(()=>{if(planSigdir())renderWeek()},60)}
+addEventListener('resize',()=>{clearTimeout(planOdak.t);planOdak.t=setTimeout(()=>{if(!$('v-plan').hidden&&planSigdir())renderWeek()},150)});
 Object.entries(tabs).forEach(([k,t])=>$(t).onclick=()=>show(k));
 show('menu');
 document.addEventListener('keydown',e=>{if(document.querySelector('dialog[open]')||e.target.matches('input,textarea,select'))return;if(e.key==='ArrowLeft')$('prev').click();if(e.key==='ArrowRight')$('next').click()});
@@ -2105,7 +2172,7 @@ const pwaDl={async save({filename,data}){
     try{if(navigator.canShare?.({files:[file]})){await navigator.share({files:[file],title:filename});return}}
     catch(e){if(e?.name==='AbortError')throw{code:'declined'}}}
   const u=URL.createObjectURL(file),a=document.createElement('a');a.href=u;a.download=filename;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),30000)}};
-const KINDS=['students','lessons','sent','exams','homework','reports','progress','okul','danis','sonuc'];
+const KINDS=['students','lessons','sent','exams','homework','reports','progress','okul','danis','sonuc','todo'];
 function snap(){const o={};KINDS.forEach(k=>o[k]=[...S[k].values()]);let prof={};try{prof=JSON.parse(localStorage.getItem(LK+'-prof')||'{}')}catch(e){}return{app:'ozel-ders-ajandasi',v:1,exported:new Date().toISOString(),data:o,prof}}
 function bkInfo(){const n=[...S.sonuc.values()].filter(x=>x.dosya?.yer==='idb'),bt=n.reduce((a,x)=>a+(x.dosya?.boyut||0),0);$('bkPdfB').textContent=n.length?'('+n.length+' PDF, '+scBoyut(bt)+')':'(henüz PDF yok)';let t='';try{t=localStorage.getItem(LK+'-bk')||''}catch(e){}
   $('bkInfo').textContent=`Bu cihazda: ${S.students.size} öğrenci, ${S.lessons.size} ders, ${S.exams.size} sınav, ${S.homework.size} ödev. `+(t?'Son yedek: '+lD(t)+'.':'Henüz yedek alınmadı.')}
@@ -2177,7 +2244,7 @@ if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)){
     const denetle=()=>r.update().catch(()=>{});
     setInterval(denetle,3600000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)denetle()})}).catch(()=>{});
   let rl=false;const vardi=!!navigator.serviceWorker.controller;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(vardi&&!rl){rl=true;location.reload()}})}
-{const m=$('v-menu');if(m){const d=document.createElement('div');d.className='mnSur';d.innerHTML='<span id="surY">Sürüm: 28.12.2026 11:21</span><button type="button" id="surB">Güncellemeyi denetle</button>';m.append(d);
+{const m=$('v-menu');if(m){const d=document.createElement('div');d.className='mnSur';d.innerHTML='<span id="surY">Sürüm: 28.12.2026 11:34</span><button type="button" id="surB">Güncellemeyi denetle</button>';m.append(d);
   const st=document.createElement('style');st.textContent='.mnSur{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 14px;margin-top:10px;font-size:14px;color:var(--mut)}.mnSur button{min-height:40px;font-size:14px}';document.head.append(st);
   $('surB').onclick=async()=>{const b=$('surB'),r=window.__swr;if(!r){toast('Güncelleme bu tarayıcıda denetlenemiyor. Sayfayı yenileyin.');return}
     b.disabled=true;b.textContent='Denetleniyor…';try{await r.update()}catch(e){}
