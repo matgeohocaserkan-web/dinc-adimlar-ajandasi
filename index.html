@@ -2166,12 +2166,23 @@ addEventListener('appinstalled',()=>{$('instB').hidden=true;toast('Uygulama yük
   if(ios&&!sa&&!seen)$('iosHint').classList.add('on');
   $('iosX').onclick=()=>{$('iosHint').classList.remove('on');try{localStorage.setItem(LK+'-ios','1')}catch(e){}}}
 if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)){
-  navigator.serviceWorker.register('sw.js').then(r=>{
-    const ask=w=>toast('Yeni sürüm hazır.',()=>w.postMessage('skip'),'Yenile');
-    if(r.waiting&&navigator.serviceWorker.controller)ask(r.waiting);
-    r.addEventListener('updatefound',()=>{const w=r.installing;w?.addEventListener('statechange',()=>{if(w.state==='installed'&&navigator.serviceWorker.controller)ask(w)})});
-    setInterval(()=>r.update().catch(()=>{}),3600000)}).catch(()=>{});
+  /* güncelleme: yeni sürüm kendiliğinden uygulanır (pencere açık ya da yazı yazılıyorsa bitmesi beklenir) */
+  const mesgul=()=>!!document.querySelector('dialog[open]')||/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement?.tagName||'');
+  let uygulaniyor=false;
+  const uygula=w=>{if(!w||uygulaniyor)return;const git=()=>{if(uygulaniyor)return;uygulaniyor=true;try{sessionStorage.setItem(LK+'-guncellendi','1')}catch(e){}w.postMessage('skip')};
+    if(!mesgul())git();else{toast('Yeni sürüm hazır.',git,'Şimdi güncelle');const t=setInterval(()=>{if(uygulaniyor)clearInterval(t);else if(!mesgul()){clearInterval(t);git()}},2000)}};
+  navigator.serviceWorker.register('sw.js').then(r=>{window.__swr=r;
+    if(r.waiting&&navigator.serviceWorker.controller)uygula(r.waiting);
+    r.addEventListener('updatefound',()=>{const w=r.installing;w?.addEventListener('statechange',()=>{if(w.state==='installed'&&navigator.serviceWorker.controller)uygula(w)})});
+    const denetle=()=>r.update().catch(()=>{});
+    setInterval(denetle,3600000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)denetle()})}).catch(()=>{});
   let rl=false;const vardi=!!navigator.serviceWorker.controller;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(vardi&&!rl){rl=true;location.reload()}})}
+{const m=$('v-menu');if(m){const d=document.createElement('div');d.className='mnSur';d.innerHTML='<span id="surY">Sürüm: 28.12.2026 11:21</span><button type="button" id="surB">Güncellemeyi denetle</button>';m.append(d);
+  const st=document.createElement('style');st.textContent='.mnSur{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 14px;margin-top:10px;font-size:14px;color:var(--mut)}.mnSur button{min-height:40px;font-size:14px}';document.head.append(st);
+  $('surB').onclick=async()=>{const b=$('surB'),r=window.__swr;if(!r){toast('Güncelleme bu tarayıcıda denetlenemiyor. Sayfayı yenileyin.');return}
+    b.disabled=true;b.textContent='Denetleniyor…';try{await r.update()}catch(e){}
+    setTimeout(()=>{b.disabled=false;b.textContent='Güncellemeyi denetle';if(r.installing||r.waiting)toast('Yeni sürüm indiriliyor, birazdan uygulanacak.');else if(!navigator.onLine)toast('İnternet bağlantısı yok.');else toast('Uygulama güncel.')},2500)};}
+  try{if(sessionStorage.getItem(LK+'-guncellendi')){sessionStorage.removeItem(LK+'-guncellendi');setTimeout(()=>toast('Uygulama güncellendi.'),1200)}}catch(e){}}
 (f=>{(window.__girisKuyruk=window.__girisKuyruk||[]).push(f);setTimeout(()=>{if(!window.__giris)window.__girisKuyruk.splice(0).forEach(g=>g())},3000)})(()=>{const a=new URLSearchParams(location.search).get('yeni');if(!a)return;history.replaceState(null,'',location.pathname);
   if(a==='ders')openL();else if(a==='ogrenci')openS();else if(a==='odev'&&S.students.size)openH()});
 
