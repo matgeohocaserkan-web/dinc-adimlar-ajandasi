@@ -35,9 +35,19 @@ button.p{background:var(--acc);border-color:var(--acc);color:#fff}
 button.g{border-color:transparent;background:transparent}
 button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,.ev:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
-nav.tabs{display:flex;gap:4px;border-bottom:2px solid var(--ink);margin-top:8px;overflow-x:auto;scrollbar-width:thin}
-nav.tabs button{flex:none;white-space:nowrap;border:0;border-radius:6px 6px 0 0;background:transparent}
+.brand{display:flex;align-items:center;gap:14px}
+#mnuB{position:relative;display:flex;align-items:center;justify-content:center;flex:none;min-width:56px;min-height:56px;padding:4px;border:1.5px solid var(--line);border-radius:12px;background:var(--pan)}
+#mnuB[aria-expanded=true]{border-color:var(--ink);box-shadow:0 0 0 3px light-dark(rgba(0,0,0,.08),rgba(255,255,255,.12))}
+#bLogo{display:block;height:clamp(44px,7vw,64px);width:auto;max-width:180px;object-fit:contain}
+#mnuB .mnuI{width:28px;height:28px}#mnuB:has(#bLogo:not([hidden])) .mnuI{position:absolute;right:-8px;bottom:-8px;width:26px;height:26px;padding:4px;border-radius:50%;background:var(--ink);color:var(--bg)}
+.mnuAd{margin:4px 0 0;font-size:15px;font-weight:600;color:var(--acc)}
+nav.tabs{position:fixed;z-index:60;display:none;flex-direction:column;gap:2px;width:min(300px,calc(100vw - 24px));max-height:calc(100dvh - 24px);overflow-y:auto;overscroll-behavior:contain;padding:8px;border:1.5px solid var(--ink);border-radius:12px;background:var(--pan);box-shadow:0 18px 44px rgba(0,0,0,.28)}
+nav.tabs.acik{display:flex}
+nav.tabs button{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;min-height:46px;padding:8px 14px;border:0;border-radius:8px;background:transparent;text-align:left;white-space:nowrap}
+nav.tabs button:hover{background:light-dark(#f1eee9,#2c2824)}
 nav.tabs button[aria-selected=true]{background:var(--ink);color:var(--bg)}
+@media (max-width:600px){#bLogo{height:44px;max-width:110px}.brand{gap:10px}#mnuB{min-width:52px;min-height:52px}}
+@media (prefers-reduced-motion:no-preference){nav.tabs.acik{animation:mnuAc .16s ease-out}@keyframes mnuAc{from{opacity:0;transform:translateY(-6px)}}}
 .stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;border-bottom:1px solid var(--line);margin:0 0 16px}
 .stats div{padding:14px 12px 12px 0}
 .stats b{display:block;font-size:clamp(24px,3.4vw,36px);line-height:1.1}
@@ -113,19 +123,16 @@ header{padding-top:max(24px,calc(env(safe-area-inset-top) + 10px))}
 main{padding-bottom:env(safe-area-inset-bottom)}
 #toast{bottom:calc(20px + env(safe-area-inset-bottom))}
 dialog{max-height:calc(100dvh - 24px - env(safe-area-inset-top) - env(safe-area-inset-bottom));overflow:auto;overscroll-behavior:contain}
-@media (display-mode:standalone) and (max-width:900px){.band:has(> nav.tabs){position:sticky;top:0;z-index:20;background:var(--bg);padding-top:env(safe-area-inset-top)}header{padding-top:max(16px,calc(env(safe-area-inset-top) + 6px))}}
+@media (display-mode:standalone) and (max-width:900px){header{padding-top:max(16px,calc(env(safe-area-inset-top) + 6px))}}
 #iosHint{display:none;margin:0 0 12px;padding:10px 14px;border:1.5px solid var(--ink);border-radius:8px;background:var(--pan);font-size:15px}
 #iosHint.on{display:flex;gap:10px;align-items:center;justify-content:space-between}
 .bk{display:grid;gap:10px}.bk p{margin:0}
-.brand{display:flex;align-items:center;gap:14px}
-#bLogo{display:block;height:clamp(44px,7vw,64px);width:auto;max-width:180px;object-fit:contain}
 #promo{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px;align-items:center;background:var(--pan);border:1.5px solid var(--ink);border-radius:8px;padding:12px 14px;margin:12px 0 4px}
 #promo img{display:block;max-height:72px;max-width:160px;width:auto;border-radius:6px;object-fit:contain}
 #promo.wide{grid-template-columns:minmax(0,1fr) auto}#promo.wide img{grid-column:1/-1;max-height:none;max-width:100%;width:100%}
 #promo b{display:block;font-size:17px}#promo p{margin:2px 0 0;color:var(--mut);font-size:15px}
 #promo .pr{display:flex;gap:8px;align-items:center}#promo .pr .btn{white-space:nowrap}
 #promo .btn{background:var(--acc);border-color:var(--acc);color:#fff}
-@media (max-width:600px){#bLogo{height:44px;max-width:110px}.brand{gap:10px}}
 #promoX{min-height:36px;width:36px;padding:0;border:0;background:none;font-size:20px;color:var(--mut)}
 #promo:not(:has(img)){grid-template-columns:minmax(0,1fr) auto}
 @media (max-width:600px){#promo{grid-template-columns:auto minmax(0,1fr)}#promo:not(:has(img)),#promo.wide{grid-template-columns:minmax(0,1fr)}#promo:not(.wide) img{max-height:52px;max-width:96px}#promo b{font-size:16px}#promo p{font-size:14px}#promo .pr{grid-column:1/-1;justify-content:space-between}}
@@ -389,9 +396,13 @@ a.btn:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
   <p class="gn" id="girN" hidden></p>
 </div></div>
 <header class="band">
-  <div>
-    <div class="brand"><img id="bLogo" alt="" hidden><div><h1>Dinç Adımlar Ajandası</h1></div></div>
+  <div class="brand">
+    <button type="button" id="mnuB" aria-expanded="false" aria-controls="tabsNav" aria-label="Bölümler menüsü"><img id="bLogo" alt="" hidden><svg class="mnuI" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" fill="none"/></svg></button>
+    <div>
+    <h1>Dinç Adımlar Ajandası</h1>
     <p class="sub" id="today"></p>
+    <p class="mnuAd" id="mnuAd"></p>
+    </div>
   </div>
   <div class="row">
     <button id="vBtn" hidden aria-label="Sesli komut"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" style="vertical-align:-3px;margin-right:6px"><rect x="9" y="3" width="6" height="11" rx="3" fill="currentColor"/><path d="M6 11a6 6 0 0 0 12 0M12 17v4" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg>Sesli komut</button>
@@ -405,7 +416,7 @@ a.btn:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
   </div>
 </header>
 <div class="band">
-  <nav class="tabs" role="tablist">
+  <nav class="tabs" id="tabsNav" role="tablist" aria-label="Bölümler" aria-orientation="vertical">
     <button role="tab" id="t-menu" aria-selected="true">Ana menü</button>
     <button role="tab" id="t-plan" aria-selected="false">Haftalık plan</button>
     <button role="tab" id="t-ogr" aria-selected="false">Öğrenciler</button>
@@ -945,7 +956,23 @@ $('thisW').onclick=()=>{wk=monday(new Date());selDay=ymd(new Date());render()};
 $('addL').onclick=()=>openL();
 [$('addS'),$('addS2'),$('addS3')].forEach(b=>b.onclick=()=>openS());
 const tabs={menu:'t-menu',plan:'t-plan',ogr:'t-ogr',dns:'t-dns',odm:'t-odm',odv:'t-odv',snv:'t-snv',snc:'t-snc',okt:'t-okt',muf:'t-muf',gel:'t-gel',msj:'t-msj',rap:'t-rap'};
-function show(v){for(const[k,t]of Object.entries(tabs)){$(t).setAttribute('aria-selected',k===v);$('v-'+k).hidden=k!==v}{const t=$(tabs[v]),n=t?.parentElement;if(n&&n.scrollWidth>n.clientWidth)n.scrollLeft=t.offsetLeft-n.offsetLeft-(n.clientWidth-t.offsetWidth)/2}try{localStorage.setItem(LK+'-tab',v)}catch(e){}}
+function show(v){for(const[k,t]of Object.entries(tabs)){$(t).setAttribute('aria-selected',k===v);$('v-'+k).hidden=k!==v}{const t=$(tabs[v]);if($('mnuAd'))$('mnuAd').textContent=v==='menu'?'':(t?.childNodes[0]?.textContent||'').trim()}try{localStorage.setItem(LK+'-tab',v)}catch(e){}}
+/* ---------- logoya basınca açılan bölüm menüsü ---------- */
+{const B=$('mnuB'),N=$('tabsNav');
+  const yerlestir=()=>{const r=B.getBoundingClientRect(),w=N.offsetWidth;N.style.left=Math.max(12,Math.min(r.left,innerWidth-w-12))+'px';N.style.top=Math.max(12,r.bottom+8)+'px';N.style.maxHeight=`calc(100dvh - ${Math.max(12,r.bottom+8)+12}px)`};
+  const ac=()=>{N.classList.add('acik');B.setAttribute('aria-expanded','true');yerlestir();(N.querySelector('[aria-selected=true]')||N.querySelector('button'))?.focus()};
+  const kapat=(odak)=>{if(!N.classList.contains('acik'))return;N.classList.remove('acik');B.setAttribute('aria-expanded','false');if(odak)B.focus()};
+  B.addEventListener('click',()=>N.classList.contains('acik')?kapat(true):ac());
+  N.addEventListener('click',e=>{if(e.target.closest('button')){kapat(false);window.scrollTo({top:0})}});
+  N.addEventListener('keydown',e=>{const bs=[...N.querySelectorAll('button:not([hidden])')],i=bs.indexOf(document.activeElement);
+    if(e.key==='Escape'){e.preventDefault();kapat(true)}
+    else if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();bs[(i+(e.key==='ArrowDown'?1:-1)+bs.length)%bs.length]?.focus()}
+    else if(e.key==='Home'||e.key==='End'){e.preventDefault();bs[e.key==='Home'?0:bs.length-1]?.focus()}
+    else if(e.key==='Tab')kapat(false)});
+  document.addEventListener('pointerdown',e=>{if(N.classList.contains('acik')&&!N.contains(e.target)&&!B.contains(e.target))kapat(false)});
+  addEventListener('resize',()=>{if(N.classList.contains('acik'))yerlestir()});
+  addEventListener('scroll',()=>{if(N.classList.contains('acik'))yerlestir()},{passive:true});
+  window.__menuKapat=kapat;}
 
 /* ---------- ana menü: büyük simgeli kutular ---------- */
 const MNI={"plan": "<rect x=\"8\" y=\"12\" width=\"48\" height=\"44\" rx=\"5\" fill=\"#fff\" stroke=\"#8a8f98\" stroke-width=\"2\"/><rect x=\"8\" y=\"12\" width=\"48\" height=\"13\" rx=\"5\" fill=\"#e0442b\"/><rect x=\"8\" y=\"20\" width=\"48\" height=\"5\" fill=\"#e0442b\"/><rect x=\"18\" y=\"6\" width=\"5\" height=\"12\" rx=\"2.5\" fill=\"#5b6270\"/><rect x=\"41\" y=\"6\" width=\"5\" height=\"12\" rx=\"2.5\" fill=\"#5b6270\"/><g fill=\"#9aa3b2\"><rect x=\"14\" y=\"30\" width=\"8\" height=\"7\" rx=\"1\"/><rect x=\"28\" y=\"30\" width=\"8\" height=\"7\" rx=\"1\"/><rect x=\"14\" y=\"42\" width=\"8\" height=\"7\" rx=\"1\"/><rect x=\"28\" y=\"42\" width=\"8\" height=\"7\" rx=\"1\"/></g><rect x=\"42\" y=\"30\" width=\"8\" height=\"7\" rx=\"1\" fill=\"#2a8be0\"/><rect x=\"42\" y=\"42\" width=\"8\" height=\"7\" rx=\"1\" fill=\"#28b463\"/>", "ogr": "<circle cx=\"18\" cy=\"22\" r=\"7\" fill=\"#c9a27e\"/><path d=\"M5 48c0-9 6-15 13-15s13 6 13 15z\" fill=\"#2fae4f\"/><circle cx=\"46\" cy=\"22\" r=\"7\" fill=\"#c9a27e\"/><path d=\"M33 48c0-9 6-15 13-15s13 6 13 15z\" fill=\"#f0782d\"/><circle cx=\"32\" cy=\"20\" r=\"8.5\" fill=\"#d8b18c\"/><circle cx=\"32\" cy=\"16.5\" r=\"8.5\" fill=\"#4d4a48\" clip-path=\"inset(0 0 55% 0)\"/><path d=\"M16 56c0-11 7-18 16-18s16 7 16 18z\" fill=\"#7fb2e5\"/>", "dns": "<path d=\"M6 12h34a5 5 0 0 1 5 5v16a5 5 0 0 1-5 5H20l-9 8v-8H6a5 5 0 0 1-5-5V17a5 5 0 0 1 5-5z\" fill=\"#2a8be0\"/><path d=\"M28 26h30a5 5 0 0 1 5 5v14a5 5 0 0 1-5 5h-3v8l-9-8H28a5 5 0 0 1-5-5V31a5 5 0 0 1 5-5z\" fill=\"#f2b31a\"/><g fill=\"#fff\"><circle cx=\"13\" cy=\"25\" r=\"2.5\"/><circle cx=\"22\" cy=\"25\" r=\"2.5\"/><circle cx=\"31\" cy=\"25\" r=\"2.5\"/></g><path d=\"M36 38l5 5 9-10\" stroke=\"#7a5200\" stroke-width=\"3.5\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>", "odm": "<rect x=\"10\" y=\"10\" width=\"42\" height=\"27\" rx=\"3\" fill=\"#2f6fd6\" transform=\"rotate(-10 31 23)\"/><rect x=\"10\" y=\"17\" width=\"42\" height=\"5\" fill=\"#f4c542\" transform=\"rotate(-10 31 23)\"/><rect x=\"6\" y=\"30\" width=\"40\" height=\"20\" rx=\"2\" fill=\"#2fae4f\" stroke=\"#1d7a35\" stroke-width=\"1.5\"/><circle cx=\"26\" cy=\"40\" r=\"5.5\" fill=\"#bff0c9\"/><ellipse cx=\"50\" cy=\"54\" rx=\"10\" ry=\"4\" fill=\"#d9a515\"/><ellipse cx=\"50\" cy=\"50\" rx=\"10\" ry=\"4\" fill=\"#f2c230\"/><ellipse cx=\"50\" cy=\"46\" rx=\"10\" ry=\"4\" fill=\"#f7d65a\" stroke=\"#c99512\" stroke-width=\"1\"/>", "odv": "<rect x=\"12\" y=\"8\" width=\"36\" height=\"48\" rx=\"3\" fill=\"#fff\" stroke=\"#8a8f98\" stroke-width=\"2\"/><rect x=\"12\" y=\"8\" width=\"8\" height=\"48\" rx=\"2\" fill=\"#e0442b\"/><g stroke=\"#9aa3b2\" stroke-width=\"2.5\" stroke-linecap=\"round\"><path d=\"M25 20h17M25 28h17M25 36h11\"/></g><path d=\"M40 52l16-26 6 4-16 26-7 3z\" fill=\"#f2b31a\" stroke=\"#a86f00\" stroke-width=\"1.5\"/><path d=\"M56 26l3-5 6 4-3 5z\" fill=\"#ee7fac\"/>", "snv": "<rect x=\"10\" y=\"10\" width=\"44\" height=\"48\" rx=\"4\" fill=\"#c98b4a\"/><rect x=\"15\" y=\"15\" width=\"34\" height=\"40\" rx=\"2\" fill=\"#fff\"/><rect x=\"23\" y=\"6\" width=\"18\" height=\"10\" rx=\"3\" fill=\"#7b8592\"/><path d=\"M20 28l4 4 7-8\" stroke=\"#28b463\" stroke-width=\"3.5\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M20 43l4 4 7-8\" stroke=\"#28b463\" stroke-width=\"3.5\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><g stroke=\"#9aa3b2\" stroke-width=\"2.5\" stroke-linecap=\"round\"><path d=\"M35 29h9M35 44h9\"/></g>", "snc": "<path d=\"M14 6h26l12 12v40H14z\" fill=\"#fff\" stroke=\"#8a8f98\" stroke-width=\"2\"/><path d=\"M40 6v12h12\" fill=\"#dfe3ea\" stroke=\"#8a8f98\" stroke-width=\"2\"/><rect x=\"6\" y=\"34\" width=\"34\" height=\"16\" rx=\"3\" fill=\"#e0442b\"/><text x=\"23\" y=\"46.5\" font-size=\"11\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\" font-family=\"Arial,sans-serif\">PDF</text><g stroke=\"#9aa3b2\" stroke-width=\"2.5\" stroke-linecap=\"round\"><path d=\"M20 18h14M20 26h24M44 40h4M44 47h4\"/></g>", "okt": "<path d=\"M32 6l26 14H6z\" fill=\"#e0442b\"/><rect x=\"10\" y=\"20\" width=\"44\" height=\"34\" fill=\"#f3e2c3\" stroke=\"#b08850\" stroke-width=\"1.5\"/><g fill=\"#5aa0e6\"><rect x=\"15\" y=\"26\" width=\"8\" height=\"8\"/><rect x=\"41\" y=\"26\" width=\"8\" height=\"8\"/><rect x=\"15\" y=\"40\" width=\"8\" height=\"8\"/><rect x=\"41\" y=\"40\" width=\"8\" height=\"8\"/></g><rect x=\"27\" y=\"36\" width=\"10\" height=\"18\" fill=\"#8a5a2b\"/><circle cx=\"32\" cy=\"27\" r=\"4.5\" fill=\"#fff\" stroke=\"#5b6270\" stroke-width=\"1.5\"/><path d=\"M32 24.5V27l2 1\" stroke=\"#5b6270\" stroke-width=\"1.3\" fill=\"none\"/><rect x=\"4\" y=\"54\" width=\"56\" height=\"4\" fill=\"#7b8592\"/>", "muf": "<path d=\"M6 14c9-4 18-4 26 2v40c-8-6-17-6-26-2z\" fill=\"#2a8be0\"/><path d=\"M58 14c-9-4-18-4-26 2v40c8-6 17-6 26-2z\" fill=\"#1d6fbf\"/><path d=\"M9 17c7-3 14-3 20 2v32c-6-4-13-4-20-2z\" fill=\"#fff\"/><path d=\"M55 17c-7-3-14-3-20 2v32c6-4 13-4 20-2z\" fill=\"#f4f6fa\"/><text x=\"19\" y=\"38\" font-size=\"13\" font-weight=\"700\" fill=\"#e0442b\" text-anchor=\"middle\" font-family=\"Arial,sans-serif\">π</text><text x=\"45\" y=\"38\" font-size=\"12\" font-weight=\"700\" fill=\"#28b463\" text-anchor=\"middle\" font-family=\"Arial,sans-serif\">√x</text>", "gel": "<rect x=\"6\" y=\"54\" width=\"52\" height=\"3\" fill=\"#5b6270\"/><rect x=\"10\" y=\"38\" width=\"10\" height=\"16\" rx=\"2\" fill=\"#2a8be0\"/><rect x=\"25\" y=\"28\" width=\"10\" height=\"26\" rx=\"2\" fill=\"#f2b31a\"/><rect x=\"40\" y=\"18\" width=\"10\" height=\"36\" rx=\"2\" fill=\"#28b463\"/><path d=\"M10 30l14-10 10 6 18-16\" stroke=\"#e0442b\" stroke-width=\"3.5\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M45 9h9v9\" stroke=\"#e0442b\" stroke-width=\"3.5\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>", "msj": "<rect x=\"6\" y=\"14\" width=\"44\" height=\"32\" rx=\"3\" fill=\"#fff\" stroke=\"#8a8f98\" stroke-width=\"2\"/><path d=\"M7 16l21 16 21-16\" stroke=\"#e0442b\" stroke-width=\"3\" fill=\"none\" stroke-linejoin=\"round\"/><circle cx=\"48\" cy=\"44\" r=\"12\" fill=\"#28b463\"/><path d=\"M42 44l4 4 8-8\" stroke=\"#fff\" stroke-width=\"3.5\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>", "rap": "<circle cx=\"28\" cy=\"34\" r=\"22\" fill=\"#2a8be0\"/><path d=\"M28 34V12a22 22 0 0 1 20.9 15.2z\" fill=\"#f2b31a\"/><path d=\"M28 34l20.9-6.8A22 22 0 0 1 42 51z\" fill=\"#28b463\"/><circle cx=\"28\" cy=\"34\" r=\"8\" fill=\"#fff\"/><g><ellipse cx=\"50\" cy=\"54\" rx=\"10\" ry=\"4\" fill=\"#d9a515\"/><ellipse cx=\"50\" cy=\"50\" rx=\"10\" ry=\"4\" fill=\"#f7d65a\" stroke=\"#c99512\" stroke-width=\"1\"/><text x=\"50\" y=\"53\" font-size=\"7\" font-weight=\"700\" fill=\"#8a5a00\" text-anchor=\"middle\" font-family=\"Arial,sans-serif\">₺</text></g>", "addL": "<rect x=\"8\" y=\"12\" width=\"40\" height=\"40\" rx=\"5\" fill=\"#fff\" stroke=\"#8a8f98\" stroke-width=\"2\"/><rect x=\"8\" y=\"12\" width=\"40\" height=\"11\" rx=\"5\" fill=\"#2a8be0\"/><rect x=\"8\" y=\"18\" width=\"40\" height=\"5\" fill=\"#2a8be0\"/><g fill=\"#9aa3b2\"><rect x=\"14\" y=\"29\" width=\"7\" height=\"6\" rx=\"1\"/><rect x=\"25\" y=\"29\" width=\"7\" height=\"6\" rx=\"1\"/><rect x=\"14\" y=\"40\" width=\"7\" height=\"6\" rx=\"1\"/></g><circle cx=\"46\" cy=\"46\" r=\"13\" fill=\"#28b463\"/><path d=\"M46 39v14M39 46h14\" stroke=\"#fff\" stroke-width=\"4\" stroke-linecap=\"round\"/>", "addS": "<circle cx=\"26\" cy=\"20\" r=\"10\" fill=\"#d8b18c\"/><path d=\"M6 56c0-13 9-22 20-22s20 9 20 22z\" fill=\"#7fb2e5\"/><circle cx=\"47\" cy=\"44\" r=\"13\" fill=\"#28b463\"/><path d=\"M47 37v14M40 44h14\" stroke=\"#fff\" stroke-width=\"4\" stroke-linecap=\"round\"/>", "msgB": "<rect x=\"14\" y=\"4\" width=\"30\" height=\"54\" rx=\"5\" fill=\"#3b4250\"/><rect x=\"17\" y=\"10\" width=\"24\" height=\"40\" rx=\"2\" fill=\"#bfe3ff\"/><circle cx=\"29\" cy=\"54\" r=\"2\" fill=\"#8a93a3\"/><path d=\"M34 22h22a4 4 0 0 1 4 4v12a4 4 0 0 1-4 4h-4v7l-8-7H34a4 4 0 0 1-4-4V26a4 4 0 0 1 4-4z\" fill=\"#28b463\"/><g fill=\"#fff\"><circle cx=\"39\" cy=\"32\" r=\"2\"/><circle cx=\"45\" cy=\"32\" r=\"2\"/><circle cx=\"51\" cy=\"32\" r=\"2\"/></g>"};
