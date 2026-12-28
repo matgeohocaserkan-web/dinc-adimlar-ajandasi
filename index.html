@@ -43,6 +43,11 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 .mnuAd{margin:4px 0 0;font-size:15px;font-weight:600;color:var(--acc)}
 nav.tabs{position:fixed;z-index:60;display:none;flex-direction:column;gap:2px;width:min(300px,calc(100vw - 24px));max-height:calc(100dvh - 24px);overflow-y:auto;overscroll-behavior:contain;padding:8px;border:1.5px solid var(--ink);border-radius:12px;background:var(--pan);box-shadow:0 18px 44px rgba(0,0,0,.28)}
 nav.tabs.acik{display:flex}
+#mnuF{position:fixed;z-index:55;top:calc(10px + env(safe-area-inset-top));left:max(12px,env(safe-area-inset-left));display:flex;align-items:center;gap:8px;min-height:48px;max-width:calc(100vw - 24px);padding:4px 14px 4px 4px;border:1.5px solid var(--ink);border-radius:999px;background:var(--pan);color:var(--ink);box-shadow:0 8px 22px rgba(0,0,0,.22);font-weight:600}
+#mnuF[hidden]{display:none}#mnuF img{display:block;width:40px;height:40px;object-fit:contain;border-radius:50%;background:#fff}
+#mnuF .mnuI{width:22px;height:22px;margin-left:8px}#mnuF img:not([hidden])+.mnuI{display:none}
+#mnuF span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#mnuF span:empty::before{content:"Bölümler"}
+@media (prefers-reduced-motion:no-preference){#mnuF:not([hidden]){animation:mnuAc .18s ease-out}}
 nav.tabs button{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;min-height:46px;padding:8px 14px;border:0;border-radius:8px;background:transparent;text-align:left;white-space:nowrap}
 nav.tabs button:hover{background:light-dark(#f1eee9,#2c2824)}
 nav.tabs button[aria-selected=true]{background:var(--ink);color:var(--bg)}
@@ -416,6 +421,7 @@ a.btn:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
   </div>
 </header>
 <div class="band">
+  <button type="button" id="mnuF" aria-expanded="false" aria-controls="tabsNav" aria-label="Bölümler menüsü" hidden><img id="fLogo" alt="" hidden><svg class="mnuI" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" fill="none"/></svg><span id="mnuFAd"></span></button>
   <nav class="tabs" id="tabsNav" role="tablist" aria-label="Bölümler" aria-orientation="vertical">
     <button role="tab" id="t-menu" aria-selected="true">Ana menü</button>
     <button role="tab" id="t-plan" aria-selected="false">Haftalık plan</button>
@@ -956,21 +962,26 @@ $('thisW').onclick=()=>{wk=monday(new Date());selDay=ymd(new Date());render()};
 $('addL').onclick=()=>openL();
 [$('addS'),$('addS2'),$('addS3')].forEach(b=>b.onclick=()=>openS());
 const tabs={menu:'t-menu',plan:'t-plan',ogr:'t-ogr',dns:'t-dns',odm:'t-odm',odv:'t-odv',snv:'t-snv',snc:'t-snc',okt:'t-okt',muf:'t-muf',gel:'t-gel',msj:'t-msj',rap:'t-rap'};
-function show(v){for(const[k,t]of Object.entries(tabs)){$(t).setAttribute('aria-selected',k===v);$('v-'+k).hidden=k!==v}{const t=$(tabs[v]);if($('mnuAd'))$('mnuAd').textContent=v==='menu'?'':(t?.childNodes[0]?.textContent||'').trim()}try{localStorage.setItem(LK+'-tab',v)}catch(e){}}
+function show(v){for(const[k,t]of Object.entries(tabs)){$(t).setAttribute('aria-selected',k===v);$('v-'+k).hidden=k!==v}{const t=$(tabs[v]);const ad=v==='menu'?'':(t?.childNodes[0]?.textContent||'').trim();if($('mnuAd'))$('mnuAd').textContent=ad;if($('mnuFAd'))$('mnuFAd').textContent=ad||'Ana menü'}try{localStorage.setItem(LK+'-tab',v)}catch(e){}}
 /* ---------- logoya basınca açılan bölüm menüsü ---------- */
-{const B=$('mnuB'),N=$('tabsNav');
-  const yerlestir=()=>{const r=B.getBoundingClientRect(),w=N.offsetWidth;N.style.left=Math.max(12,Math.min(r.left,innerWidth-w-12))+'px';N.style.top=Math.max(12,r.bottom+8)+'px';N.style.maxHeight=`calc(100dvh - ${Math.max(12,r.bottom+8)+12}px)`};
-  const ac=()=>{N.classList.add('acik');B.setAttribute('aria-expanded','true');yerlestir();(N.querySelector('[aria-selected=true]')||N.querySelector('button'))?.focus()};
-  const kapat=(odak)=>{if(!N.classList.contains('acik'))return;N.classList.remove('acik');B.setAttribute('aria-expanded','false');if(odak)B.focus()};
-  B.addEventListener('click',()=>N.classList.contains('acik')?kapat(true):ac());
+{const B=$('mnuB'),F=$('mnuF'),N=$('tabsNav');let A=B;
+  const yerlestir=()=>{const r=A.getBoundingClientRect(),w=N.offsetWidth,t=Math.max(12,r.bottom+8);N.style.left=Math.max(12,Math.min(r.left,innerWidth-w-12))+'px';N.style.top=t+'px';N.style.maxHeight=`calc(100dvh - ${t+12}px)`};
+  const ac=a=>{A=a;N.classList.add('acik');[B,F].forEach(x=>x.setAttribute('aria-expanded',String(x===a)));yerlestir();(N.querySelector('[aria-selected=true]')||N.querySelector('button'))?.focus()};
+  const kapat=(odak)=>{if(!N.classList.contains('acik'))return;N.classList.remove('acik');[B,F].forEach(x=>x.setAttribute('aria-expanded','false'));if(odak)(A.hidden?B:A).focus()};
+  [B,F].forEach(x=>x.addEventListener('click',()=>N.classList.contains('acik')&&A===x?kapat(true):ac(x)));
   N.addEventListener('click',e=>{if(e.target.closest('button')){kapat(false);window.scrollTo({top:0})}});
   N.addEventListener('keydown',e=>{const bs=[...N.querySelectorAll('button:not([hidden])')],i=bs.indexOf(document.activeElement);
     if(e.key==='Escape'){e.preventDefault();kapat(true)}
     else if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();bs[(i+(e.key==='ArrowDown'?1:-1)+bs.length)%bs.length]?.focus()}
     else if(e.key==='Home'||e.key==='End'){e.preventDefault();bs[e.key==='Home'?0:bs.length-1]?.focus()}
     else if(e.key==='Tab')kapat(false)});
-  document.addEventListener('pointerdown',e=>{if(N.classList.contains('acik')&&!N.contains(e.target)&&!B.contains(e.target))kapat(false)});
+  document.addEventListener('pointerdown',e=>{if(N.classList.contains('acik')&&!N.contains(e.target)&&!B.contains(e.target)&&!F.contains(e.target))kapat(false)});
   addEventListener('resize',()=>{if(N.classList.contains('acik'))yerlestir()});
+  /* logo ekrandan çıkınca üstte sabit küçük logo düğmesi görünür */
+  const logoEsle=()=>{const bl=$('bLogo'),fl=$('fLogo');if(bl&&!bl.hidden&&bl.getAttribute('src')){fl.src=bl.src;fl.hidden=false}else fl.hidden=true};
+  const gor=on=>{if(F.hidden===!on)return;logoEsle();F.hidden=!on;if(N.classList.contains('acik')){if(!on&&A===F)ac(B);else if(on&&A===B)ac(F)}};
+  if('IntersectionObserver' in window)new IntersectionObserver(es=>gor(!es[0].isIntersecting),{threshold:0}).observe(B);
+  else addEventListener('scroll',()=>gor(B.getBoundingClientRect().bottom<0),{passive:true});
   addEventListener('scroll',()=>{if(N.classList.contains('acik'))yerlestir()},{passive:true});
   window.__menuKapat=kapat;}
 
